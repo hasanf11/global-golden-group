@@ -1,0 +1,91 @@
+.home-upcoming {
+    width: 100%;
+    .holder {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        .see-all {
+            font-size: 20px;
+            color: #000;
+            background-color: #f3e9b5;
+            padding: 10px;
+            border-radius: 30px;
+            margin-top: 10px;
+            &:hover {
+                background-color: #f3e1b5;
+            }
+        }
+        .upcoming-list {
+            padding-top: 50px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 385px));
+            grid-column-gap: 20px;
+            grid-row-gap: 40px;
+            .upcoming-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                .img-holder {
+                    width: 100%;
+                    img {
+                        border-radius: 10px;
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+                .text-holder {
+                    padding: 10px 0;
+                    .item-title {
+                        font-weight: bold;
+                        font-size: 15px;
+                        text-align: center;
+                        &:hover {
+                            color: #b0802c;
+                        }
+                    }
+                    .more {
+                        color: #b0802c;
+                    }
+                }
+                .more {
+                    width: fit-content;
+                    background-color: #b0802c;
+                    color: #fff;
+                    border: 0;
+                    padding: 10px;
+                    border-radius: 10px;
+                }
+            }
+        }
+    }
+}
+@media (max-width: 1199px) {
+    .home-upcoming {
+        .holder {
+            .upcoming-list {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 32%)) !important;
+            }
+        }
+    }
+}
+@media (max-width: 1023px) {
+    .home-upcoming {
+        .holder {
+            .upcoming-list {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 48%)) !important;
+            }
+        }
+    }
+}
+@media (max-width: 424px) {
+    .home-upcoming {
+        .holder {
+            .upcoming-list {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 100%)) !important;
+            }
+        }
+    }
+}

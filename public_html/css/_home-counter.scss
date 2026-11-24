@@ -1,0 +1,64 @@
+#Barmaja-counter {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 50px 0;
+    width: 100%;
+
+    .overlay {
+        background-color: rgba($clr1, 0.8);
+
+        .holder {
+            @include center();
+            padding: 50px 0;
+            flex-wrap: wrap;
+
+            .item-holder {
+                color: #fff;
+                border-right: 1px solid rgba(#fff, 0.67);
+                width: calc(100% / 4);
+                @include center();
+
+                &:last-of-type {
+                    border: 0;
+                }
+
+                @media (max-width: 767px) {
+                    width: calc(100% / 2);
+                    margin: 5px 0;
+
+                    &:nth-of-type(2n) {
+                        border-right: 0;
+                    }
+                }
+
+                .item {
+                    .counter-add {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        .num {
+                            font-size: 55px;
+                            text-align: center;
+                            margin-bottom: 5px;
+
+                            @media (max-width: 767px) {
+                                font-size: 40px;
+                            }
+                        }
+                        .add {
+                            padding-left: 5px;
+                        }
+                    }
+
+                    .text {
+                        color: $starFill;
+                        text-transform: uppercase;
+                        text-align: center;
+                        text-shadow: 0 0 5px $starFill;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,111 @@
+.home-membership {
+    width: 100%;
+    padding-top: 50px;
+    .holder {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        .main-img-holder {
+            padding-top: 20px;
+            img {
+                width: 100%;
+            }
+        }
+        .desc {
+            padding: 40px 100px 0 100px;
+            font-size: 20px;
+        }
+        .membership-list {
+            padding-top: 50px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 350px));
+            grid-column-gap: 75px;
+            grid-row-gap: 40px;
+            justify-content: center;
+            .membership-item {
+                // background-color: #2b2a2a;
+                border: 1px solid #2b2a2a;
+                padding: 10px;
+                border-radius: 10px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                .subscribe {
+                    border: 0;
+                    padding: 10px;
+                    background-color: $clr1;
+                    border-radius: 10px;
+                    color: #fff;
+                    width: fit-content;
+                    &.bronze {
+                        background-color: #8e5d4c;
+                    }
+                    &.silver {
+                        background-color: #a4a4a4;
+                    }
+                    &.gold {
+                        background-color: #f6b64a;
+                    }
+                }
+                .img-holder {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-direction: column;
+                    img {
+                        width: 100%;
+                    }
+                    .text-holder {
+                        padding-top: 20px;
+                        text-align: center;
+                        .title {
+                            // font-weight: bold;
+                            font-size: 16px;
+                        }
+                        .discount {
+                            color: #2b2b2b;
+                            font-style: italic;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 1199px) {
+    .home-membership {
+        .holder {
+            .membership-list {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 28%)) !important;
+            }
+        }
+    }
+}
+@media (max-width: 1023px) {
+    .home-membership {
+        .holder {
+            .membership-list {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 44%)) !important;
+            }
+        }
+    }
+}
+@media (max-width: 424px) {
+    .home-membership {
+        .holder {
+            .main-img-holder {
+                width: 100%;
+            }
+            .desc {
+                padding: 20px 0 0 0 !important;
+            }
+            .membership-list {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 100%)) !important;
+            }
+        }
+    }
+}

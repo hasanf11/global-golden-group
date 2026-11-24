@@ -1,0 +1,1 @@
+<?php	include_once('connect.php');		$name=@$_GET['name'];		$result0=SendQuery ("select name from  media_folders where name='$name' and parent='0' ");	if(mysqli_affected_rows($db)<=0)	{  		$result=SendQuery ("insert into media_folders (name,parent) value ('$name','0')");		echo InsertId();	}	?>

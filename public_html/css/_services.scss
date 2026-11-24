@@ -1,0 +1,155 @@
+.services {
+    .holder1 {
+        padding: 10px;
+        font-size: 20px;
+        color: #797373;
+
+        .icon {
+            font-size: 15px;
+        }
+
+        .main-title {
+            padding: 10px;
+
+            border-radius: 40px;
+            font-size: 15px;
+
+            &.active {
+                background: #f3e9b5;
+                border-radius: 40px;
+                color: #000;
+            }
+
+            &:hover {
+                background: #f3e9b5;
+                border-radius: 40px;
+                color: #000;
+            }
+        }
+    }
+
+    .holder {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-top: 30px;
+
+        .desc {
+            padding: 0px 300px;
+            font-size: 20px;
+            padding-bottom: 50px;
+            text-align: center;
+        }
+
+        .services-list {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            @media (max-width: 1023px) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @media (max-width: 767) {
+                grid-template-columns: repeat(1, 1fr);
+            }
+
+            grid-row-gap: 40px;
+            justify-content: center;
+
+            .membership-item {
+                padding: 10px;
+                border-radius: 10px;
+
+                .img-holder {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-direction: column;
+
+                    img {
+                        border-radius: 20px;
+                        width: 100%;
+                    }
+
+                    .text-holder {
+                        padding-top: 20px;
+                        width: 100%;
+
+                        .item-title {
+                            font-size: 16px;
+                            width: 100%;
+                            text-align: center;
+                        }
+                    }
+
+                    .discount {
+                        color: #b2b2b2;
+                        font-style: italic;
+                    }
+                }
+            }
+        }
+    }
+
+    .service {
+        width: 100%;
+        font-size: 20px;
+        padding: 40px 100px;
+        .title-apply {
+            .title {
+                .item-title {
+                    display: inline-block;
+                    padding-left: 20px;
+                    font-weight: bold;
+                    font-size: 25px;
+                }
+            }
+            .item-bar {
+                z-index: 1;
+            }
+            @media (max-width: 424px) {
+                .apply-details {
+                    margin-top: 10px;
+                }
+            }
+        }
+
+        .item-desc {
+            padding-top: 20px;
+            padding-left: 20px;
+        }
+
+        &:nth-of-type(even) {
+            background-color: #f7f7f7;
+        }
+    }
+}
+
+@media (max-width: 1023px) {
+    .services {
+        .holder {
+            .desc {
+                padding: 0px 60px !important;
+            }
+        }
+    }
+}
+
+@media (max-width: 424px) {
+    .services {
+        .holder {
+            .desc {
+                padding: 0px !important;
+                font-size: 20px;
+                padding-bottom: 50px;
+                text-align: center;
+            }
+        }
+
+        .service {
+            padding: 40px 0 !important;
+        }
+    }
+}

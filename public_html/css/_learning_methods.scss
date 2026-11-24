@@ -1,0 +1,96 @@
+.learning-methods {
+    .holder {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-top: 60px;
+        .desc {
+            padding: 0px 350px 0 350px;
+            font-size: 20px;
+            padding-bottom: 50px;
+        }
+        .methods-list {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 340px));
+            grid-column-gap: 75px;
+            grid-row-gap: 40px;
+            justify-content: center;
+            .method-item {
+                padding: 10px;
+                border-radius: 10px;
+                .img-holder {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    flex-direction: column;
+                    img {
+                        border-radius: 20px;
+                        width: 100%;
+                    }
+                    .text-holder {
+                        padding-top: 20px;
+                        width: 100%;
+                        .item-title {
+                            font-size: 16px;
+                            width: 100%;
+                            text-align: left;
+                            text-transform: uppercase;
+                            text-align: center;
+                        }
+                        .discount {
+                            color: #b2b2b2;
+                            font-style: italic;
+                        }
+                    }
+                }
+            }
+        }
+        .method {
+            width: 100%;
+            font-size: 20px;
+            padding: 40px 100px;
+            .item-title {
+                display: inline-block;
+                min-width: 400px;
+                padding-left: 20px;
+                font-weight: bold;
+            }
+            .item-desc {
+                padding-top: 20px;
+                padding-left: 20px;
+            }
+            &:nth-of-type(even) {
+                background-color: #f7f7f7;
+            }
+        }
+    }
+}
+@media (max-width: 1024px) {
+    .learning-methods {
+        .holder {
+            .desc {
+                padding: 0px 60px !important;
+            }
+        }
+    }
+}
+@media (max-width: 767px) {
+    .learning-methods {
+        .holder {
+            .methods-list {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 100%)) !important;
+            }
+        }
+    }
+}
+@media (max-width: 424px) {
+    .learning-methods {
+        .holder {
+            .desc {
+                padding: 0px !important;
+            }
+        }
+    }
+}

@@ -1,0 +1,36 @@
+.page-banner {
+    // margin-top: 5px;
+    padding-top: 70px;
+    .image-holder {
+        width: 100%;
+        text-align: center;
+        position: relative;
+        img {
+            width: 100%;
+            height: 100%;
+        }
+        .banner-title {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin-left: auto;
+            margin-right: auto;
+            top: 70%;
+            font-size: 35px;
+            text-shadow: 0 0 8px #fff, 0 0 8px #fff;
+        }
+    }
+}
+@media (max-width: 424px) {
+    .page-banner {
+        padding-top: 70px !important;
+        .image-holder {
+            height: 245px !important;
+        }
+        .banner-title {
+            top: unset !important;
+            bottom: 5% !important;
+            font-size: 30px !important;
+        }
+    }
+}

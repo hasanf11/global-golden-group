@@ -1,0 +1,231 @@
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 4px 0px 20px 0px #b1abab;
+    padding: 35px;
+    position: fixed;
+    background-color: #fff;
+    width: 100%;
+    margin-bottom: 40px;
+    z-index: 5555;
+    height: 47px;
+    display: flex;
+    justify-content: space-between;
+
+    .a {
+        display: flex;
+    }
+    @media (max-width: 424px) {
+        .im-holder {
+            width: 100% !important;
+            img {
+                width: 100% !important;
+            }
+        }
+    }
+
+    .menu-toggle-open {
+        width: 100%;
+        font-size: 30px;
+        text-align: left;
+        padding-left: 30px;
+        cursor: pointer;
+        display: none;
+    }
+    @media (max-width: 424px) {
+        .menu-toggle-open {
+            width: unset !important;
+        }
+    }
+
+    .menu-item {
+        position: relative;
+        z-index: 55;
+        border-radius: 30px;
+
+        &:last-child {
+            margin-right: 0;
+        }
+
+        .item-link {
+            cursor: pointer;
+            padding: 13px;
+            width: 100%;
+        }
+
+        .dropdown {
+            position: absolute;
+            max-width: 350px;
+            transition: 0.3s ease all;
+            width: 326px;
+            background-color: #eee;
+            top: 40px;
+            display: none;
+
+            &.active {
+                display: block;
+            }
+
+            .dropdown-item {
+                padding: 10px;
+            }
+
+            &.last {
+                right: 0;
+            }
+
+            a {
+                display: block;
+
+                &:hover {
+                    color: #b0802c;
+                }
+            }
+        }
+
+        &.active,
+        &:hover {
+            background-color: #f3e9b5;
+        }
+
+        .icon {
+            padding-left: 2px;
+        }
+    }
+
+    .menu-toggle-close {
+        display: none;
+        width: 100%;
+        font-size: 30px;
+        text-align: left;
+        padding-left: 30px;
+        cursor: pointer;
+    }
+}
+
+.menu-toggle-list {
+    // display: flex;
+    // justify-content: center;
+    // align-items: center;
+    // box-shadow:4px 0px 20px 0px #b1abab;
+    height: 100%;
+    height: calc(100% - 70px);
+    width: 400px;
+    padding: 2px 0;
+    position: fixed;
+    background-color: #fff;
+    margin-bottom: 40px;
+    top: 70px;
+    z-index: 5555;
+    overflow: auto;
+    transform: translateX(-400px);
+    transition: ease 0.3s all;
+    visibility: hidden;
+    opacity: 0;
+
+    &.active {
+        transform: translateX(0);
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .menu-item {
+        position: relative;
+        z-index: 55;
+        border-radius: 30px;
+        color: #000;
+
+        &:last-child {
+            margin-right: 0;
+        }
+
+        .item-link {
+            cursor: pointer;
+            padding: 13px;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .dropdown {
+            // position: absolute;
+            transition: 0.3s ease all;
+            width: 100%;
+            background-color: #fff;
+            top: 40px;
+            display: block;
+            padding-left: 30px;
+
+            &.active {
+                display: block;
+            }
+
+            .dropdown-item {
+                padding: 10px;
+
+                &.active {
+                    color: #b0802c;
+                }
+            }
+
+            &.last {
+                right: 0;
+            }
+
+            a {
+                display: block;
+
+                &:hover {
+                    color: #b0802c;
+                }
+            }
+        }
+
+        &.active,
+        &:hover,
+        &:focus {
+            .item-link {
+                background-color: #f3e9b5;
+            }
+        }
+
+        .icon {
+            padding-left: 2px;
+        }
+    }
+}
+
+@media (max-width: 1199px) {
+    .menu {
+        .menu-item {
+            display: none;
+        }
+
+        .menu-toggle-open {
+            display: block;
+            text-align: right;
+            padding: 0 10px;
+        }
+
+        .menu-toggle-close {
+            text-align: right;
+            padding: 0 10px;
+        }
+    }
+}
+
+@media (max-width: 1023px) {
+    .menu {
+        .img-holder {
+            .img {
+                width: 256px;
+            }
+        }
+    }
+}
+
+@media (max-width: 424px) {
+    .menu {
+        padding: 35px 0 !important;
+    }
+}

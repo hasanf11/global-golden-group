@@ -1,0 +1,98 @@
+#course-play {
+    .top-strip {
+        display: flex;
+        justify-content: space-between;
+        background-color: $clr1;
+        padding: 10px;
+        align-items: center;
+        border-radius: 3px 3px 0 0;
+
+        .title {
+            font-size: 13px;
+            max-width: 70%;
+            color: #fff;
+            text-transform: capitalize;
+        }
+
+        .icon {
+            color: #fff;
+            transition: 0.3s ease all;
+            cursor: pointer;
+
+            &:hover {
+                color: $clr3;
+            }
+        }
+    }
+
+    .video {
+        width: 500px;
+        // height:400px;
+    }
+
+    .preview {
+        background-color: #29303b;
+        padding: 10px 20px;
+
+        .title {
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .preview-holder {
+            margin-top: 20px;
+
+            .item-holder {
+                padding: 5px 0;
+                cursor: pointer;
+
+                .item {
+                    display: flex;
+
+                    .img-holder {
+                        width: 130px;
+                        height: 70px;
+                    }
+
+                    .right {
+                        display: flex;
+                        margin-left: 10px;
+                        align-items: center;
+
+                        .icon {
+                            color: #fff;
+                            margin-right: 10px;
+                        }
+
+                        .mini {
+                            color: #fff;
+                            text-transform: capitalize;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .note {
+        background-color: #fff;
+        padding: 10px;
+        font-weight: $bold;
+    }
+}
+
+@media (max-width: 1023px) {
+    .preview {
+        padding-bottom: 50px;
+    }
+}
+
+@media (max-width: 424px) {
+    #course-play {
+        iframe,
+        .video {
+            width: 100% !important;
+            // height: 300px !important;
+        }
+    }
+}

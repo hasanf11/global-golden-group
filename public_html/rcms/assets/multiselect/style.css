@@ -1,0 +1,10 @@
+.multiselect-holder {
+	width:100%;
+}
+.multiselect-holder .search-input {
+	width:100%;
+	margin-bottom:10px;
+}
+.multiselect-holder .ms-selection .ms-list {
+	/* overflow:hidden; */
+}

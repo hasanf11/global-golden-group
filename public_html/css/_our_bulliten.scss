@@ -1,0 +1,90 @@
+.our-bulliten {
+    .holder {
+        display: flex;
+        flex-direction: column;
+
+        .bullitens-list {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 385px));
+            justify-content: center;
+            align-items: center;
+            // padding: 30px;
+            margin-top: 60px;
+            .bulliten-item {
+                padding: 10px;
+                border-radius: 10px;
+                display: flex;
+                flex-direction: column;
+                .img-holder {
+                    width: 100%;
+                    display: flex;
+                    img {
+                        width: 100%;
+                        padding: 5px;
+                    }
+                }
+                // @media (max-width: 424px) {
+                //     .img-holder {
+                //         flex-direction: column;
+                //         img {
+                //             width: 100% !important;
+                //         }
+                //     }
+                // }
+                .text-holder {
+                    width: 100%;
+                    // padding-left: 20px;
+                    padding: 5px;
+                    .item-title {
+                        font-size: 24px;
+                        width: 100%;
+                        text-align: left;
+                        &:hover {
+                            color: #b0802c;
+                        }
+                    }
+                    .item-desc {
+                        margin-top: 20px;
+                    }
+                }
+                &:nth-of-type(odd) {
+                    background-color: #f7f7f7;
+                }
+            }
+        }
+    }
+}
+@media (max-width: 424px) {
+    .our-bulliten {
+        .holder {
+            .apply {
+                margin-top: 10px !important;
+                width: fit-content !important;
+                margin: 10px 0 0 0 !important;
+            }
+            .title-apply {
+                flex-direction: column;
+                align-items: center;
+            }
+            .desc {
+                padding: 40px 0px 0 0px !important;
+                font-size: 20px;
+                padding-bottom: 50px;
+                margin-top: 50px;
+            }
+            .bullitens-list {
+                .bulliten-item {
+                    flex-wrap: wrap;
+                    .img-holder {
+                        width: 100% !important;
+                    }
+                    .text-holder {
+                        // padding-left: 0px !important;
+                        flex-direction: column;
+                    }
+                }
+            }
+        }
+    }
+}

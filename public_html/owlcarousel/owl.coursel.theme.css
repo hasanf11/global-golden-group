@@ -1,0 +1,85 @@
+/* Owl Dots Start */
+.owl-dots {
+	position: absolute;
+	bottom:10px;
+	width: 100%;
+	-webkit-backface-visibility: hidden;
+	-moz-backface-visibility: hidden;
+	-ms-backface-visibility: hidden;
+	backface-visibility: hidden;
+	display:flex;
+	right:0;
+	align-items:center;
+	justify-content:center;
+}
+
+.owl-dot {
+	border-radius: 50px;
+	height: 15px;
+	width: 15px;
+	display: inline-block;
+	background: #fff;
+	margin-left: 5px;
+	margin-right: 5px;
+	border:1px solid #aaa;
+}
+
+.owl-dot.active {
+	background: #3d3d3d;
+	border-color:#3d3d3d;
+}
+
+.owl-dots {
+	text-align: center;       
+}
+/* Owl Dots End */
+
+/* Owl Nav Start */
+.owl-nav.disabled {
+	display:block;
+}
+.owl-prev,.owl-next {
+	position: absolute;
+	top: 50%;
+	transform:translateY(-50%);
+	width: 40px;
+	height: 40px;
+	background: rgba(0,0,0,0.4);
+	display:flex !important;
+	align-items:center;
+	justify-content:center;
+	cursor:pointer;
+	transition:0.3s ease all;
+}
+.owl-prev {
+	left: 0;
+}
+.owl-next {
+	right: 0;
+	margin-right:1px;
+}
+.owl-prev:after,.owl-next:after {
+	font-size: 18px;
+	transition:0.3s ease all;
+	color:#fff;
+}
+.owl-prev:after {
+	content: '\f104';
+}
+.owl-next:after {
+	content: '\f105';
+}
+.owl-prev:hover,.owl-next:hover {
+	background-color:#5d5d5d;
+}
+
+.owl-prev:hover:after,.owl-next:hover:after {
+	color:#fff;
+}
+.owl-prev.disabled:after,.owl-next.disabled:after {
+	color:#ddd;
+}
+.owl-prev.disabled, .owl-next.disabled {
+	background-color:#909090;
+}
+/* Owl Nav End */

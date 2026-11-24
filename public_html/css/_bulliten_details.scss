@@ -1,0 +1,100 @@
+.bulliten-details {
+    .holder {
+        display: flex;
+        flex-direction: column;
+
+        .title {
+            // padding-left: 20px;
+            min-width: 900px;
+            z-index: 55;
+            font-size: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 40px;
+        }
+
+        .desc {
+            padding: 60px 0;
+            font-size: 20px;
+            padding-bottom: 50px;
+        }
+
+        .certificates-list {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 100%));
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+
+            .img-holder {
+                width: 500px;
+
+                img {
+                    width: 100%;
+                }
+            }
+
+            .membership-item {
+                padding: 10px;
+                border-radius: 10px;
+
+                .text-holder {
+                    width: 100%;
+                    padding-left: 87px;
+                    display: flex;
+
+                    .item-title {
+                        font-size: 16px;
+                        width: 100%;
+                        text-align: left;
+
+                        &:hover {
+                            color: #b0802c;
+                        }
+                    }
+                }
+            }
+
+            &:nth-of-type(odd) {
+                background-color: #f7f7f7;
+            }
+        }
+    }
+}
+
+@media (max-width: 424px) {
+    .bulliten-details {
+        .holder {
+            .apply {
+                margin-top: 10px !important;
+                width: fit-content !important;
+                margin: 10px 0 0 0 !important;
+            }
+
+            .title-apply {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .desc {
+                padding: 40px 0px 0 0px !important;
+                font-size: 20px;
+                padding-bottom: 50px;
+            }
+
+            .certificates-list {
+                .img-holder {
+                    width: 100% !important;
+                }
+
+                .membership-item {
+                    .text-holder {
+                        padding-left: 43px !important;
+                        flex-direction: column;
+                    }
+                }
+            }
+        }
+    }
+}

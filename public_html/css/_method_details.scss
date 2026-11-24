@@ -1,0 +1,40 @@
+.method-details {
+    width: 100%;
+    .holder {
+        justify-content: center;
+        align-items: center;
+
+        .main-title {
+            margin-top: 40px;
+            font-size: 25px;
+            font-weight: bold;
+            padding-left: 20px;
+            min-width: 300px;
+            display: inline-block;
+            position: relative;
+        }
+        .desc {
+            padding: 40px 179px;
+            font-size: 20px;
+            line-height: 1.5;
+        }
+    }
+}
+@media (max-width: 1023px) {
+    .method-details {
+        .holder {
+            .desc {
+                padding: 40px 60px !important;
+            }
+        }
+    }
+}
+@media (max-width: 424px) {
+    .method-details {
+        .holder {
+            .desc {
+                padding: 40px 0px !important;
+            }
+        }
+    }
+}
