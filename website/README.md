@@ -1,6 +1,6 @@
 # Global Golden Group: new website
 
-A modern, mobile-first one-page site for **gggroup.pro**, built with React + Vite.
+A modern, mobile-first multi-page site for **gggroup.pro**, built with React + Vite.
 It compiles to plain static files that drop into the existing cPanel `public_html`
 next to the current site.
 
@@ -40,7 +40,7 @@ npm run build      # outputs to dist/
    (`register/`, `rcms/`, `files/`, `sitesdata/`) are untouched.
 3. The new `.htaccess` sets `DirectoryIndex index.html index.php`, so the new site becomes
    the homepage. It also keeps the HTTPS redirect and PHP handler, and 301-redirects old
-   links such as `/?page=contact` to the matching section.
+   links such as `/?page=contact` to the matching page.
 4. **Back up the current `.htaccess` before overwriting it.** To roll back, restore that file
    (or delete `index.html`) and the old PHP site is live again.
 
