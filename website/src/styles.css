@@ -1136,3 +1136,25 @@ html.is-switching body { opacity: 0; transition: opacity 0.18s ease; }
 .notfound-code { font-family: var(--f-display); font-weight: 300; font-size: clamp(5rem, 16vw, 9rem); line-height: 1; letter-spacing: -0.04em; }
 .nf-ar { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 600; }
 .nf-actions { justify-content: center; margin-top: 12px; }
+
+/* ---------- Glass header ---------- */
+.header { transition: background-color 0.45s var(--ease), box-shadow 0.45s var(--ease), backdrop-filter 0.45s; }
+.header.is-scrolled {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: saturate(1.8) blur(18px);
+  backdrop-filter: saturate(1.8) blur(18px);
+  box-shadow: inset 0 -1px 0 rgba(193, 154, 63, 0.18), 0 12px 32px -22px rgba(60, 44, 8, 0.35);
+}
+.header.is-scrolled .header-nav { background: rgba(255, 255, 255, 0.45); border-color: rgba(193, 154, 63, 0.18); }
+.header.is-scrolled .lang-btn, .header.is-scrolled .burger { background: rgba(255, 255, 255, 0.5); }
+.header.is-scrolled.is-on-dark {
+  background: rgba(13, 13, 15, 0.45);
+  box-shadow: inset 0 -1px 0 rgba(231, 204, 122, 0.16), 0 12px 32px -22px rgba(0, 0, 0, 0.6);
+}
+.header.is-scrolled.is-on-dark .header-nav { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.12); }
+.header.is-scrolled.is-on-dark .lang-btn, .header.is-scrolled.is-on-dark .burger { background: rgba(255, 255, 255, 0.08); }
+/* browsers without blur support get a more solid bar so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header.is-scrolled { background: rgba(255, 255, 255, 0.94); }
+  .header.is-scrolled.is-on-dark { background: rgba(13, 13, 15, 0.92); }
+}

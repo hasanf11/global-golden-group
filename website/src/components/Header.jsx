@@ -29,13 +29,29 @@ const DARK_PAGES = ['ai-pmp', 'ai-sales'];
 
 export default function Header({ page }) {
   const [scrolled, setScrolled] = useState(false);
+  const [overDark, setOverDark] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    // Dark sections the header can pass over: it switches to dark glass there.
+    const dark = [...document.querySelectorAll('.aipmp, .lp-hero, .lp-closing-band, .highlights, .footer, .member-card, .lb')];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 24);
+      const y = document.querySelector('.header')?.getBoundingClientRect().bottom ?? 72;
+      const probe = y - 20;
+      setOverDark(dark.some((el) => { const r = el.getBoundingClientRect(); return r.top <= probe && r.bottom >= probe; }));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -54,7 +70,7 @@ export default function Header({ page }) {
         <span className="announce-text">{ui.announce}</span>
         <ArrowUpRight className="flip" width={16} height={16} />
       </a>
-      <header className={`header ${scrolled ? 'is-scrolled' : ''} ${!scrolled && DARK_PAGES.includes(page) ? 'is-on-dark' : ''}`}>
+      <header className={`header ${scrolled ? 'is-scrolled' : ''} ${(!scrolled && DARK_PAGES.includes(page)) || (scrolled && overDark) ? 'is-on-dark' : ''}`}>
         <div className="container header-inner">
           <a href={L('/')} className="header-logo" aria-label={`Global Golden Group — ${ui.home}`}>
             <Logo compact />
