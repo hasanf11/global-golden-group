@@ -154,7 +154,6 @@ export default function GoldSilk({ className = '' }) {
       io.disconnect();
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('visibilitychange', onVis);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, []);
 

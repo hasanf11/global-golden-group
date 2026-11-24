@@ -28,7 +28,6 @@ if (isAr) {
 
 createRoot(root).render(
   <React.StrictMode>
-    <a href="#main" className="skip">{ui.skip}</a>
     <Header page={page} />
     <main id="main">
       <Page />

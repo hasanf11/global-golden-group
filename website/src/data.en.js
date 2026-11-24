@@ -578,7 +578,6 @@ export const ui = {
   langSwitch: 'العربية',
   langShort: 'عربي',
   langSwitchLabel: 'عرض الموقع باللغة العربية',
-  skip: 'Skip to content',
   home: 'Home',
   announceBadge: 'New',
   announce: 'AI-Powered Project Management (AI-PMP) — start learning today',

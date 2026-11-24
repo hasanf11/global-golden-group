@@ -388,7 +388,6 @@ export const ui = {
   langSwitch: 'English',
   langShort: 'EN',
   langSwitchLabel: 'View the website in English',
-  skip: 'انتقل إلى المحتوى',
   home: 'الرئيسية',
   announceBadge: 'جديد',
   announce: 'إدارة المشاريع الاحترافية بالذكاء الاصطناعي (AI-PMP) — ابدأ التعلّم اليوم',
