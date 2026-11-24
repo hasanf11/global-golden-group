@@ -8,12 +8,12 @@ import * as I from './Icons.jsx';
 import {
   ui, stats, founderHighlights, credentials, values, tiers, courses, diplomas, tracks, services, methods,
   testimonials, aiTestimonials, gallery, gallery2, events, reels, reelPlaceholders, presence, contact,
-  aiPmp, aiSales, clientLogos, processSteps, teaserItems, isAr, L } from '../data.js';
+  aiPmp, aiSales, clientLogos, processSteps, teaserItems, isAr, L, waLink } from '../data.js';
 
 export const enquire = (what) => {
   window.location.href = L(`/contact/?interest=${encodeURIComponent(what)}#form`);
 };
-const wa = (text) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+const wa = (topic) => waLink(topic);
 
 // Section heading. `t` is [title, accentIndexes] from ui.
 function Head({ eyebrow, t, lede, center, split, light, children }) {
@@ -734,7 +734,7 @@ export function CtaBand({ title = ui.cta.title, text = ui.cta.text }) {
           </div>
           <div className="cta-actions">
             <a href={L('/contact/')} className="btn btn-dark">{ui.bookConsult} <I.Arrow className="flip" /></a>
-            <a href={`https://wa.me/${contact.whatsapp}`} className="btn btn-ghost" target="_blank" rel="noopener"><I.WhatsApp /> {ui.whatsapp}</a>
+            <a href={waLink()} className="btn btn-ghost" target="_blank" rel="noopener"><I.WhatsApp /> {ui.whatsapp}</a>
           </div>
         </Reveal>
       </div>

@@ -591,6 +591,8 @@ export const ui = {
   enquire: 'Enquire',
   explore: 'Explore',
   close: 'Close',
+  waGreeting: 'Hello Global Golden Group 👋 I visited your website and would like to ask about ',
+  waGeneric: 'Hello Global Golden Group 👋 I visited your website and would like some information.',
   prevPhoto: 'Previous photo',
   nextPhoto: 'Next photo',
   openPhoto: 'Open photo:',
@@ -650,8 +652,8 @@ export const ui = {
     pmpGet: 'What you get with AI-PMP',
     audience: 'Who it’s for',
     salesLearn: 'In the sales bootcamp you learn to',
-    waPmp: 'Hello, I would like more information about the AI-PMP program.',
-    waSales: 'Hello, I would like to join the next AI in Sales Strategy & Market Intelligence bootcamp.',
+    waPmp: 'the AI-PMP program.',
+    waSales: 'the next AI in Sales Strategy & Market Intelligence bootcamp.',
   },
 
   teaser: {
@@ -691,7 +693,7 @@ export const ui = {
     content: 'Course content',
     method: 'How you learn',
     enquire: 'Enquire about this program',
-    wa: 'Hello, I’m interested in the program:',
+    wa: 'the program:',
   },
 
   services: {

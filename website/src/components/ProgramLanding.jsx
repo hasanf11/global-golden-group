@@ -4,10 +4,10 @@ import { Reveal, SplitWords, Spotlight } from '../effects/primitives.jsx';
 import DotGrid from '../effects/DotGrid.jsx';
 import { LogoMark } from './Logo.jsx';
 import * as I from './Icons.jsx';
-import { contact, landingUi as L, stats, ui, isAr, L as loc } from '../data.js';
+import { contact, landingUi as L, stats, ui, isAr, L as loc, waLink } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
-const wa = (text) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+const wa = (topic) => waLink(topic);
 
 function Stars({ label }) {
   return (

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Reveal, SplitWords } from '../effects/primitives.jsx';
 import { Logo } from './Logo.jsx';
 import * as I from './Icons.jsx';
-import { contact, regionalDesks, pages, ui, interests, isAr, landings, landingUi, L } from '../data.js';
+import { contact, regionalDesks, pages, ui, interests, isAr, landings, landingUi, L, waLink } from '../data.js';
 
 const C = ui.contactPage;
 
@@ -43,7 +43,7 @@ export function Contact() {
           <Reveal as="h2" className="h3">{C.direct}</Reveal>
 
           <Reveal className="contact-cards" delay={0.15}>
-            <a className="c-card c-wa" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener">
+            <a className="c-card c-wa" href={waLink()} target="_blank" rel="noopener">
               <span className="c-ic"><I.WhatsApp /></span>
               <span><small>{C.whatsapp}</small><bdi dir="ltr">{contact.phones[0]}</bdi></span>
               <I.ArrowUpRight className="c-go" width={18} height={18} />
@@ -202,7 +202,7 @@ export function MobileDock({ page }) {
   const t = show ? 0 : -1;
   return (
     <div className={`dock ${show ? 'is-on' : ''}`} aria-hidden={!show}>
-      <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" className="dock-wa" aria-label={ui.chatWhatsApp} tabIndex={t}>
+      <a href={waLink()} target="_blank" rel="noopener" className="dock-wa" aria-label={ui.chatWhatsApp} tabIndex={t}>
         <I.WhatsApp width={22} height={22} />
       </a>
       {landing ? (

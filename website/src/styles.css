@@ -90,7 +90,7 @@ h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
 }
 @keyframes shine { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .gold-text { animation: none; } }
-.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0.12em 0.26em; margin: -0.06em -0.12em -0.26em; }
 .split-word > span { display: inline-block; }
 
 /* ---------- Buttons ---------- */
@@ -1190,3 +1190,9 @@ html.is-switching body { opacity: 0; transition: opacity 0.18s ease; }
 }
 [dir='rtl'] .footer-word { direction: ltr; }
 [dir='rtl'] .lp-price-chip strong, [dir='rtl'] .ai-price { font-weight: 500; }
+
+/* Gold gradient text: give the painted background room for italic swashes and
+   descenders (g, j, y, f) so no letter edge is cut off; layout is unchanged. */
+.gold-text { padding: 0.1em 0.16em 0.24em; margin: -0.1em -0.16em -0.24em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+p.gold-text, .highlight-k, .lp-short, .lp-price, .notfound-code, .ai-short { display: inline-block; }
+.hero-title em.gold-text { padding-right: 0.22em; margin-right: -0.22em; }

@@ -64,5 +64,11 @@ export const {
   landings, landingUi, seo,
 } = D;
 
+/** WhatsApp link with a ready-to-send first message (about `topic`, or a general greeting). */
+export function waLink(topic) {
+  const text = topic ? ui.waGreeting + topic : ui.waGeneric;
+  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
 // Raw access for the pre-render script (SEO metadata, JSON-LD).
 export const content = { en, ar };

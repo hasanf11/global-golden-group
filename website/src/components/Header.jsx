@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Logo } from './Logo.jsx';
-import { pages, contact, ui, isAr, setLang, L } from '../data.js';
+import { pages, contact, ui, isAr, setLang, L, waLink } from '../data.js';
 import { Arrow, ArrowUpRight, Close, WhatsApp, Globe } from './Icons.jsx';
 
 function LangButton({ className = '', page }) {
@@ -133,7 +133,7 @@ export default function Header({ page }) {
               <a href={contact.aiPmpUrl} className="btn btn-gold btn-block">
                 {ui.startAiPmp} <Arrow className="flip" />
               </a>
-              <a href={`https://wa.me/${contact.whatsapp}`} className="btn btn-ghost btn-block" target="_blank" rel="noopener">
+              <a href={waLink()} className="btn btn-ghost btn-block" target="_blank" rel="noopener">
                 <WhatsApp /> {ui.chatWhatsApp}
               </a>
             </div>
