@@ -401,6 +401,9 @@ export const ui = {
   enquire: 'استفسر',
   explore: 'اكتشف',
   close: 'إغلاق',
+  prevPhoto: 'الصورة السابقة',
+  nextPhoto: 'الصورة التالية',
+  openPhoto: 'عرض الصورة:',
 
   hero: {
     eyebrow: 'التعليم التنفيذي والاستشارات',

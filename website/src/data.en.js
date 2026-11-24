@@ -591,6 +591,9 @@ export const ui = {
   enquire: 'Enquire',
   explore: 'Explore',
   close: 'Close',
+  prevPhoto: 'Previous photo',
+  nextPhoto: 'Next photo',
+  openPhoto: 'Open photo:',
 
   hero: {
     eyebrow: 'Executive Education & Consulting',

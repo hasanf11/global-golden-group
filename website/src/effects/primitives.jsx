@@ -86,11 +86,126 @@ export function Spotlight({ children, className = '', as: Tag = 'div', ...rest }
   );
 }
 
-// Seamless horizontal loop (logos, photos). Content is duplicated once.
+// Seamless horizontal loop that drifts on its own and can be dragged / flicked
+// with mouse or finger. After release it keeps the flick's momentum, then eases
+// back to its normal drift. Content is duplicated once for a seamless wrap.
 export function Loop({ children, speed = 40, reverse = false, className = '' }) {
+  const wrap = useRef(null);
+  const track = useRef(null);
+
+  useEffect(() => {
+    const el = wrap.current, tr = track.current;
+    if (!el || !tr) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rtl = document.documentElement.dir === 'rtl';
+    const dir = (reverse ? 1 : -1) * (rtl ? -1 : 1); // -1 drifts left, +1 drifts right
+    let W = 0, x = 0, v = 0, base = 0, hover = false, visible = true;
+    let drag = null, raf = 0, last = performance.now(), moved = 0;
+
+    const measure = () => {
+      W = tr.firstElementChild.getBoundingClientRect().width;
+      base = reduce ? 0 : (W / speed) * dir;
+      if (!drag && v === 0) v = base;
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(tr.firstElementChild);
+
+    const wrapX = () => {
+      if (W <= 0) return;
+      while (x <= -W) x += W;
+      while (x > 0) x -= W;
+    };
+    const render = () => { tr.style.transform = `translate3d(${x}px,0,0)`; };
+
+    const tick = (now) => {
+      raf = 0;
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!drag) {
+        const target = hover ? base * 0.25 : base;
+        v += (target - v) * (1 - Math.exp(-dt * 1.6)); // ease back to cruising speed
+        x += v * dt;
+        wrapX();
+        render();
+      }
+      if (visible) raf = requestAnimationFrame(tick);
+    };
+    const start = () => { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); });
+    io.observe(el);
+
+    const onDown = (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      drag = { id: e.pointerId, startX: e.clientX, lastX: e.clientX, lastT: performance.now(), vel: 0, startY: e.clientY, captured: false };
+      moved = 0;
+    };
+    const onMove = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.lastX;
+      if (!drag.captured) {
+        // only take over horizontal gestures; let vertical scrolling through
+        if (Math.abs(e.clientX - drag.startX) < 4) return;
+        if (Math.abs(e.clientY - drag.startY) > Math.abs(e.clientX - drag.startX)) { drag = null; return; }
+        drag.captured = true;
+        el.setPointerCapture?.(e.pointerId);
+        el.classList.add('is-dragging');
+      }
+      const now = performance.now();
+      const dtm = Math.max(1, now - drag.lastT);
+      drag.vel = drag.vel * 0.6 + (dx / dtm) * 1000 * 0.4;
+      drag.lastX = e.clientX;
+      drag.lastT = now;
+      moved += Math.abs(dx);
+      x += dx;
+      wrapX();
+      render();
+    };
+    const onUp = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.captured) {
+        const idle = performance.now() - drag.lastT > 90; // finger rested before release
+        v = idle ? base : Math.max(-4000, Math.min(4000, drag.vel));
+        el.classList.remove('is-dragging');
+      }
+      drag = null;
+      start();
+    };
+    // a drag should not also count as a click on a photo or link
+    const onClick = (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } };
+    const onDragStart = (e) => e.preventDefault(); // stop native image dragging
+    const onEnter = (e) => { if (e.pointerType === 'mouse') hover = true; };
+    const onLeave = () => { hover = false; };
+
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointercancel', onUp);
+    el.addEventListener('click', onClick, true);
+    el.addEventListener('pointerenter', onEnter);
+    el.addEventListener('pointerleave', onLeave);
+    el.addEventListener('dragstart', onDragStart);
+    start();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      el.removeEventListener('pointerdown', onDown);
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerup', onUp);
+      el.removeEventListener('pointercancel', onUp);
+      el.removeEventListener('click', onClick, true);
+      el.removeEventListener('pointerenter', onEnter);
+      el.removeEventListener('pointerleave', onLeave);
+      el.removeEventListener('dragstart', onDragStart);
+    };
+  }, [speed, reverse]);
+
   return (
-    <div className={`loop ${className}`} style={{ '--loop-speed': `${speed}s` }}>
-      <div className={`loop-track ${reverse ? 'is-reverse' : ''}`}>
+    <div ref={wrap} className={`loop ${className}`}>
+      <div ref={track} className="loop-track" dir="ltr">
         <div className="loop-group">{children}</div>
         <div className="loop-group" aria-hidden="true">{children}</div>
       </div>

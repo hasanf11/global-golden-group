@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Reveal, SplitWords, CountUp, Spotlight, Loop } from '../effects/primitives.jsx';
 import DotGrid from '../effects/DotGrid.jsx';
 import { LogoMark } from './Logo.jsx';
+import Lightbox from './Lightbox.jsx';
 import * as I from './Icons.jsx';
 import {
   ui, stats, founderHighlights, credentials, values, tiers, courses, diplomas, tracks, services, methods,
   testimonials, aiTestimonials, gallery, gallery2, events, reels, reelPlaceholders, presence, contact,
-  aiPmp, aiSales, clientLogos, processSteps, teaserItems,
+  aiPmp, aiSales, clientLogos, processSteps, teaserItems, isAr,
 } from '../data.js';
 
 export const enquire = (what) => {
@@ -484,8 +485,12 @@ export function Methods() {
 }
 
 /* ---------- Impact ---------- */
+const photo = (g) => ({ src: `/media/${g.dir}/${g.src}.webp`, alt: g.place, caption: g.place });
+
 export function ImpactStrip() {
   const row = [...events.slice(0, 6).map((e) => ({ ...e, dir: 'events' })), ...gallery.slice(0, 4).map((e) => ({ ...e, dir: 'gallery' }))];
+  const items = row.map(photo);
+  const [open, setOpen] = useState(null);
   return (
     <section className="section impact impact-strip">
       <div className="container">
@@ -494,13 +499,15 @@ export function ImpactStrip() {
         </Head>
       </div>
       <Loop speed={60}>
-        {row.map((g) => (
-          <figure key={g.dir + g.src} className="shot">
-            <img src={`/media/${g.dir}/${g.src}.webp`} alt={g.place} loading="lazy" />
-            <figcaption>{g.place}</figcaption>
-          </figure>
+        {row.map((g, i) => (
+          <button key={g.dir + g.src} type="button" className="shot shot-btn" onClick={() => setOpen(i)} aria-label={`${ui.openPhoto} ${g.place}`}>
+            <img src={`/media/${g.dir}/${g.src}.webp`} alt="" loading="lazy" draggable="false" />
+            <span className="shot-cap">{g.place}</span>
+            <span className="shot-zoom" aria-hidden="true"><I.Plus width={18} height={18} /></span>
+          </button>
         ))}
       </Loop>
+      <Lightbox items={items} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
     </section>
   );
 }
@@ -511,6 +518,8 @@ export function Gallery() {
     ...gallery.map((e) => ({ ...e, dir: 'gallery' })),
     ...gallery2.map((e) => ({ ...e, dir: 'gallery' })),
   ].slice(0, 20);
+  const items = all.map((g) => ({ ...photo(g), layoutId: `photo-${g.dir}-${g.src}` }));
+  const [open, setOpen] = useState(null);
   return (
     <section className="section gallery-section">
       <div className="container">
@@ -523,14 +532,22 @@ export function Gallery() {
         <div className="masonry">
           {all.map((g, i) => (
             <Reveal key={g.dir + g.src} className="masonry-item" delay={(i % 3) * 0.05}>
-              <figure className="shot shot-free">
-                <img src={`/media/${g.dir}/${g.src}.webp`} alt={g.place} loading="lazy" />
-                <figcaption>{g.place}</figcaption>
-              </figure>
+              <button type="button" className="shot shot-free shot-btn" onClick={() => setOpen(i)} aria-label={`${ui.openPhoto} ${g.place}`}>
+                <motion.img
+                  layoutId={items[i].layoutId}
+                  src={items[i].src}
+                  alt=""
+                  loading="lazy"
+                  draggable="false"
+                />
+                <span className="shot-cap">{g.place}</span>
+                <span className="shot-zoom" aria-hidden="true"><I.Plus width={18} height={18} /></span>
+              </button>
             </Reveal>
           ))}
         </div>
       </div>
+      <Lightbox items={items} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />
     </section>
   );
 }
@@ -553,38 +570,61 @@ export function ClientsWall() {
 /* ---------- Testimonials ---------- */
 export function Testimonials() {
   const L = ui.testimonials;
-  const [i, setI] = useState(0);
+  const [[i, dir], setState] = useState([0, 1]);
   const [paused, setPaused] = useState(false);
   const n = testimonials.length;
+  const go = (step) => setState(([x]) => [(x + step + n) % n, step]);
   useEffect(() => {
     if (paused) return;
-    const t = setTimeout(() => setI((x) => (x + 1) % n), 7000);
+    const t = setTimeout(() => go(1), 7000);
     return () => clearTimeout(t);
   }, [i, paused, n]);
   const t = testimonials[i];
+  const rtl = isAr ? -1 : 1;
+  const onDragEnd = (_, info) => {
+    const swipe = info.offset.x + info.velocity.x * 0.2;
+    if (swipe < -60) go(rtl);
+    else if (swipe > 60) go(-rtl);
+  };
   return (
-    <section className="section testimonials" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)}>
+    <section className="section testimonials" onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)} onPointerLeave={() => setPaused(false)}>
       <div className="container testi-inner">
         <Reveal as="p" className="eyebrow center">{L.eyebrow}</Reveal>
         <div className="testi-stage" aria-live="polite">
           <span className="testi-mark" aria-hidden="true">“</span>
-          <AnimatePresence mode="wait">
-            <motion.figure key={i} className="testi"
-              initial={{ opacity: 0, y: 16, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -12, filter: 'blur(6px)' }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+          <AnimatePresence mode="wait" initial={false} custom={dir}>
+            <motion.figure
+              key={i}
+              className="testi"
+              custom={dir}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.55}
+              onDragStart={() => setPaused(true)}
+              onDragEnd={(e, info) => { setPaused(false); onDragEnd(e, info); }}
+              variants={{
+                enter: (d) => ({ opacity: 0, x: d * rtl * 70, filter: 'blur(6px)' }),
+                center: { opacity: 1, x: 0, filter: 'blur(0px)' },
+                exit: (d) => ({ opacity: 0, x: d * rtl * -70, filter: 'blur(6px)' }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
               <blockquote>{t.quote}</blockquote>
               <figcaption><strong>{t.name}</strong><span>{t.role}</span></figcaption>
             </motion.figure>
           </AnimatePresence>
         </div>
         <div className="testi-nav">
-          <button className="icon-btn" onClick={() => setI((i - 1 + n) % n)} aria-label={L.prev}><I.Left className="flip" /></button>
+          <button className="icon-btn" onClick={() => go(-1)} aria-label={L.prev}><I.Left className="flip" /></button>
           <div className="testi-dots">
             {testimonials.map((x, k) => (
-              <button key={x.name} className={k === i ? 'is-on' : ''} onClick={() => setI(k)} aria-label={`${L.from} ${x.name}`} />
+              <button key={x.name} className={k === i ? 'is-on' : ''} onClick={() => setState([k, k > i ? 1 : -1])} aria-label={`${L.from} ${x.name}`} />
             ))}
           </div>
-          <button className="icon-btn" onClick={() => setI((i + 1) % n)} aria-label={L.next}><I.Right className="flip" /></button>
+          <button className="icon-btn" onClick={() => go(1)} aria-label={L.next}><I.Right className="flip" /></button>
         </div>
       </div>
     </section>
