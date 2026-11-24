@@ -3,11 +3,12 @@ import { useRef } from 'react';
 import GoldSilk from '../effects/GoldSilk.jsx';
 import { Loop } from '../effects/primitives.jsx';
 import { Arrow } from './Icons.jsx';
-import { clientLogos } from '../data.js';
+import { clientLogos, ui } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
+  const h = ui.hero;
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -27,40 +28,32 @@ export default function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <motion.p className="eyebrow" {...rise(0.05)}>
-            Executive Education &amp; Consulting
+            {h.eyebrow}
           </motion.p>
           <h1 className="hero-title">
-            <motion.span className="line" {...rise(0.12)}>Power on your</motion.span>
+            <motion.span className="line" {...rise(0.12)}>{h.line1}</motion.span>
             <motion.span className="line" {...rise(0.22)}>
-              <em className="gold-text">full potential.</em>
+              <em className="gold-text">{h.line2}</em>
             </motion.span>
           </h1>
           <motion.p className="hero-lede" {...rise(0.34)}>
-            Global Golden Group develops the leaders who build institutions. Led by
-            <strong> Dr. Joumana Fakih</strong> — business development and AI strategy expert with 23 years
-            of experience — we train executives, transform organizations and bring AI into how they work.
+            {h.ledeA} <strong>{h.name}</strong> {h.ledeB}
           </motion.p>
           <motion.div className="hero-actions" {...rise(0.44)}>
             <a href="/programs/" className="btn btn-dark">
-              Explore programs <Arrow />
+              {h.explore} <Arrow className="flip" />
             </a>
             <a href="/contact/" className="btn btn-ghost">
-              Train your team
+              {h.train}
             </a>
           </motion.div>
           <motion.dl className="hero-proof" {...rise(0.54)}>
-            <div>
-              <dt>Harvard</dt>
-              <dd>Business &amp; Leadership</dd>
-            </div>
-            <div>
-              <dt>PhD</dt>
-              <dd>HR &amp; Organization Dev.</dd>
-            </div>
-            <div>
-              <dt>ATD</dt>
-              <dd>Certified Master Coach</dd>
-            </div>
+            {h.proof.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
           </motion.dl>
         </div>
 
@@ -76,7 +69,7 @@ export default function Hero() {
           <motion.div className="hero-portrait" style={{ y: portraitY }}>
             <motion.img
               src="/media/people/joumana-studio.webp"
-              alt="Dr. Joumana Fakih, Founder & CEO of Global Golden Group"
+              alt={h.portraitAlt}
               width="1040"
               height="1280"
               fetchpriority="high"
@@ -86,19 +79,19 @@ export default function Hero() {
             />
           </motion.div>
           <motion.div className="hero-chip chip-a" {...rise(0.7)}>
-            <span className="chip-k">Dr. Joumana Fakih</span>
-            <span className="chip-v">Founder &amp; CEO</span>
+            <span className="chip-k">{h.name}</span>
+            <span className="chip-v">{h.chipRole}</span>
           </motion.div>
           <motion.div className="hero-chip chip-b" {...rise(0.85)}>
             <span className="chip-dot" />
-            <span className="chip-v">20,000+ professionals trained</span>
+            <span className="chip-v">{h.chipStat}</span>
           </motion.div>
         </div>
       </div>
 
       <div className="trust">
         <div className="container">
-          <p className="trust-label">Trusted by governments, international organizations and industry leaders</p>
+          <p className="trust-label">{h.trust}</p>
         </div>
         <Loop speed={70} className="trust-loop">
           {clientLogos.map((l) => (

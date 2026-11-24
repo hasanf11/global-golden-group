@@ -1,8 +1,24 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Logo } from './Logo.jsx';
-import { pages, contact } from '../data.js';
-import { Arrow, ArrowUpRight, Close, WhatsApp } from './Icons.jsx';
+import { pages, contact, ui, isAr, setLang } from '../data.js';
+import { Arrow, ArrowUpRight, Close, WhatsApp, Globe } from './Icons.jsx';
+
+function LangButton({ className = '' }) {
+  return (
+    <button
+      type="button"
+      className={`lang-btn ${className}`}
+      onClick={() => setLang(isAr ? 'en' : 'ar')}
+      aria-label={ui.langSwitchLabel}
+      lang={isAr ? 'en' : 'ar'}
+    >
+      <Globe width={16} height={16} />
+      <span className="lang-long">{ui.langSwitch}</span>
+      <span className="lang-short" aria-hidden="true">{ui.langShort}</span>
+    </button>
+  );
+}
 
 export default function Header({ page }) {
   const [scrolled, setScrolled] = useState(false);
@@ -27,13 +43,13 @@ export default function Header({ page }) {
   return (
     <>
       <a className="announce" href={contact.aiPmpUrl}>
-        <span className="announce-badge">New</span>
-        <span className="announce-text">AI-Powered Project Management (AI-PMP) — start learning today</span>
-        <ArrowUpRight width={16} height={16} />
+        <span className="announce-badge">{ui.announceBadge}</span>
+        <span className="announce-text">{ui.announce}</span>
+        <ArrowUpRight className="flip" width={16} height={16} />
       </a>
       <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="container header-inner">
-          <a href="/" className="header-logo" aria-label="Global Golden Group — home">
+          <a href="/" className="header-logo" aria-label={`Global Golden Group — ${ui.home}`}>
             <Logo compact />
           </a>
           <nav className="header-nav" aria-label="Main">
@@ -44,10 +60,11 @@ export default function Header({ page }) {
             ))}
           </nav>
           <div className="header-cta">
-            <a href="/contact/" className="btn btn-dark btn-sm">
-              Book a consultation
+            <LangButton />
+            <a href="/contact/" className="btn btn-dark btn-sm header-book">
+              {ui.bookConsult}
             </a>
-            <button className="burger" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
+            <button className="burger" aria-label={ui.openMenu} aria-expanded={open} onClick={() => setOpen(true)}>
               <span />
               <span />
             </button>
@@ -61,20 +78,20 @@ export default function Header({ page }) {
             className="mobile-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Menu"
+            aria-label={ui.menu}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
             <div className="mobile-menu-top">
-              <a href="/" aria-label="Home"><Logo compact /></a>
-              <button className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
+              <a href="/" aria-label={ui.home}><Logo compact /></a>
+              <button className="icon-btn" aria-label={ui.closeMenu} onClick={() => setOpen(false)}>
                 <Close />
               </button>
             </div>
             <nav className="mobile-menu-nav">
-              {[{ id: 'home', label: 'Home', href: '/' }, ...pages].map((n, i) => (
+              {[{ id: 'home', label: ui.home, href: '/' }, ...pages].map((n, i) => (
                 <motion.a
                   key={n.id}
                   href={n.href}
@@ -89,11 +106,12 @@ export default function Header({ page }) {
               ))}
             </nav>
             <div className="mobile-menu-foot">
+              <LangButton className="lang-btn-block" />
               <a href={contact.aiPmpUrl} className="btn btn-gold btn-block">
-                Start AI-PMP <Arrow />
+                {ui.startAiPmp} <Arrow className="flip" />
               </a>
               <a href={`https://wa.me/${contact.whatsapp}`} className="btn btn-ghost btn-block" target="_blank" rel="noopener">
-                <WhatsApp /> Chat on WhatsApp
+                <WhatsApp /> {ui.chatWhatsApp}
               </a>
             </div>
           </motion.div>

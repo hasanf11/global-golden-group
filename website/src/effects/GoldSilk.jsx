@@ -106,8 +106,10 @@ export default function GoldSilk({ className = '' }) {
       gl.viewport(0, 0, w, h);
       gl.uniform2f(uRes, w, h);
       // focus behind the portrait: right on desktop, lower-middle on phones
-      if (mobile) { gl.uniform2f(uFocus, 0.6, 0.22); gl.uniform1f(uRadius, 1.05); }
-      else { gl.uniform2f(uFocus, 0.78, 0.5); gl.uniform1f(uRadius, 1.25); }
+      const rtl = document.documentElement.dir === 'rtl';
+      const fx = (x) => (rtl ? 1 - x : x);
+      if (mobile) { gl.uniform2f(uFocus, fx(0.6), 0.22); gl.uniform1f(uRadius, 1.05); }
+      else { gl.uniform2f(uFocus, fx(0.78), 0.5); gl.uniform1f(uRadius, 1.25); }
     };
     resize();
     const ro = new ResizeObserver(resize);

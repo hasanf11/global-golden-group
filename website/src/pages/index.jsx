@@ -7,6 +7,10 @@ import {
   Membership, CtaBand,
 } from '../components/Sections.jsx';
 import { Contact } from '../components/Contact.jsx';
+import { ui } from '../data.js';
+
+const H = ui.pageHeroes;
+const hero = (k) => ({ crumb: H[k].crumb, eyebrow: H[k].eyebrow, title: H[k].title[0], accent: H[k].title[1], lede: H[k].lede });
 
 function Home() {
   return (
@@ -26,13 +30,7 @@ function Home() {
 function About() {
   return (
     <>
-      <PageHero
-        crumb="About"
-        eyebrow="About Global Golden Group"
-        title="Twenty-three years of building leaders and organizations"
-        accent={[5, 6]}
-        lede="A professional membership organization founded and led by Dr. Joumana Fakih. We support people around the world to achieve their full potential through high-quality training, consulting and coaching — to Harvard University standards."
-      />
+      <PageHero {...hero('about')} />
       <Highlights />
       <Founder full />
       <Stats />
@@ -48,25 +46,16 @@ function ProgramsPage() {
   const close = useCallback(() => setCourse(null), []);
   return (
     <>
-      <PageHero
-        crumb="Programs"
-        eyebrow="Programs & certifications"
-        title="Learn what moves organizations forward"
-        accent={[4, 5]}
-        lede="AI programs, our signature leadership diploma and 100+ internationally accredited courses — in Arabic and English, in the classroom, live online, self-paced or on-site."
-      >
+      <PageHero {...hero('programs')}>
         <div className="jump">
-          <a href="#ai">AI programs</a>
-          <a href="#signature">Signature diploma</a>
-          <a href="#catalog">Courses &amp; certifications</a>
-          <a href="#methods">Learning methods</a>
+          {H.programs.jump.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </div>
       </PageHero>
       <AiPrograms detailed />
       <Signature />
       <Programs onOpenCourse={setCourse} />
       <Methods />
-      <CtaBand title="Need a program for your whole team?" text="We tailor any program to your organization’s goals and deliver it on-site, online or blended." />
+      <CtaBand title={ui.cta.programsTitle} text={ui.cta.programsText} />
       <CourseSheet course={course} onClose={close} />
     </>
   );
@@ -75,19 +64,11 @@ function ProgramsPage() {
 function Consulting() {
   return (
     <>
-      <PageHero
-        crumb="Consulting"
-        eyebrow="Consulting & coaching"
-        title="Stronger organizations, built from the inside"
-        accent={[0, 1]}
-        lede="Strategy, structure, people and quality — we diagnose what limits your growth and work alongside your leaders until the results show."
-        image="/media/events/c12.webp"
-        imageAlt="Dr. Joumana Fakih facilitating a strategy session"
-      />
+      <PageHero {...hero('consulting')} image="/media/events/c12.webp" imageAlt={H.consulting.imageAlt} />
       <Services />
       <Process />
       <Testimonials />
-      <CtaBand title="Let’s talk about your organization" />
+      <CtaBand title={ui.cta.consultingTitle} />
     </>
   );
 }
@@ -95,13 +76,7 @@ function Consulting() {
 function Impact() {
   return (
     <>
-      <PageHero
-        crumb="Impact"
-        eyebrow="Our impact"
-        title="20,000 professionals. 30 sectors. Real results."
-        accent={[0, 1]}
-        lede="From ministries in Oman and the UAE to the Lebanese Red Cross, international NGOs and fast-growing companies — this is what our work looks like."
-      />
+      <PageHero {...hero('impact')} />
       <Stats />
       <Gallery />
       <Voices />
@@ -116,13 +91,7 @@ function Impact() {
 function ContactPage() {
   return (
     <>
-      <PageHero
-        crumb="Contact"
-        eyebrow="Contact"
-        title="Let’s build your next leaders together"
-        accent={[4, 5]}
-        lede="Tell us about your team or your goals. We reply within one business day."
-      />
+      <PageHero {...hero('contact')} />
       <Contact />
     </>
   );

@@ -2,17 +2,9 @@ import { useEffect, useState } from 'react';
 import { Reveal, SplitWords } from '../effects/primitives.jsx';
 import { Logo } from './Logo.jsx';
 import * as I from './Icons.jsx';
-import { contact, regionalDesks, pages } from '../data.js';
+import { contact, regionalDesks, pages, ui, interests, isAr } from '../data.js';
 
-const interests = [
-  'Training for my team / organization',
-  'Individual enrollment',
-  'AI-PMP Program',
-  'Strategic Business & Leadership Diploma',
-  'Consulting (OD, ISO, recruitment)',
-  'Executive coaching',
-  'Other',
-];
+const C = ui.contactPage;
 
 export function Contact() {
   const [state, setState] = useState('idle'); // idle | sending | sent | error
@@ -42,32 +34,32 @@ export function Contact() {
     <section className="section contact contact-page" id="contact">
       <div className="container contact-grid">
         <div className="contact-info">
-          <Reveal as="h2" className="h3">Talk to us directly</Reveal>
+          <Reveal as="h2" className="h3">{C.direct}</Reveal>
 
           <Reveal className="contact-cards" delay={0.15}>
             <a className="c-card c-wa" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener">
               <span className="c-ic"><I.WhatsApp /></span>
-              <span><small>WhatsApp</small>{contact.phones[0]}</span>
+              <span><small>{C.whatsapp}</small><bdi dir="ltr">{contact.phones[0]}</bdi></span>
               <I.ArrowUpRight className="c-go" width={18} height={18} />
             </a>
             <a className="c-card" href={`mailto:${contact.email}`}>
               <span className="c-ic"><I.Mail /></span>
-              <span><small>Email</small>{contact.email}</span>
+              <span><small>{C.email}</small><bdi dir="ltr">{contact.email}</bdi></span>
               <I.ArrowUpRight className="c-go" width={18} height={18} />
             </a>
             <a className="c-card" href={`tel:${contact.phones[1].replace(/\s/g, '')}`}>
               <span className="c-ic"><I.Phone /></span>
-              <span><small>Phone</small>{contact.phones[1]}</span>
+              <span><small>{C.phone}</small><bdi dir="ltr">{contact.phones[1]}</bdi></span>
               <I.ArrowUpRight className="c-go" width={18} height={18} />
             </a>
             <div className="c-card c-static">
               <span className="c-ic"><I.Pin /></span>
-              <span><small>Headquarters</small>{contact.address[0]}, {contact.address[1]}</span>
+              <span><small>{C.hq}</small>{contact.address.join(isAr ? '، ' : ', ')}</span>
             </div>
           </Reveal>
 
           <Reveal className="desks" delay={0.2}>
-            <p className="desks-k">Regional desks</p>
+            <p className="desks-k">{C.desks}</p>
             <ul>
               {regionalDesks.map(([city, mail]) => (
                 <li key={city}><a href={`mailto:${mail}`}>{city}</a></li>
@@ -80,59 +72,59 @@ export function Contact() {
           {state === 'sent' ? (
             <div className="form-done" role="status">
               <span className="done-ic"><I.Check width={28} height={28} /></span>
-              <h3 className="h3">Thank you — message received.</h3>
-              <p className="body">Our team will be in touch shortly. For anything urgent, reach us on WhatsApp.</p>
-              <button className="btn btn-ghost" onClick={() => setState('idle')}>Send another message</button>
+              <h3 className="h3">{C.doneTitle}</h3>
+              <p className="body">{C.doneText}</p>
+              <button className="btn btn-ghost" onClick={() => setState('idle')}>{C.another}</button>
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
               <div className="field-row">
                 <label className="field">
-                  <span>Full name</span>
+                  <span>{C.name}</span>
                   <input name="name" required autoComplete="name" maxLength={120} />
                 </label>
                 <label className="field">
-                  <span>Job title</span>
+                  <span>{C.title}</span>
                   <input name="title" autoComplete="organization-title" maxLength={120} />
                 </label>
               </div>
               <div className="field-row">
                 <label className="field">
-                  <span>Organization</span>
+                  <span>{C.company}</span>
                   <input name="company" autoComplete="organization" maxLength={160} />
                 </label>
                 <label className="field">
-                  <span>Phone / WhatsApp</span>
+                  <span>{C.phoneField}</span>
                   <input name="phone" type="tel" autoComplete="tel" maxLength={40} />
                 </label>
               </div>
               <label className="field">
-                <span>Work email</span>
+                <span>{C.emailField}</span>
                 <input name="email" type="email" required autoComplete="email" maxLength={160} />
               </label>
               <label className="field">
-                <span>I’m interested in</span>
+                <span>{C.interest}</span>
                 <select name="interest" value={interest || interests[0]} onChange={(e) => setInterest(e.target.value)}>
                   {options.map((x) => <option key={x}>{x}</option>)}
                 </select>
               </label>
               <label className="field">
-                <span>Message</span>
-                <textarea name="message" rows={4} maxLength={3000} placeholder="Team size, timing, goals…" />
+                <span>{C.message}</span>
+                <textarea name="message" rows={4} maxLength={3000} placeholder={C.messagePh} />
               </label>
               {/* honeypot */}
               <label className="hp" aria-hidden="true">
                 Website <input name="website" tabIndex={-1} autoComplete="off" />
               </label>
               <button className="btn btn-dark btn-block" disabled={state === 'sending'}>
-                {state === 'sending' ? 'Sending…' : <>Send message <I.Arrow /></>}
+                {state === 'sending' ? C.sending : <>{C.send} <I.Arrow className="flip" /></>}
               </button>
               {state === 'error' && (
                 <p className="form-error" role="alert">
-                  Something went wrong. Please email us at <a href={`mailto:${contact.email}`}>{contact.email}</a> or message us on WhatsApp.
+                  {C.error} <a href={`mailto:${contact.email}`}><bdi dir="ltr">{contact.email}</bdi></a>
                 </p>
               )}
-              <p className="form-note">We respect your privacy and never share your details.</p>
+              <p className="form-note">{C.note}</p>
             </form>
           )}
         </Reveal>
@@ -149,26 +141,25 @@ export function Footer() {
           <div className="footer-brand">
             <Logo light />
             <p>
-              A professional membership organization supporting people around the world to achieve their
-              full potential through high-quality training, consulting and coaching.
+              {ui.footer.about}
             </p>
           </div>
           <nav className="footer-nav" aria-label="Footer">
-            <p className="footer-k">Explore</p>
-            <a href="/">Home</a>
+            <p className="footer-k">{ui.footer.explore}</p>
+            <a href="/">{ui.home}</a>
             {pages.map((n) => <a key={n.id} href={n.href}>{n.label}</a>)}
-            <a href={contact.aiPmpUrl}>AI-PMP Program</a>
-            <a href="/files/GGGROUP_Company_Profile.pdf" target="_blank" rel="noopener">Company profile (PDF)</a>
+            <a href={contact.aiPmpUrl}>{ui.footer.aiPmp}</a>
+            <a href="/files/GGGROUP_Company_Profile.pdf" target="_blank" rel="noopener">{ui.footer.profile}</a>
           </nav>
           <div className="footer-nav">
-            <p className="footer-k">Reach us</p>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            {contact.phones.map((p) => <a key={p} href={`tel:${p.replace(/\s/g, '')}`}>{p}</a>)}
+            <p className="footer-k">{ui.footer.reach}</p>
+            <a href={`mailto:${contact.email}`}><bdi dir="ltr">{contact.email}</bdi></a>
+            {contact.phones.map((p) => <a key={p} href={`tel:${p.replace(/\s/g, '')}`}><bdi dir="ltr">{p}</bdi></a>)}
             <span>{contact.address[1]}</span>
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Global Golden Group. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {ui.footer.rights}</p>
           <div className="socials">
             <a href={contact.instagramFounder} target="_blank" rel="noopener" aria-label="Dr. Joumana Fakih on Instagram"><I.Instagram /></a>
             <a href={contact.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><I.LinkedIn /></a>
@@ -196,11 +187,11 @@ export function MobileDock() {
   }, []);
   return (
     <div className={`dock ${show ? 'is-on' : ''}`} aria-hidden={!show}>
-      <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" className="dock-wa" aria-label="Chat on WhatsApp" tabIndex={show ? 0 : -1}>
+      <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" className="dock-wa" aria-label={ui.chatWhatsApp} tabIndex={show ? 0 : -1}>
         <I.WhatsApp width={22} height={22} />
       </a>
-      <a href="/contact/" className="dock-btn dock-ghost" tabIndex={show ? 0 : -1}>Enquire</a>
-      <a href={contact.aiPmpUrl} className="dock-btn dock-gold" tabIndex={show ? 0 : -1}>Start AI-PMP</a>
+      <a href="/contact/" className="dock-btn dock-ghost" tabIndex={show ? 0 : -1}>{ui.dock.enquire}</a>
+      <a href={contact.aiPmpUrl} className="dock-btn dock-gold" tabIndex={show ? 0 : -1}>{ui.dock.start}</a>
     </div>
   );
 }

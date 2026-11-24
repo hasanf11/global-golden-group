@@ -18,7 +18,20 @@ Each page is a real HTML file at its own URL (good for Google and link previews)
 | `/contact/` | WhatsApp/email/phone, regional desks, enquiry form |
 
 Page content is composed in `src/pages/index.jsx`; section components live in
-`src/components/Sections.jsx`. **All text lives in `src/data.js`.**
+`src/components/Sections.jsx`.
+
+## English / Arabic
+
+The language button in the header (and in the phone menu) switches the whole site between
+English and Arabic. The choice is remembered on that device, and links can force a language
+with `?lang=ar` or `?lang=en` (for example `https://www.gggroup.pro/programs/?lang=ar`).
+
+- **All English text** is in `src/data.en.js`, and **all Arabic text** in `src/data.ar.js`.
+  Both have the same structure; change a sentence in one, and change it in the other.
+  Anything missing from the Arabic file falls back to English.
+- Arabic switches the layout to right-to-left and uses El Messiri (headings) and
+  IBM Plex Sans Arabic (text). These fonts only download for Arabic visitors.
+- The logo stays in English in both languages.
 
 Sources: the company profile PDF, `img/Diplomas Content/*.docx`, the old site's media, and the
 current registration pages at `gggroup.pro/register/` (figures, AI programs, newer photos).
