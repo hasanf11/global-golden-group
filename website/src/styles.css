@@ -724,7 +724,7 @@ html.is-switching body { opacity: 0; transition: opacity 0.18s ease; }
 }
 [dir='rtl'] body { line-height: 1.8; }
 /* letter-spacing breaks Arabic letter joining */
-[dir='rtl'] body *:not(.logo-name):not(.logo-sub):not(.ai-short):not(.mod-code):not(.track-code) { letter-spacing: 0 !important; }
+[dir='rtl'] body *:not(.logo-name):not(.logo-sub):not(.ai-short):not(.mod-code):not(.track-code):not(.footer-word):not(.lp-short):not(.lp-price):not(.ai-price) { letter-spacing: 0 !important; }
 [dir='rtl'] .logo-name, [dir='rtl'] .logo-sub { font-family: 'Manrope Variable', 'Manrope', system-ui, sans-serif; }
 [dir='rtl'] em, [dir='rtl'] .founder-quote p, [dir='rtl'] .hero-title em, [dir='rtl'] .page-title em { font-style: normal; }
 
@@ -1176,3 +1176,17 @@ html.is-switching body { opacity: 0; transition: opacity 0.18s ease; }
     transition: transform 0.55s var(--ease), opacity 0.3s ease, visibility 0s;
   }
 }
+
+/* English brand words keep the English typography in Arabic mode too (like the logo) */
+[dir='rtl'] .footer-word,
+[dir='rtl'] .lp-short,
+[dir='rtl'] .aipmp-card:not(.is-quiet) .ai-short,
+[dir='rtl'] .lp-price,
+[dir='rtl'] .ai-price,
+[dir='rtl'] .lp-price-chip strong,
+[dir='rtl'] .notfound-code {
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  font-weight: 300;
+}
+[dir='rtl'] .footer-word { direction: ltr; }
+[dir='rtl'] .lp-price-chip strong, [dir='rtl'] .ai-price { font-weight: 500; }
