@@ -1196,3 +1196,18 @@ html.is-switching body { opacity: 0; transition: opacity 0.18s ease; }
 .gold-text { padding: 0.1em 0.16em 0.24em; margin: -0.1em -0.16em -0.24em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 p.gold-text, .highlight-k, .lp-short, .lp-price, .notfound-code, .ai-short { display: inline-block; }
 .hero-title em.gold-text { padding-right: 0.22em; margin-right: -0.22em; }
+
+/* AI program cards side by side: every row (tag, name, title, text, facts, buttons)
+   lines up across both cards, whatever the text length (CSS subgrid). */
+@media (min-width: 961px) {
+  @supports (grid-template-rows: subgrid) {
+    .ai-cards { grid-template-rows: repeat(6, auto); row-gap: 0; }
+    .ai-cards > .ai-card-wrap,
+    .ai-cards .aipmp-card,
+    .ai-cards .aipmp-card-inner { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; height: auto; }
+    .ai-cards .aipmp-card-inner { align-content: start; }
+    .ai-cards .ai-title { align-self: start; }
+    .ai-cards .ai-facts { align-self: start; }
+    .ai-cards .ai-actions { align-self: end; }
+  }
+}
