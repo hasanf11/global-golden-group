@@ -1,0 +1,442 @@
+// All site copy lives here so it can be updated without touching components.
+// Sources: GGGROUP Company Profile (public_html/files), diploma content documents
+// (public_html/img/Diplomas Content) and the previous gggroup.pro site.
+
+export const contact = {
+  email: 'headquarter@gggroup.pro',
+  phones: ['+961 3 643 382', '+961 71 140 631'],
+  whatsapp: '9613643382',
+  address: ['Hazmiyeh, Mar Mkhayel Boulevard Bldg, 6th Floor', 'Baabda, Lebanon'],
+  instagramFounder: 'https://www.instagram.com/dr.joumanafakih/',
+  instagram: 'https://www.instagram.com/globalgoldengroup/',
+  facebook: 'https://www.facebook.com/globalgoldengroup',
+  youtube: 'https://www.youtube.com/channel/UC1VqPOTQzz3rHabKgCcEwLA',
+  aiPmpUrl: '/register/ai-pmp.php',
+};
+
+export const nav = [
+  { id: 'about', label: 'About' },
+  { id: 'programs', label: 'Programs' },
+  { id: 'services', label: 'Consulting' },
+  { id: 'impact', label: 'Impact' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export const stats = [
+  { value: 6000, suffix: '+', label: 'Professionals trained worldwide' },
+  { value: 200, suffix: '+', label: 'Projects with corporates, governments & NGOs' },
+  { value: 50, suffix: '+', label: 'Countries represented by our members' },
+  { value: 6, suffix: '', label: 'Countries of presence' },
+];
+
+export const credentials = [
+  'Business & Leadership — Harvard University',
+  'HR Management — American University of Beirut',
+  'PhD, Human Resources & Organization Development',
+  'Certified Master Coach — ATD',
+];
+
+export const values = ['Passion', 'Professionalism', 'Empowerment', 'Integrity', 'Community', 'Hunger to Learn'];
+
+export const presence = ['Lebanon', 'UAE', 'Oman', 'United Kingdom', 'Canada', 'USA'];
+
+export const regionalDesks = [
+  ['USA', 'usa-info@gggroup.pro'],
+  ['London', 'london-info@gggroup.pro'],
+  ['Paris', 'paris-info@gggroup.pro'],
+  ['Dubai', 'dubai-info@gggroup.pro'],
+  ['Abu Dhabi', 'abudhabi-info@gggroup.pro'],
+  ['Muscat', 'muscat-info@gggroup.pro'],
+  ['Egypt', 'egypt-info@gggroup.pro'],
+];
+
+export const tiers = [
+  {
+    level: 'Bronze',
+    award: 'Bronze Award Certificate',
+    title: 'Certified Professional Manager',
+    tone: 'bronze',
+    modules: [
+      ['SBLB1.1', 'Human Resource Management', 'HRM'],
+      ['SBLB1.2', 'Project Management Professional', 'PMP'],
+      ['SBLB1.3', 'Monitoring & Evaluation Certificate', 'MEC'],
+    ],
+  },
+  {
+    level: 'Silver',
+    award: 'Silver Award Certificate',
+    title: 'Mini-MBA',
+    tone: 'silver',
+    modules: [
+      ['SBLS2.1', 'Organizational Leadership Certificate', 'OLC'],
+      ['SBLS2.2', 'Organizational Strategic Planning', 'OSP'],
+      ['SBLS2.3', 'Public Relations Management', 'PRM'],
+    ],
+  },
+  {
+    level: 'Golden',
+    award: 'Golden Award Certificate',
+    title: 'Certified Management Consultant',
+    tone: 'gold',
+    modules: [
+      ['SBLG3.1', 'Total Quality Management', 'TQM'],
+      ['SBLG3.2', 'Business Analysis Certificate', 'BAC'],
+    ],
+  },
+];
+
+// Detailed course pages (from the diploma content documents).
+export const courses = [
+  {
+    id: 'pm',
+    title: 'Applied Project Management',
+    tag: 'Project Management',
+    hours: 16,
+    summary:
+      'Apply the generally recognized practices of project management — from charter to closure — to deliver projects on scope, schedule and budget.',
+    aim: 'Project management allows for effective change management and makes it less of a complex task. This course equips participants to apply the generally recognized practices of project management to successfully manage projects.',
+    outcomes: [
+      'Articulate the importance of project management in any business project',
+      'Define clear project objectives with measurable outcomes',
+      'Create a Work Breakdown Structure and a manageable schedule',
+      'Control scope creep through structured change control',
+      'Use tools and techniques to manage execution and lead high-performing teams',
+    ],
+    content: [
+      'Global project & program management standards',
+      'The five process groups and ten knowledge areas (PMBOK® Guide)',
+      'Building a world-class project management plan',
+      'Scope, cost and schedule baselines to evaluate progress',
+      'Critical Path Method, risk analysis and risk response planning',
+      'Procurement, quality assurance, stakeholder management and closure',
+    ],
+    method:
+      'Interactive facilitation, practical exercises and group work. Each participant works on a real project from planning to final presentation. No tests, no exams — progress is measured by pre- and post-course self-assessment.',
+  },
+  {
+    id: 'olc',
+    title: 'Organizational Leadership Challenge',
+    tag: 'Leadership',
+    hours: 16,
+    summary:
+      'What effective leadership really requires — vision, ethics, charisma and the difference between managing, administering and leading.',
+    aim: "Based on Dr. Quinn Mills' “Leadership: How to Lead, How to Live”, used at Harvard Business School, this course asks the crucial questions about leadership in today's organizations.",
+    outcomes: [
+      'Define leadership and explain why it matters',
+      'Set and write a compelling vision',
+      'Distinguish leadership from management and administration',
+      'Apply the situational leadership model and leadership archetypes',
+      'Navigate the risks of leading change',
+    ],
+    content: [
+      'Leadership theories, including Fiedler’s contingency theory',
+      'The role of ethics and charisma in leadership',
+      'The seven bases for leadership',
+      'Why formal authority alone does not guarantee leadership',
+      'Central skills for effective leadership and how to develop them',
+    ],
+    method: 'Lectures, workshops, exercises, case studies, group work and group presentations.',
+  },
+  {
+    id: 'osp',
+    title: 'Organizational Strategic Planning',
+    tag: 'Strategy',
+    hours: 16,
+    summary:
+      'Lead the strategic planning process end-to-end using the Pfeiffer model — from values and vision to gap analysis and implementation.',
+    aim: 'Strategic planning gets leaders to think strategically about long-term viability. Participants gain a detailed understanding of the planning process through the strategic change cycle.',
+    outcomes: [
+      'Use strategic planning to create quantum leaps in growth',
+      'Apply the Pfeiffer model step by step',
+      'Master strategic thinking, analysis, SBUs, LOBs and KPIs',
+      'Translate strategy into operational and alternative plans',
+    ],
+    content: [
+      'Strategic vs. executive / operational planning',
+      'Pfeiffer, Scenario Planning, SWOT and PMSP models',
+      'Values, vision and mission formation',
+      'Performance evaluation and gap analysis',
+      'Implementation planning and integration with operations',
+    ],
+    method:
+      'Highly interactive: handbook, lectures, videos, case studies, group work and an “Ask the Expert” feature for direct questions.',
+  },
+  {
+    id: 'hrm',
+    title: 'Modern Human Resources Management',
+    tag: 'Human Resources',
+    hours: 16,
+    summary:
+      'A company cannot grow without its leaders growing first. Build an HR function that attracts, develops and retains great people.',
+    aim: 'Provide a critical understanding of HRM theory, policy and practice, with emphasis on HR practices in organizations and the labor-market factors that shape policy choices.',
+    outcomes: [
+      'Understand the strategic significance of HRM',
+      'Design recruitment, appraisal, rewards and equal-opportunity policies',
+      'Assess the impact of HR policies on employees',
+      'Earn an internationally accredited certificate',
+    ],
+    content: [
+      'People management in a global context',
+      'HRM and strategy, HR planning',
+      'Recruitment, selection and interviewing',
+      'Job analysis and job design',
+      'Motivation, involvement and conflict at work',
+      'Performance management and rewards',
+    ],
+    method: 'Interactive lectures, workshops, case studies, group work and presentations.',
+  },
+  {
+    id: 'me',
+    title: 'Monitoring & Evaluation',
+    tag: 'Programs & NGOs',
+    hours: 16,
+    summary:
+      'Identify the most valuable use of resources and judge — objectively — whether programs succeed.',
+    aim: 'Strengthen the capacity of managers, planners, policy makers and donors to monitor and evaluate programs for improved effectiveness and efficiency.',
+    outcomes: [
+      'Master M&E terminology and the difference between monitoring and evaluation',
+      'Use M&E data for planning, management and improvement',
+      'Define Key Performance Indicators',
+      'Build a program-specific M&E plan and results framework',
+    ],
+    content: [
+      'Program management cycle and M&E cycles',
+      'Logical framework for strategic planning',
+      'Quantitative and qualitative data-collection tools',
+      'Structuring technical reports and recommendations',
+      'Preparing the final M&E plan',
+    ],
+    method: 'Workshop format with practical group work on a real project.',
+  },
+  {
+    id: 'tqm',
+    title: 'Total Quality Management',
+    tag: 'Quality',
+    hours: 16,
+    summary:
+      'Improve internal processes and customer satisfaction through continual improvement, benchmarking and performance excellence.',
+    aim: 'Understand TQM and the process of improving the quality of goods and services through continual improvement of internal practices — and sustaining it to retain customer loyalty.',
+    outcomes: [
+      'Identify customer needs and the voice of the customer',
+      'Measure the cost of poor quality and process effectiveness',
+      'Apply benchmarking and process reengineering',
+      'Select a performance-excellence framework and KPIs',
+    ],
+    content: [
+      'Core values and paradigms of TQM',
+      'Deming Prize, Kaizen, Gemba Kaizen and Six Sigma',
+      'Quality Function Deployment (QFD)',
+      'Organizational learning, renewal and change management',
+      'Strategic quality management',
+    ],
+    method: 'Lectures, tutorials and mini case studies, with directed self-study.',
+  },
+  {
+    id: 'bac',
+    title: 'Business Analysis Certificate',
+    tag: 'Business Analysis',
+    hours: 16,
+    summary:
+      'Act as the bridge between business ideas and business capabilities — define needs and recommend solutions that deliver value.',
+    aim: 'Develop analytical, critical-thinking and decision-making skills to create solutions to business problems — beginning with defining, analyzing and documenting requirements.',
+    outcomes: [
+      'Analyze and develop sustainable business models',
+      'Run feasibility and business-model analysis on new ideas',
+      'Document and manage requirements end-to-end',
+      'Perform gap, problem, needs and cost-benefit analysis',
+    ],
+    content: [
+      'Business Model Canvas: value propositions, segments, channels',
+      'Revenue, pricing and cost structures',
+      'Business plan components and pro-forma financials',
+      'Test plans, quality control and data interpretation',
+    ],
+    method: 'Lectures, high interaction, group discussions and case studies with problem-based assignments.',
+  },
+  {
+    id: 'pr',
+    title: 'Public Relations Management',
+    tag: 'Communication',
+    hours: 16,
+    summary:
+      'Use PR to build credibility, earn media and social presence, and keep a consistent voice across every communication.',
+    aim: 'Discover PR as the practice of managing the flow of information between an organization and the public — and use it as a key management function and reputation strategy.',
+    outcomes: [
+      'Plan and run a PR campaign',
+      'Manage media relations and events',
+      'Apply PR ethics and the PR planning process',
+      'Understand PR inside organizations and consultancies',
+    ],
+    content: [
+      'Meaning and development of public relations',
+      'PR as a management function',
+      'Event management and media relations',
+      'Award-winning campaign examples',
+    ],
+    method: 'Lectures, tutorials and mini case studies, with directed self-study.',
+  },
+];
+
+export const diplomas = [
+  'Strategic Business Management',
+  'NGO’s Management',
+  'Educational Driving License',
+  'Modern Human Resources',
+  'Public Relations Management',
+  'Leadership Challenge',
+  'Marketing & Sales Management',
+  'Life & Career Coaching',
+  'Training of Trainers (TOT)',
+];
+
+export const tracks = [
+  {
+    code: 'BM1',
+    name: 'Business & Management',
+    items: ['Certified Professional Management', 'Professional Entrepreneurial Skills', 'Family Business Management', 'Advanced Human Resource Management', 'Customer Relationship Management', 'Personal Assistant & Executive Secretarial Skills', 'Managing & Leading Successful Change', 'Marketing & Sales Management', 'Construction Management', 'Retail Management'],
+  },
+  {
+    code: 'OLC2',
+    name: 'Organizational Leadership',
+    items: ['Leading Global Businesses', 'Organizational Leadership Development', 'Strategic Leadership & Management', 'Executive Leadership', 'Leadership Development for Women', 'Digital Transformational Leadership Strategies', 'Managing & Leading Successful Change', 'Organizational Strategic Planning', 'Innovation Leadership', 'Finding Your VOICE as a Leader'],
+  },
+  {
+    code: 'ENT3',
+    name: 'Engineering & Technology',
+    items: ['General IT Skills', 'Professional Communication, Spoken & Written', 'Writing Professional Proposals & Closing Deals', 'Electric Power Transmission & Distribution', 'MEP Engineering', 'AutoCAD & Revit', 'Computer Hardware & Network Engineering', 'Engineering Applications', 'Software Engineering', 'Reliability & Maintenance Engineering'],
+  },
+  {
+    code: 'HSE4',
+    name: 'Health, Safety & Environment',
+    items: ['Oil & Gas Operational Safety', 'Health & Safety Management Professional', 'Health & Safety for Directors & Senior Managers', 'Humanitarian Response to Conflict & Disaster', 'Fire & Safety Engineering', 'Emergency Management & Disaster Preparedness', 'Logistics Management & Supply Chain', 'Behavioral Safety', 'Occupational Health & Safety Management', 'Master the Nutritional Science'],
+  },
+  {
+    code: 'AFB5',
+    name: 'Accounting, Finance & Banking',
+    items: ['Financial Management', 'Finance & Accounting for Non-financial Managers', 'Computerized Accounting', 'Financial Planning', 'Retail Banking & Consumer Lending', 'General Banking', 'Business & Commercial Banking', 'Forensic Accounting', 'Investments & Wealth Management', 'ROI Investment'],
+  },
+  {
+    code: 'AUD6',
+    name: 'Internal, External & Lead Auditor',
+    items: ['Certified External Auditor', 'ISO (QMS) Human Resource Management', 'ISO (QMS) Lead Auditor', 'ISO 14001 (EMS) Lead Auditor', 'OHSAS 18001 Lead Auditor', 'ISO 22000 (FSMS) Lead Auditor', 'ISO 27001 (ISMS) Lead Auditor', 'ISO 22301 (Business Continuity) Lead Auditor', 'ISO 50001 (Energy Management) Lead Auditor'],
+  },
+  {
+    code: 'PTD7',
+    name: 'Professional Teaching & Education',
+    items: ['Training of Trainers (TOT)', 'Educational Driving License', 'Certified Professional Coordinator', 'Certified Professional Teacher', 'Modern Student Assessment Methodologies', 'Differentiated Learning', '21st Century Skills', 'Early Childhood Methods', 'Language & Literacy', 'Educational Psychology'],
+  },
+  {
+    code: 'DMC8',
+    name: 'Digital Media & Communication',
+    items: ['Social Media Specialist', 'Social Media Etiquette', 'Digital Marketing Specialist', 'Journalism Certification', 'Journalism & Strategic Communication', 'International Etiquettes & Protocols', 'Business Etiquette', 'Radio & Television Presentation Skills', 'Strategic International Communication', 'Public Relations Management'],
+  },
+  {
+    code: 'CLC9',
+    name: 'Certified Life Coaching',
+    items: ['Life Coaching Certificate', 'Coaching Skills for Managers', 'Career Coaching Certificate', 'Goal Setting to Success', 'Life Balance Planning', 'Happiness Life Coach Certification', 'Certified Relationship Workshop Facilitator', 'The Science of Well-Being', 'Mindshift: Break Through Obstacles to Learning', 'Designing Your Personal Wellness Plan'],
+  },
+  {
+    code: 'SSS10',
+    name: 'Top 10 Soft Skills for Success',
+    items: ['Emotional Intelligence', 'Effective Time Management', 'Presentation & Public Speaking', 'Negotiation & Influencing', 'Effective Modern Communication', 'Stress Management', 'Business Writing', 'Problem-Solving Techniques', 'Creative Thinking Strategies', 'Focused Critical Thinking'],
+  },
+];
+
+export const services = [
+  {
+    title: 'Organizational Development',
+    text: 'We help organizations formulate, implement and improve corporate strategy — strengthening processes, structure, talent management, marketing & sales, customer service, IT infrastructure and resource management.',
+    points: ['Strategy formulation & execution', 'Structure & process redesign', 'Talent & performance systems'],
+  },
+  {
+    title: 'Executive Coaching',
+    text: 'One-to-one and team coaching for leaders, led by an ATD Certified Master Coach — focused on decisions, influence and leading through change.',
+    points: ['C-suite & senior managers', 'Emerging leaders', 'Leadership teams'],
+  },
+  {
+    title: 'Hiring & Recruiting Talent',
+    text: 'Finding the right talent can be difficult, costly and slow. It doesn’t have to be. Our crafted processes match you with the right people — we know what to do, and we do it for you.',
+    points: ['Executive search', 'Assessment & selection', 'Onboarding design'],
+  },
+  {
+    title: 'Quality Management — ISO',
+    text: 'In-house expertise developing and implementing international standards in hundreds of organizations, plus consultancy across all organizational functions and best practices.',
+    points: ['ISO 9001 · OHSAS 18001', 'ISO 22000 · ISO 27001', 'ISO 50001'],
+  },
+];
+
+export const methods = [
+  { title: 'Instructor-Led', text: 'Classroom programs led by Dr. Joumana and senior faculty.', img: 'instructor' },
+  { title: 'Online Live', text: 'Real-time virtual classrooms — interactive, from anywhere.', img: 'online-live' },
+  { title: 'Online Anytime', text: 'Self-paced learning that fits an executive calendar.', img: 'online' },
+  { title: 'On-Site', text: 'Delivered at your premises for your whole team.', img: 'onsite' },
+  { title: 'Tailored', text: 'Programs designed around your organization’s goals.', img: 'tailored' },
+];
+
+export const testimonials = [
+  {
+    quote:
+      'Even with 32 years of experience in design & construction management, and 14 years of projects in Lebanon and abroad, my team and I gained a lot from Dr. Joumana.',
+    name: 'Chadi Massaad',
+    role: 'Member of Parliament · Chairman, CMG',
+  },
+  {
+    quote:
+      'Our managers and future leaders loved Joumana’s practical, common-sense approach. We would recommend her to anyone looking to create healthy, thriving, positive, respectful workplaces.',
+    name: 'Mustafa Abo Atia',
+    role: 'General Manager, Al-Nidaa Alinsani Hospital',
+  },
+  {
+    quote:
+      'Joumana is one of the most pleasant people you will ever meet or work with. Her enthusiasm and creativity, coupled with a great sense of adaptability, make her a true leader and a passionate professional trainer.',
+    name: 'Franck Royer',
+    role: 'General Manager, Le Bristol Hotel',
+  },
+  {
+    quote:
+      'Thank you a million times for all the effort and the positive impact you created during the sessions. The interaction and participation among us were just great.',
+    name: 'Joe Chakhtoura',
+    role: 'Engineer · Project Management Professional',
+  },
+];
+
+// Training photos. `place` is shown as a caption.
+export const gallery = [
+  { src: 'ceremony', place: 'Graduation ceremony · Lebanon' },
+  { src: 'redcross-room', place: 'Lebanese Red Cross · Leadership program' },
+  { src: 'workshop-3', place: 'Strategic Business & Leadership Diploma' },
+  { src: 'i-005-052', place: 'Strategic training · Gulf region' },
+  { src: 'graduates', place: 'Certified cohort · Lebanon' },
+  { src: 'session-5', place: 'Executive workshop' },
+  { src: 'workshop-1', place: 'Team-building simulation' },
+  { src: 'redcross-group', place: 'Lebanese Red Cross cohort' },
+  { src: 'oman-team', place: 'Strategic planning · Oman' },
+  { src: 'workshop-2', place: 'Project Management for Engineers' },
+  { src: 'session-4', place: 'Organizational Leadership Challenge' },
+  { src: 'wide', place: 'Senior management program' },
+];
+
+export const gallery2 = [
+  { src: 'oman-ministry', place: 'Muscat, Oman' },
+  { src: 'presenting', place: 'Recruitment & selection masterclass' },
+  { src: 'irc', place: 'International Rescue Committee · Lebanon' },
+  { src: 'oman-cert', place: 'Certification · Oman' },
+  { src: 'cert-handover', place: 'Strategic Business & Leadership Diploma' },
+  { src: 'IMG_3877', place: 'Leading the room' },
+  { src: 'diploma-banner', place: 'Professional Manager Skills' },
+];
+
+// Instagram reels. Drop MP4 files in public/media/reels/ and list them here:
+// { video: 'reel-1.mp4', poster: 'reel-1.webp', title: '...', url: 'https://www.instagram.com/reel/...' }
+// Until videos are added, the section shows photo cards that link to Instagram.
+export const reels = [];
+
+export const reelPlaceholders = [
+  { poster: 'gallery/presenting', title: 'How great leaders recruit' },
+  { poster: 'gallery/IMG_3877', title: 'Leading the room' },
+  { poster: 'gallery/oman-ministry', title: 'Strategy in practice' },
+  { poster: 'gallery/irc', title: 'Building capacity with NGOs' },
+];
+
+// Client logos (public/media/clients). Dark-background logos are excluded from the grayscale loop.
+export const clientLogos = ['c00', 'c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'c26', 'c28', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'c40', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46', 'c48'];

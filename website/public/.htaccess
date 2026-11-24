@@ -1,0 +1,59 @@
+# Global Golden Group — new website
+# Serve the new site's index.html first; the old PHP site (index.php), /rcms and
+# /register/ pages keep working because they are separate files.
+DirectoryIndex index.html index.php
+
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Old site links (?page=...) -> matching section of the new one-page site
+RewriteCond %{REQUEST_URI} ^/(index\.php)?$
+RewriteCond %{QUERY_STRING} (^|&)page=(about)(&|$)
+RewriteRule ^ /#about [NE,R=301,L]
+RewriteCond %{REQUEST_URI} ^/(index\.php)?$
+RewriteCond %{QUERY_STRING} (^|&)page=(diplomas|diploma-details|course-plan|course-details|search-courses|upcoming-courses|learning-methods|method-details)(&|$)
+RewriteRule ^ /#programs [NE,R=301,L]
+RewriteCond %{REQUEST_URI} ^/(index\.php)?$
+RewriteCond %{QUERY_STRING} (^|&)page=(services)(&|$)
+RewriteRule ^ /#services [NE,R=301,L]
+RewriteCond %{REQUEST_URI} ^/(index\.php)?$
+RewriteCond %{QUERY_STRING} (^|&)page=(our-clients|clients-say|portfolio|portfolio-details|bulliten|bulliten-details)(&|$)
+RewriteRule ^ /#impact [NE,R=301,L]
+RewriteCond %{REQUEST_URI} ^/(index\.php)?$
+RewriteCond %{QUERY_STRING} (^|&)page=(contact|subscribe|membership)(&|$)
+RewriteRule ^ /#contact [NE,R=301,L]
+RewriteCond %{REQUEST_URI} ^/(index\.php)?$
+RewriteCond %{QUERY_STRING} (^|&)page=(home)(&|$)
+RewriteRule ^ / [R=301,L]
+
+# Caching: hashed build assets and media are long-lived; HTML always revalidates
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2|webp|jpg|png|svg|mp4)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json
+</IfModule>
+AddType video/mp4 .mp4
+AddType image/webp .webp
+
+ErrorDocument 403     /cgi-sys/403_def.html
+ErrorDocument 404     /cgi-sys/404_def.html
+ErrorDocument 500     /cgi-sys/500_def.html
+ErrorDocument 502     /cgi-sys/502_def.html
+ErrorDocument 503     /cgi-sys/503_def.html
+ErrorDocument 504     /cgi-sys/504_def.html
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php74” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php74___lsphp .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
