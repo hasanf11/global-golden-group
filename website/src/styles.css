@@ -979,3 +979,109 @@ html.is-switching body { opacity: 0; transition: opacity 0.18s ease; }
 .header.is-on-dark .lang-btn svg { color: var(--gold-300); }
 .header.is-on-dark .burger span { background: #fff; }
 .header.is-on-dark .header-book { background: var(--gold-grad); color: #1a1406; }
+
+/* ---------- Photo chips: keep faces clear ---------- */
+.chip-b { top: auto; bottom: 34%; right: -14%; }
+[dir='rtl'] .chip-b { left: -14%; right: auto; }
+.lp-format-chip { top: auto; bottom: 28px; right: 20px; }
+[dir='rtl'] .lp-format-chip { right: auto; left: 20px; }
+
+/* =========================================================
+   Phone simplification
+   - card groups become sideways swipe rows (the next card peeks in)
+   - tighter spacing, shorter pages
+   - program pages: compact layout + sticky "Register" bar
+   ========================================================= */
+.dock-wide { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.dock-price { padding: 3px 9px; border-radius: 999px; background: rgba(26, 20, 6, 0.14); font-size: 13px; }
+
+@media (max-width: 640px) {
+  .section { padding: 60px 0; }
+  .section-head { margin-bottom: 26px; }
+  .section-head .h2 { margin-bottom: 12px; }
+  .h2 { font-size: clamp(1.75rem, 7.4vw, 2.1rem); }
+  [dir='rtl'] .h2 { font-size: clamp(1.6rem, 7vw, 2rem); }
+  .lede { font-size: 1rem; }
+  .eyebrow { margin-bottom: 12px; }
+
+  /* swipe rows */
+  .teaser-grid, .tiers, .lp-cards, .lp-testi-grid, .voices-grid, .services-grid, .steps {
+    display: flex; gap: 12px; max-width: none; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 14px; scroll-padding: 0 var(--gutter);
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .teaser-grid::-webkit-scrollbar, .tiers::-webkit-scrollbar, .lp-cards::-webkit-scrollbar, .lp-testi-grid::-webkit-scrollbar,
+  .voices-grid::-webkit-scrollbar, .services-grid::-webkit-scrollbar, .steps::-webkit-scrollbar { display: none; }
+  .teaser-grid > *, .tiers > *, .lp-testi-grid > *, .voices-grid > *, .services-grid > * { flex: none; width: 84vw; scroll-snap-align: start; }
+  .lp-cards > *, .steps > * { flex: none; width: 72vw; scroll-snap-align: start; }
+  .tier { padding: 24px 20px 20px; }
+  .tier-medal { width: 46px; height: 46px; margin-bottom: 14px; }
+  .service { padding: 24px 22px; }
+  .service-title { margin: 16px 0 10px; }
+  .teaser-body { padding: 18px 20px 20px; }
+
+  /* home */
+  .hero-proof { margin-top: 28px; padding-top: 20px; }
+  .about-media { margin-bottom: 8px; }
+  .stat { padding: 22px 12px; }
+
+  /* programs page: details live on the program pages themselves */
+  .ai-detail { display: none; }
+  .aipmp { padding: 64px 0; }
+  .catalog { margin-top: 40px; }
+  .catalog-col { padding: 20px 16px; border-radius: 18px; }
+
+  /* impact: first 10 photos */
+  .masonry-item:nth-child(n + 11) { display: none; }
+
+  /* program pages */
+  .lp-hero { padding-bottom: 32px; }
+  .lp-short { font-size: 3.2rem; }
+  .lp-title { font-size: 1.55rem; }
+  .lp-tagline { font-size: 1.05rem; margin-top: 12px; }
+  .lp-lede { font-size: 0.98rem; }
+  .lp-hero-grid { gap: 26px; }
+  .lp-photo { aspect-ratio: 4 / 3.2; border-radius: 22px; }
+  .lp-photo img { object-position: 50% 15%; }
+  .lp-badges { display: none; }
+  .lp-card { padding: 22px 20px; }
+  .lp-insight { padding: 18px; margin-top: 16px; }
+  .lp-tools .h2 { margin-bottom: 18px; }
+  .lp-tool-list li { padding: 12px 0; font-size: 15px; }
+  .lp-instructor-grid { gap: 20px; }
+  .lp-instructor-photo { width: 132px; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--gold-300); }
+  .lp-mini-stats { margin-top: 18px; gap: 8px; }
+  .lp-mini-stats div { padding: 12px; }
+  .lp-mini-stats strong { font-size: 1.35rem; }
+  .lp-audience-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lp-audience-grid li { padding: 9px 13px; border-radius: 999px; font-size: 13.5px; gap: 7px; }
+  .lp-audience-grid svg { width: 15px; height: 15px; margin-top: 2px; }
+  .lp-register-grid { gap: 16px; }
+  .lp-register .lp-form { order: -1; }
+  .lp-price-card .aipmp-card-inner { padding: 22px 20px; }
+  .lp-price { font-size: 3.2rem; }
+  .lp-price-card .aipmp-points { margin: 16px 0; }
+  .lp-closing-band { padding: 64px 0 120px; }
+  .faq-item summary { padding: 14px 16px; }
+}
+@media (max-width: 640px) {
+  .testi-stage { min-height: 300px; padding-top: 48px; }
+  .testi-mark { font-size: 130px; top: -8px; }
+  .footer { padding-top: 48px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-nav { font-size: 14px; gap: 9px; min-width: 0; overflow-wrap: anywhere; }
+}
+@media (min-width: 961px) and (max-width: 1200px) {
+  .header .logo-name { font-size: 13px; letter-spacing: 0.1em; white-space: nowrap; }
+  .header-nav a { padding: 8px 12px; font-size: 14px; }
+  .header-inner { gap: 14px; }
+}
+@media (max-width: 1100px) {
+  .chip-b { right: -3%; }
+  [dir='rtl'] .chip-b { left: -3%; right: auto; }
+}
+@media (max-width: 1240px) {
+  .chip-b { right: -3%; }
+  [dir='rtl'] .chip-b { left: -3%; right: auto; }
+}

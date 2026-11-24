@@ -33,6 +33,6 @@ createRoot(root).render(
       <Page />
     </main>
     <Footer />
-    <MobileDock />
+    <MobileDock page={page} />
   </React.StrictMode>
 );

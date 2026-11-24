@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Reveal, SplitWords } from '../effects/primitives.jsx';
 import { Logo } from './Logo.jsx';
 import * as I from './Icons.jsx';
-import { contact, regionalDesks, pages, ui, interests, isAr } from '../data.js';
+import { contact, regionalDesks, pages, ui, interests, isAr, landings, landingUi } from '../data.js';
 
 const C = ui.contactPage;
 
@@ -174,24 +174,42 @@ export function Footer() {
 }
 
 // Sticky action bar on phones, shown after the hero.
-export function MobileDock() {
+export function MobileDock({ page }) {
+  const landing = page === 'ai-pmp' ? landings.aiPmp : page === 'ai-sales' ? landings.aiSales : null;
   const [show, setShow] = useState(false);
   useEffect(() => {
+    // hide the bar while a form or a closing call-to-action is on screen
+    const blockers = [document.getElementById('register'), document.getElementById('contact'), document.querySelector('.lp-closing-band'), document.querySelector('.cta-band')].filter(Boolean);
     const onScroll = () => {
       const nearBottom = window.innerHeight + window.scrollY > document.body.scrollHeight - 700;
-      setShow(window.scrollY > window.innerHeight * 0.6 && !nearBottom);
+      const formVisible = blockers.some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < window.innerHeight * 0.8 && r.bottom > 120;
+      });
+      const start = landing ? -1 : window.innerHeight * 0.6;
+      setShow(window.scrollY > start && !nearBottom && !formVisible);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [landing]);
+  const t = show ? 0 : -1;
   return (
     <div className={`dock ${show ? 'is-on' : ''}`} aria-hidden={!show}>
-      <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" className="dock-wa" aria-label={ui.chatWhatsApp} tabIndex={show ? 0 : -1}>
+      <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" className="dock-wa" aria-label={ui.chatWhatsApp} tabIndex={t}>
         <I.WhatsApp width={22} height={22} />
       </a>
-      <a href="/contact/" className="dock-btn dock-ghost" tabIndex={show ? 0 : -1}>{ui.dock.enquire}</a>
-      <a href={contact.aiPmpUrl} className="dock-btn dock-gold" tabIndex={show ? 0 : -1}>{ui.dock.start}</a>
+      {landing ? (
+        <a href="#register" className="dock-btn dock-gold dock-wide" tabIndex={t}>
+          {landing.status === 'interest' ? landingUi.registerInterest : landingUi.register}
+          <span className="dock-price"><bdi>{landing.price}</bdi></span>
+        </a>
+      ) : (
+        <>
+          <a href="/contact/" className="dock-btn dock-ghost" tabIndex={t}>{ui.dock.enquire}</a>
+          <a href={contact.aiPmpUrl} className="dock-btn dock-gold" tabIndex={t}>{ui.dock.start}</a>
+        </>
+      )}
     </div>
   );
 }

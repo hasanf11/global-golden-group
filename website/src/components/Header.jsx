@@ -41,7 +41,7 @@ export default function Header({ page }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const nav = pages.filter((p) => p.id !== 'contact');
+  const nav = [{ id: 'home', label: ui.home, href: '/' }, ...pages.filter((p) => p.id !== 'contact')];
 
   return (
     <>
