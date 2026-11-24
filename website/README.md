@@ -84,15 +84,20 @@ program, country/city, job title and suggested topics). Spam protection: hidden 
 
 ## Hosting option A: Railway (or any Node host)
 
-1. New Railway project → **Deploy from GitHub repo** → set **Root Directory** to `website`.
-   Railway runs `npm install`, `npm run build`, then `npm start` (`server.js`).
-2. Add variables (Settings → Variables) so forms can send email:
-   `SMTP_HOST`, `SMTP_PORT` (465), `SMTP_USER`, `SMTP_PASS`, optional `MAIL_TO` / `MAIL_FROM`.
-   The simplest choice is a mailbox on her current email host, e.g. `website@gggroup.pro`.
-3. Settings → Networking → **Custom Domain**: add `www.gggroup.pro` and `gggroup.pro`, then create
-   the DNS records Railway shows. **Leave the MX (email) records alone**, so email keeps working.
+1. railway.com → **New Project** → **Deploy from GitHub repo** → `golden-global-group`.
+2. Open the service → **Settings**:
+   - **Source → Root Directory:** `website`
+   - **Source → Branch:** the branch that holds the new site (currently `claude/compassionate-darwin-l4g64b`)
+   - Build/start commands come from `railway.json` (`npm run build`, then `npm start`).
+3. **Settings → Networking → Generate Domain** for a temporary `*.up.railway.app` address.
+   On any address other than `www.gggroup.pro` the server tells search engines not to index it.
+4. Forms need email settings (**Variables**): `SMTP_HOST`, `SMTP_PORT` (465), `SMTP_USER`, `SMTP_PASS`,
+   optional `MAIL_TO` / `MAIL_FROM`. Until then, forms show the "email us / WhatsApp" fallback message.
+5. Real domain later: **Networking → Custom Domain** → add `www.gggroup.pro` and `gggroup.pro`, create the
+   DNS records Railway shows, and **leave the MX (email) records alone**.
 
-`server.js` serves the site, applies the same redirects as `.htaccess`, and sends form email.
+Every push to that branch redeploys automatically. `server.js` serves the site with security
+headers, applies the same redirects as `.htaccess`, and sends form email.
 
 ## Hosting option B: cPanel (current host)
 

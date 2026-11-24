@@ -216,12 +216,18 @@ http
         return redirect(res, `https://${CANONICAL_HOST}${req.url}`);
       }
       if (proto === 'https') res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+      // Temporary addresses (e.g. *.up.railway.app) must not be indexed by search engines;
+      // only the real domain is. This switches itself off once the real domain is connected.
+      if (!onRealDomain) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
       const url = new URL(req.url, 'http://local');
       const p = url.pathname;
 
       if (p === '/api/contact' || p === '/api/contact/' || p === '/api/contact.php') return handleForm(req, res);
       if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { Allow: 'GET, HEAD' });
+      if (p === '/robots.txt' && !onRealDomain) {
+        return send(res, 200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' }, 'User-agent: *\nDisallow: /\n');
+      }
 
       // old ?lang= links -> /ar/… pages
       const lang = url.searchParams.get('lang');
