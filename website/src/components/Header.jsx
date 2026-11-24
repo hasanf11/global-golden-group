@@ -1,22 +1,26 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Logo } from './Logo.jsx';
-import { pages, contact, ui, isAr, setLang } from '../data.js';
+import { pages, contact, ui, isAr, setLang, L } from '../data.js';
 import { Arrow, ArrowUpRight, Close, WhatsApp, Globe } from './Icons.jsx';
 
-function LangButton({ className = '' }) {
+function LangButton({ className = '', page }) {
+  // A real link (crawlable) to the same page in the other language.
+  const base = !page || page === 'home' ? '/' : `/${page}/`;
+  const href = isAr ? base : '/ar' + base;
   return (
-    <button
-      type="button"
+    <a
+      href={href}
+      hrefLang={isAr ? 'en' : 'ar'}
       className={`lang-btn ${className}`}
-      onClick={() => setLang(isAr ? 'en' : 'ar')}
+      onClick={(e) => { e.preventDefault(); setLang(isAr ? 'en' : 'ar'); }}
       aria-label={ui.langSwitchLabel}
       lang={isAr ? 'en' : 'ar'}
     >
       <Globe width={16} height={16} />
       <span className="lang-long">{ui.langSwitch}</span>
       <span className="lang-short" aria-hidden="true">{ui.langShort}</span>
-    </button>
+    </a>
   );
 }
 
@@ -41,7 +45,7 @@ export default function Header({ page }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const nav = [{ id: 'home', label: ui.home, href: '/' }, ...pages.filter((p) => p.id !== 'contact')];
+  const nav = [{ id: 'home', label: ui.home, href: L('/') }, ...pages.filter((p) => p.id !== 'contact')];
 
   return (
     <>
@@ -52,7 +56,7 @@ export default function Header({ page }) {
       </a>
       <header className={`header ${scrolled ? 'is-scrolled' : ''} ${!scrolled && DARK_PAGES.includes(page) ? 'is-on-dark' : ''}`}>
         <div className="container header-inner">
-          <a href="/" className="header-logo" aria-label={`Global Golden Group — ${ui.home}`}>
+          <a href={L('/')} className="header-logo" aria-label={`Global Golden Group — ${ui.home}`}>
             <Logo compact />
           </a>
           <nav className="header-nav" aria-label="Main">
@@ -63,8 +67,8 @@ export default function Header({ page }) {
             ))}
           </nav>
           <div className="header-cta">
-            <LangButton />
-            <a href="/contact/" className="btn btn-dark btn-sm header-book">
+            <LangButton page={page} />
+            <a href={L('/contact/')} className="btn btn-dark btn-sm header-book">
               {ui.bookConsult}
             </a>
             <button className="burger" aria-label={ui.openMenu} aria-expanded={open} onClick={() => setOpen(true)}>
@@ -88,13 +92,13 @@ export default function Header({ page }) {
             transition={{ duration: 0.25 }}
           >
             <div className="mobile-menu-top">
-              <a href="/" aria-label={ui.home}><Logo compact /></a>
+              <a href={L('/')} aria-label={ui.home}><Logo compact /></a>
               <button className="icon-btn" aria-label={ui.closeMenu} onClick={() => setOpen(false)}>
                 <Close />
               </button>
             </div>
             <nav className="mobile-menu-nav">
-              {[{ id: 'home', label: ui.home, href: '/' }, ...pages].map((n, i) => (
+              {[{ id: 'home', label: ui.home, href: L('/') }, ...pages].map((n, i) => (
                 <motion.a
                   key={n.id}
                   href={n.href}
@@ -109,7 +113,7 @@ export default function Header({ page }) {
               ))}
             </nav>
             <div className="mobile-menu-foot">
-              <LangButton className="lang-btn-block" />
+              <LangButton className="lang-btn-block" page={page} />
               <a href={contact.aiPmpUrl} className="btn btn-gold btn-block">
                 {ui.startAiPmp} <Arrow className="flip" />
               </a>

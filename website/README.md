@@ -22,9 +22,9 @@ Page content is composed in `src/pages/index.jsx`; section components live in
 
 ## English / Arabic
 
-The language button in the header (and in the phone menu) switches the whole site between
-English and Arabic. The choice is remembered on that device, and links can force a language
-with `?lang=ar` or `?lang=en` (for example `https://www.gggroup.pro/programs/?lang=ar`).
+English pages live at `/…` and Arabic pages at `/ar/…` (for example `/ar/ai-pmp/`), so search
+engines index both languages. The language button links to the same page in the other language.
+Old `?lang=ar` links redirect to the `/ar/` pages.
 
 - **All English text** is in `src/data.en.js`, and **all Arabic text** in `src/data.ar.js`.
   Both have the same structure; change a sentence in one, and change it in the other.
@@ -45,6 +45,28 @@ Content for both is in `landings` in `src/data.en.js` / `src/data.ar.js`. Old li
 `/register/ai-pmp.php` → `/ai-pmp/`, `/register/register-pmp.php` → `/ai-pmp/#register`,
 `/register/` → `/ai-sales/`, `/register/register.php` → `/ai-sales/#register`, and the old site's
 `/?page=…` links → the matching new page.
+
+## SEO
+
+`npm run build` pre-renders every page (English + Arabic) to real HTML (`scripts/prerender.mjs`),
+so search engines and link previews see the full content without running JavaScript. Each page has:
+its own title and description (`seo` in `src/data.en.js` / `src/data.ar.js`), a canonical URL,
+`hreflang` links between the English and Arabic versions, Open Graph / Twitter preview tags, and
+JSON-LD structured data (organization, founder, breadcrumbs; Course + FAQ on the program pages).
+The build also writes `sitemap.xml` and `robots.txt`.
+
+**After launch:** add the site to Google Search Console and Bing Webmaster Tools, submit
+`https://www.gggroup.pro/sitemap.xml`, and create a Google Business Profile for the Baabda office.
+
+## Security
+
+- Security headers on every response (Content-Security-Policy, HSTS, X-Frame-Options, nosniff,
+  Referrer-Policy, Permissions-Policy, COOP) — in `public/.htaccess` (cPanel) and `server.js` (Railway).
+- One canonical address: `https://www.gggroup.pro` (bare domain and http redirect).
+- Forms: honeypot field, time-on-form check, same-site origin check, 64 KB size limit, 5 submissions
+  per 10 minutes per visitor, header-injection-safe email.
+- Old/sensitive files are blocked (old CMS, database dumps, logs, backups, dot-files); unknown
+  pages return a real 404.
 
 ## Develop
 

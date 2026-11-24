@@ -1129,3 +1129,10 @@ html.is-switching body { opacity: 0; transition: opacity 0.18s ease; }
 /* testimonials can be swiped */
 .testi { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .testi:active { cursor: grabbing; }
+
+/* 404 */
+.notfound { padding: calc(var(--header-h) + 80px) 0 120px; margin-top: calc(var(--header-h) * -1); background: linear-gradient(180deg, #fff, var(--ivory)); min-height: 70vh; }
+.notfound-inner { text-align: center; display: grid; justify-items: center; gap: 14px; }
+.notfound-code { font-family: var(--f-display); font-weight: 300; font-size: clamp(5rem, 16vw, 9rem); line-height: 1; letter-spacing: -0.04em; }
+.nf-ar { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 600; }
+.nf-actions { justify-content: center; margin-top: 12px; }

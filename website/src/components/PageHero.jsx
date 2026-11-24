@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import GoldSilk from '../effects/GoldSilk.jsx';
-import { ui } from '../data.js';
+import { ui, L } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -20,7 +20,7 @@ export default function PageHero({ eyebrow, title, accent = [], lede, crumb, ima
       <div className="container page-hero-grid">
         <div className="page-hero-copy">
           <motion.nav className="crumbs" aria-label="Breadcrumb" {...rise(0)}>
-            <a href="/">{ui.home}</a>
+            <a href={L('/')}>{ui.home}</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{crumb}</span>
           </motion.nav>

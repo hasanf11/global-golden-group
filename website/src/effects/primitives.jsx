@@ -58,7 +58,8 @@ export function SplitWords({ text, className = '', delay = 0, as = 'h2', accent 
 export function CountUp({ to, suffix = '', duration = 2.2 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
-  const [val, setVal] = useState(0);
+  // start at the final value so pre-rendered HTML (and search engines) show real numbers
+  const [val, setVal] = useState(to);
   useEffect(() => {
     if (!inView) return;
     const c = animate(0, to, { duration, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setVal(Math.round(v)) });

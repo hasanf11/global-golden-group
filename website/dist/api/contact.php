@@ -14,9 +14,26 @@ function respond($ok, $code = 200, $error = null) {
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') respond(false, 405, 'method');
+header('Cache-Control: no-store');
+
+// Reject oversized requests (a real enquiry is a few KB).
+if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 65536) respond(false, 413, 'size');
+
+// Only accept submissions sent from this website (blocks cross-site form posts).
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin !== '') {
+    $originHost = strtolower((string) parse_url($origin, PHP_URL_HOST));
+    $host = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+    $strip = function ($h) { return preg_replace('/^www\./', '', $h); };
+    if ($originHost === '' || $strip($originHost) !== $strip($host)) respond(false, 403, 'origin');
+}
 
 // Honeypot: bots fill hidden fields. Pretend success.
 if (!empty($_POST['website'])) respond(true);
+
+// Bots submit instantly; people take a few seconds to fill the form.
+$elapsed = isset($_POST['t']) ? (int) $_POST['t'] : 0;
+if ($elapsed > 0 && $elapsed < 1500) respond(true);
 
 function field($key, $max) {
     $v = isset($_POST[$key]) ? trim((string) $_POST[$key]) : '';

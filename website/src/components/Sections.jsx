@@ -8,11 +8,10 @@ import * as I from './Icons.jsx';
 import {
   ui, stats, founderHighlights, credentials, values, tiers, courses, diplomas, tracks, services, methods,
   testimonials, aiTestimonials, gallery, gallery2, events, reels, reelPlaceholders, presence, contact,
-  aiPmp, aiSales, clientLogos, processSteps, teaserItems, isAr,
-} from '../data.js';
+  aiPmp, aiSales, clientLogos, processSteps, teaserItems, isAr, L } from '../data.js';
 
 export const enquire = (what) => {
-  window.location.href = `/contact/?interest=${encodeURIComponent(what)}#form`;
+  window.location.href = L(`/contact/?interest=${encodeURIComponent(what)}#form`);
 };
 const wa = (text) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -97,7 +96,7 @@ export function Founder({ full = false }) {
               <cite>{f.cite}</cite>
             </Reveal>
           ) : (
-            <Reveal delay={0.25}><MoreLink href="/about/">{f.more}</MoreLink></Reveal>
+            <Reveal delay={0.25}><MoreLink href={L('/about/')}>{f.more}</MoreLink></Reveal>
           )}
         </div>
       </div>
@@ -228,7 +227,7 @@ export function ProgramsTeaser() {
     <section className="section teaser">
       <div className="container">
         <Head eyebrow={t.eyebrow} t={t.title} lede={t.lede} split>
-          <MoreLink href="/programs/">{t.all}</MoreLink>
+          <MoreLink href={L('/programs/')}>{t.all}</MoreLink>
         </Head>
         <div className="teaser-grid">
           {teaserItems.map((x, i) => (
@@ -495,7 +494,7 @@ export function ImpactStrip() {
     <section className="section impact impact-strip">
       <div className="container">
         <Head eyebrow={ui.impact.eyebrow} t={ui.impact.title} split>
-          <MoreLink href="/impact/">{ui.impact.more}</MoreLink>
+          <MoreLink href={L('/impact/')}>{ui.impact.more}</MoreLink>
         </Head>
       </div>
       <Loop speed={60}>
@@ -734,7 +733,7 @@ export function CtaBand({ title = ui.cta.title, text = ui.cta.text }) {
             <p className="lede">{text}</p>
           </div>
           <div className="cta-actions">
-            <a href="/contact/" className="btn btn-dark">{ui.bookConsult} <I.Arrow className="flip" /></a>
+            <a href={L('/contact/')} className="btn btn-dark">{ui.bookConsult} <I.Arrow className="flip" /></a>
             <a href={`https://wa.me/${contact.whatsapp}`} className="btn btn-ghost" target="_blank" rel="noopener"><I.WhatsApp /> {ui.whatsapp}</a>
           </div>
         </Reveal>

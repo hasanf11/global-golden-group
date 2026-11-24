@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import GoldSilk from '../effects/GoldSilk.jsx';
 import { Loop } from '../effects/primitives.jsx';
 import { Arrow } from './Icons.jsx';
-import { clientLogos, ui } from '../data.js';
+import { clientLogos, ui, L } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -31,7 +31,7 @@ export default function Hero() {
             {h.eyebrow}
           </motion.p>
           <h1 className="hero-title">
-            <motion.span className="line" {...rise(0.12)}>{h.line1}</motion.span>
+            <motion.span className="line" {...rise(0.12)}>{h.line1}</motion.span>{' '}
             <motion.span className="line" {...rise(0.22)}>
               <em className="gold-text">{h.line2}</em>
             </motion.span>
@@ -40,10 +40,10 @@ export default function Hero() {
             {h.ledeA} <strong>{h.name}</strong> {h.ledeB}
           </motion.p>
           <motion.div className="hero-actions" {...rise(0.44)}>
-            <a href="/programs/" className="btn btn-dark">
+            <a href={L('/programs/')} className="btn btn-dark">
               {h.explore} <Arrow className="flip" />
             </a>
-            <a href="/contact/" className="btn btn-ghost">
+            <a href={L('/contact/')} className="btn btn-ghost">
               {h.train}
             </a>
           </motion.div>

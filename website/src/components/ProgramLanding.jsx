@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Reveal, SplitWords, Spotlight } from '../effects/primitives.jsx';
 import DotGrid from '../effects/DotGrid.jsx';
 import { LogoMark } from './Logo.jsx';
 import * as I from './Icons.jsx';
-import { contact, landingUi as L, stats, ui, isAr } from '../data.js';
+import { contact, landingUi as L, stats, ui, isAr, L as loc } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
 const wa = (text) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -24,6 +24,8 @@ function Stars({ label }) {
 function RegisterForm({ p }) {
   const [state, setState] = useState('idle');
   const interest = p.status === 'interest';
+  const opened = useRef(0);
+  useEffect(() => { opened.current = Date.now(); }, []);
 
   async function submit(e) {
     e.preventDefault();
@@ -31,7 +33,9 @@ function RegisterForm({ p }) {
     if (!form.reportValidity()) return;
     setState('sending');
     try {
-      const res = await fetch('/api/contact', { method: 'POST', body: new FormData(form) });
+      const fd = new FormData(form);
+      fd.set('t', String(Date.now() - opened.current)); // time on form (bot check)
+      const res = await fetch('/api/contact', { method: 'POST', body: fd });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error();
       setState('sent');
@@ -103,8 +107,8 @@ export default function ProgramLanding({ p }) {
         <div className="container lp-hero-grid">
           <div className="lp-hero-copy">
             <motion.nav className="crumbs crumbs-light" aria-label="Breadcrumb" {...rise(0)}>
-              <a href="/">{ui.home}</a><span aria-hidden="true">/</span>
-              <a href="/programs/">{ui.pageHeroes.programs.crumb}</a><span aria-hidden="true">/</span>
+              <a href={loc('/')}>{ui.home}</a><span aria-hidden="true">/</span>
+              <a href={loc('/programs/')}>{ui.pageHeroes.programs.crumb}</a><span aria-hidden="true">/</span>
               <span aria-current="page" dir="ltr">{p.short}</span>
             </motion.nav>
             <motion.p className="eyebrow eyebrow-light" {...rise(0.05)}><span className="live-dot" /> {p.kicker}</motion.p>

@@ -101,7 +101,24 @@ function ContactPage() {
 const AiPmpPage = () => <ProgramLanding p={landings.aiPmp} />;
 const AiSalesPage = () => <ProgramLanding p={landings.aiSales} />;
 
+function NotFound() {
+  return (
+    <section className="notfound">
+      <div className="container notfound-inner">
+        <p className="notfound-code gold-text">404</p>
+        <h1 className="h2">Page not found <span className="nf-ar" lang="ar" dir="rtl">· الصفحة غير موجودة</span></h1>
+        <p className="lede">The page you’re looking for has moved or no longer exists.</p>
+        <div className="ai-actions nf-actions">
+          <a className="btn btn-dark" href="/">Home</a>
+          <a className="btn btn-ghost" href="/programs/">Programs</a>
+          <a className="btn btn-ghost" href="/ar/" lang="ar">الصفحة الرئيسية</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export const PAGES = {
   home: Home, about: About, programs: ProgramsPage, consulting: Consulting, impact: Impact, contact: ContactPage,
-  'ai-pmp': AiPmpPage, 'ai-sales': AiSalesPage,
+  'ai-pmp': AiPmpPage, 'ai-sales': AiSalesPage, notfound: NotFound,
 };

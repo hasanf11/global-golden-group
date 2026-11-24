@@ -1,16 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Reveal, SplitWords } from '../effects/primitives.jsx';
 import { Logo } from './Logo.jsx';
 import * as I from './Icons.jsx';
-import { contact, regionalDesks, pages, ui, interests, isAr, landings, landingUi } from '../data.js';
+import { contact, regionalDesks, pages, ui, interests, isAr, landings, landingUi, L } from '../data.js';
 
 const C = ui.contactPage;
 
 export function Contact() {
   const [state, setState] = useState('idle'); // idle | sending | sent | error
-  const [interest, setInterest] = useState(() => {
-    try { return new URLSearchParams(window.location.search).get('interest') || ''; } catch { return ''; }
-  });
+  const [interest, setInterest] = useState('');
+  const opened = useRef(0);
+  useEffect(() => { opened.current = Date.now(); }, []);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('interest');
+    if (q) setInterest(q.slice(0, 200));
+  }, []);
 
   const options = interest && !interests.includes(interest) ? [interest, ...interests] : interests;
 
@@ -20,7 +24,9 @@ export function Contact() {
     if (!form.reportValidity()) return;
     setState('sending');
     try {
-      const res = await fetch('/api/contact', { method: 'POST', body: new FormData(form) });
+      const fd = new FormData(form);
+      fd.set('t', String(Date.now() - opened.current)); // time on form (bot check)
+      const res = await fetch('/api/contact', { method: 'POST', body: fd });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error();
       setState('sent');
@@ -146,7 +152,7 @@ export function Footer() {
           </div>
           <nav className="footer-nav" aria-label="Footer">
             <p className="footer-k">{ui.footer.explore}</p>
-            <a href="/">{ui.home}</a>
+            <a href={L('/')}>{ui.home}</a>
             {pages.map((n) => <a key={n.id} href={n.href}>{n.label}</a>)}
             <a href={contact.aiPmpUrl}>{ui.footer.aiPmp}</a>
             <a href="/files/GGGROUP_Company_Profile.pdf" target="_blank" rel="noopener">{ui.footer.profile}</a>
@@ -206,7 +212,7 @@ export function MobileDock({ page }) {
         </a>
       ) : (
         <>
-          <a href="/contact/" className="dock-btn dock-ghost" tabIndex={t}>{ui.dock.enquire}</a>
+          <a href={L('/contact/')} className="dock-btn dock-ghost" tabIndex={t}>{ui.dock.enquire}</a>
           <a href={contact.aiPmpUrl} className="dock-btn dock-gold" tabIndex={t}>{ui.dock.start}</a>
         </>
       )}

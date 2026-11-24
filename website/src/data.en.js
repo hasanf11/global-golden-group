@@ -975,3 +975,16 @@ export const landingUi = {
   closingCta: 'Your transformation starts here',
   stars: '5 out of 5',
 };
+
+// Search-result descriptions (meta description / social previews), one per page.
+export const seo = {
+  home: 'Global Golden Group develops leaders and organizations through executive programs, AI training, consulting and coaching — led by Dr. Joumana Fakih. 20,000+ professionals trained across 30 sectors.',
+  about: 'Founded by Dr. Joumana Fakih — Harvard-educated business development and AI strategy expert with 23 years of experience, $50M+ in client revenue growth and 20,000+ professionals trained.',
+  programs: 'AI-Powered Project Management (AI-PMP), AI in Sales bootcamp, the Strategic Business & Leadership Diploma and 100+ accredited courses in Arabic and English.',
+  consulting: 'Organizational development, executive coaching, recruitment and ISO quality management consulting for companies, governments and NGOs in Lebanon, the Gulf and beyond.',
+  impact: 'Trusted by ministries, international organizations and companies across Lebanon, the Gulf and beyond. See our programs in action and what participants say.',
+  contact: 'Talk to Global Golden Group about training your team, AI programs or consulting. WhatsApp +961 3 643 382 · headquarter@gggroup.pro',
+  'ai-pmp': 'Learn to use AI to plan projects, analyze risks, track execution and prepare reports. 3 recorded sessions, 6 hours, self-paced, certificate. Taught by Dr. Joumana Fakih. $100.',
+  'ai-sales': 'A live 3-session bootcamp on Zoom: read market data, get ahead of competitors and build sales strategies on analysis, not guesswork. With Dr. Joumana Fakih.',
+  notfound: 'Page not found.',
+};

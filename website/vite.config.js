@@ -2,7 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 
-// Multi-page build: every page is a real HTML file at its own URL (/about/, /programs/ …)
+// Multi-page build: every page is a real HTML file at its own URL (/about/, /programs/ …).
+// scripts/prerender.mjs then renders each page (English + Arabic at /ar/…) to static HTML.
 const pages = ['about', 'programs', 'consulting', 'impact', 'contact', 'ai-pmp', 'ai-sales'];
 
 // Local development only: accept form posts at /api/contact and print them in the
@@ -26,18 +27,35 @@ const devForms = () => {
   };
 };
 
-export default defineConfig({
-  plugins: [react(), devForms()],
-  build: {
-    outDir: 'dist',
-    assetsDir: 'assets',
-    cssCodeSplit: false,
-    rollupOptions: {
-      input: {
-        home: resolve(__dirname, 'index.html'),
-        ...Object.fromEntries(pages.map((p) => [p, resolve(__dirname, `${p}/index.html`)])),
-      },
-    },
+// Dev only: serve Arabic URLs (/ar/…) from the same page files, like the real servers do.
+const devArabic = () => ({
+  name: 'dev-arabic',
+  configureServer(server) {
+    server.middlewares.use((req, _res, next) => {
+      const m = req.url.match(/^\/ar(\/[^?#]*)?(\?.*)?$/);
+      if (m) req.url = (m[1] || '/') + (m[2] || '');
+      next();
+    });
   },
-  server: { host: true },
 });
+
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [react(), devForms(), devArabic()],
+  build: isSsrBuild
+    ? { outDir: 'dist-ssr', emptyOutDir: true }
+    : {
+        outDir: 'dist',
+        assetsDir: 'assets',
+        cssCodeSplit: false,
+        // keep fonts as files (the Content-Security-Policy does not allow inline data: fonts)
+        assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
+        rollupOptions: {
+          input: {
+            home: resolve(__dirname, 'index.html'),
+            notfound: resolve(__dirname, '404.html'),
+            ...Object.fromEntries(pages.map((p) => [p, resolve(__dirname, `${p}/index.html`)])),
+          },
+        },
+      },
+  server: { host: true },
+}));
