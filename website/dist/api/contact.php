@@ -1,6 +1,6 @@
 <?php
-// Contact form endpoint for the Global Golden Group website.
-// Sends the enquiry to the headquarters mailbox using the server's mail().
+// Contact + program registration endpoint (cPanel hosting).
+// Reached at /api/contact via .htaccess. Emails the headquarters mailbox.
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
@@ -30,7 +30,9 @@ $title    = oneLine(field('title', 120));
 $company  = oneLine(field('company', 160));
 $phone    = oneLine(field('phone', 40));
 $email    = oneLine(field('email', 160));
+$country  = oneLine(field('country', 120));
 $interest = oneLine(field('interest', 200));
+$program  = oneLine(field('program', 120));
 $message  = field('message', 3000);
 
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) respond(false, 422, 'validation');
@@ -44,15 +46,21 @@ if (count($hits) >= 5) respond(false, 429, 'rate');
 $hits[] = $now;
 @file_put_contents($bucket, json_encode(array_values($hits)));
 
-$subject = 'Website enquiry: ' . ($interest !== '' ? $interest : 'General') . ' — ' . $name;
-$body = "New enquiry from gggroup.pro\n\n"
-      . "Name:         $name\n"
-      . "Job title:    $title\n"
-      . "Organization: $company\n"
-      . "Email:        $email\n"
-      . "Phone:        $phone\n"
-      . "Interest:     $interest\n\n"
-      . "Message:\n$message\n";
+$kind = $program !== '' ? 'Registration' : 'Website enquiry';
+$subject = $kind . ': ' . ($program ?: ($interest ?: 'General')) . ' — ' . $name;
+$lines = [
+    "New " . strtolower($kind) . " from gggroup.pro", '',
+    "Program:       $program",
+    "Interest:      $interest",
+    "Name:          $name",
+    "Job title:     $title",
+    "Organization:  $company",
+    "Email:         $email",
+    "Phone:         $phone",
+    "Country/City:  $country",
+    '', $program !== '' ? 'Suggested topics:' : 'Message:', $message,
+];
+$body = implode("\n", array_filter($lines, function ($l) { return !preg_match('/:\s+$/', $l); }));
 
 $headers = [
     'From: Global Golden Group Website <' . FROM_EMAIL . '>',

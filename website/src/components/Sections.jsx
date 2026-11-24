@@ -187,7 +187,7 @@ export function AiPrograms({ detailed = false }) {
                   {aiSales.facts.map(([k, v]) => <div key={v}><dt><bdi>{k}</bdi></dt><dd>{v}</dd></div>)}
                 </dl>
                 <div className="ai-actions">
-                  <a href={wa(a.waSales)} className="btn btn-gold" target="_blank" rel="noopener">{a.joinNext} <I.Arrow className="flip" /></a>
+                  <a href={`${contact.aiSalesUrl}#register`} className="btn btn-gold">{a.joinNext} <I.Arrow className="flip" /></a>
                   <a href={contact.aiSalesUrl} className="btn btn-outline-light">{a.details}</a>
                 </div>
               </div>

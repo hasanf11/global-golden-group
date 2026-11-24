@@ -36,29 +36,49 @@ with `?lang=ar` or `?lang=en` (for example `https://www.gggroup.pro/programs/?la
 Sources: the company profile PDF, `img/Diplomas Content/*.docx`, the old site's media, and the
 current registration pages at `gggroup.pro/register/` (figures, AI programs, newer photos).
 
+## Program pages (replace the old /register/ pages)
+
+- `/ai-pmp/`: AI-Powered Project Management Professional, with a registration form
+- `/ai-sales/`: AI in Sales Strategy & Market Intelligence bootcamp, with a "next cohort" form
+
+Content for both is in `landings` in `src/data.en.js` / `src/data.ar.js`. Old links redirect:
+`/register/ai-pmp.php` → `/ai-pmp/`, `/register/register-pmp.php` → `/ai-pmp/#register`,
+`/register/` → `/ai-sales/`, `/register/register.php` → `/ai-sales/#register`, and the old site's
+`/?page=…` links → the matching new page.
+
 ## Develop
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173 — forms are printed in the terminal, not emailed
 npm run build      # outputs to dist/
 ```
 
-## Deploy to cPanel
+## Forms
+
+Every form posts to `/api/contact` and emails **headquarter@gggroup.pro** (registrations include
+program, country/city, job title and suggested topics). Spam protection: hidden honeypot field and
+5 submissions per 10 minutes per visitor.
+
+## Hosting option A: Railway (or any Node host)
+
+1. New Railway project → **Deploy from GitHub repo** → set **Root Directory** to `website`.
+   Railway runs `npm install`, `npm run build`, then `npm start` (`server.js`).
+2. Add variables (Settings → Variables) so forms can send email:
+   `SMTP_HOST`, `SMTP_PORT` (465), `SMTP_USER`, `SMTP_PASS`, optional `MAIL_TO` / `MAIL_FROM`.
+   The simplest choice is a mailbox on her current email host, e.g. `website@gggroup.pro`.
+3. Settings → Networking → **Custom Domain**: add `www.gggroup.pro` and `gggroup.pro`, then create
+   the DNS records Railway shows. **Leave the MX (email) records alone**, so email keeps working.
+
+`server.js` serves the site, applies the same redirects as `.htaccess`, and sends form email.
+
+## Hosting option B: cPanel (current host)
 
 1. Run `npm run build` (or use the committed `dist/` folder).
-2. Upload **the contents of `dist/`** into `public_html/`, including the hidden `.htaccess`.
-   This adds `index.html`, the `about/ programs/ consulting/ impact/ contact/` folders, `assets/`,
-   `media/`, `api/` and `favicon.svg`. Existing folders
-   (`register/`, `rcms/`, `files/`, `sitesdata/`) are untouched.
-3. The new `.htaccess` sets `DirectoryIndex index.html index.php`, so the new site becomes
-   the homepage. It also keeps the HTTPS redirect and PHP handler, and 301-redirects old
-   links such as `/?page=contact` to the matching page.
-4. **Back up the current `.htaccess` before overwriting it.** To roll back, restore that file
-   (or delete `index.html`) and the old PHP site is live again.
-
-The contact form posts to `api/contact.php`, which emails `headquarter@gggroup.pro` using the
-server's `mail()`. To change the recipient, edit `TO_EMAIL` in `public/api/contact.php`.
+2. **Back up `public_html`**, then upload **the contents of `dist/`** into `public_html/`, including
+   the hidden `.htaccess`. Forms use `api/contact.php` and the server's `mail()`.
+3. Once the new site is confirmed working, the old files (`index.php`, the other old `.php` pages,
+   `rcms/`, `register/`, etc.) can be deleted. The redirects keep old links working.
 
 ## Adding Dr. Joumana's reels
 

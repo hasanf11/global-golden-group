@@ -20,7 +20,7 @@ export function Contact() {
     if (!form.reportValidity()) return;
     setState('sending');
     try {
-      const res = await fetch('/api/contact.php', { method: 'POST', body: new FormData(form) });
+      const res = await fetch('/api/contact', { method: 'POST', body: new FormData(form) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error();
       setState('sent');

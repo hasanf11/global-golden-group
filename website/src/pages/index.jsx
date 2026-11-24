@@ -7,7 +7,8 @@ import {
   Membership, CtaBand,
 } from '../components/Sections.jsx';
 import { Contact } from '../components/Contact.jsx';
-import { ui } from '../data.js';
+import ProgramLanding from '../components/ProgramLanding.jsx';
+import { ui, landings } from '../data.js';
 
 const H = ui.pageHeroes;
 const hero = (k) => ({ crumb: H[k].crumb, eyebrow: H[k].eyebrow, title: H[k].title[0], accent: H[k].title[1], lede: H[k].lede });
@@ -97,4 +98,10 @@ function ContactPage() {
   );
 }
 
-export const PAGES = { home: Home, about: About, programs: ProgramsPage, consulting: Consulting, impact: Impact, contact: ContactPage };
+const AiPmpPage = () => <ProgramLanding p={landings.aiPmp} />;
+const AiSalesPage = () => <ProgramLanding p={landings.aiSales} />;
+
+export const PAGES = {
+  home: Home, about: About, programs: ProgramsPage, consulting: Consulting, impact: Impact, contact: ContactPage,
+  'ai-pmp': AiPmpPage, 'ai-sales': AiSalesPage,
+};

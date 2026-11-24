@@ -46,4 +46,5 @@ export const {
   ui, contact, pages, stats, founderHighlights, aiPmp, aiSales, credentials, values, presence,
   regionalDesks, tiers, courses, diplomas, tracks, services, methods, testimonials, gallery, gallery2,
   reels, reelPlaceholders, clientLogos, aiTestimonials, events, interests, processSteps, teaserItems,
+  landings, landingUi,
 } = D;

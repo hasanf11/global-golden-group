@@ -20,6 +20,9 @@ function LangButton({ className = '' }) {
   );
 }
 
+// Pages whose top section is dark: header uses light text until the page scrolls.
+const DARK_PAGES = ['ai-pmp', 'ai-sales'];
+
 export default function Header({ page }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -47,7 +50,7 @@ export default function Header({ page }) {
         <span className="announce-text">{ui.announce}</span>
         <ArrowUpRight className="flip" width={16} height={16} />
       </a>
-      <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className={`header ${scrolled ? 'is-scrolled' : ''} ${!scrolled && DARK_PAGES.includes(page) ? 'is-on-dark' : ''}`}>
         <div className="container header-inner">
           <a href="/" className="header-logo" aria-label={`Global Golden Group — ${ui.home}`}>
             <Logo compact />

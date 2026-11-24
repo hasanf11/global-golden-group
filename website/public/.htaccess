@@ -1,11 +1,20 @@
 # Global Golden Group — new website
-# Serve the new site's index.html first; the old PHP site (index.php), /rcms and
-# /register/ pages keep working because they are separate files.
+# New website. It replaces the old PHP site and the /register/ pages;
+# their old links redirect to the matching new pages below.
 DirectoryIndex index.html index.php
 
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Form endpoint: /api/contact -> api/contact.php
+RewriteRule ^api/contact/?$ api/contact.php [L]
+
+# Her previous registration pages -> the new program pages
+RewriteRule ^register/ai-pmp\.php$ /ai-pmp/ [R=301,L]
+RewriteRule ^register/register-pmp\.php$ /ai-pmp/#register [R=301,NE,L]
+RewriteRule ^register/register\.php$ /ai-sales/#register [R=301,NE,L]
+RewriteRule ^register/?(index\.php)?$ /ai-sales/ [R=301,L]
 
 # Old site links (?page=...) -> matching page of the new site (trailing ? drops the old query)
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
