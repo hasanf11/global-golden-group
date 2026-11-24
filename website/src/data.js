@@ -1,6 +1,7 @@
 // All site copy lives here so it can be updated without touching components.
 // Sources: GGGROUP Company Profile (public_html/files), diploma content documents
-// (public_html/img/Diplomas Content) and the previous gggroup.pro site.
+// (public_html/img/Diplomas Content), the previous gggroup.pro site and the
+// current registration pages (gggroup.pro/register/).
 
 export const contact = {
   email: 'headquarter@gggroup.pro',
@@ -8,26 +9,84 @@ export const contact = {
   whatsapp: '9613643382',
   address: ['Hazmiyeh, Mar Mkhayel Boulevard Bldg, 6th Floor', 'Baabda, Lebanon'],
   instagramFounder: 'https://www.instagram.com/dr.joumanafakih/',
-  instagram: 'https://www.instagram.com/globalgoldengroup/',
-  facebook: 'https://www.facebook.com/globalgoldengroup',
+  linkedin: 'https://www.linkedin.com/in/dr-joumana-fakih-a8073592',
+  facebook: 'https://www.facebook.com/jfakihnot',
   youtube: 'https://www.youtube.com/channel/UC1VqPOTQzz3rHabKgCcEwLA',
   aiPmpUrl: '/register/ai-pmp.php',
+  aiSalesUrl: '/register/',
 };
 
-export const nav = [
-  { id: 'about', label: 'About' },
-  { id: 'programs', label: 'Programs' },
-  { id: 'services', label: 'Consulting' },
-  { id: 'impact', label: 'Impact' },
-  { id: 'contact', label: 'Contact' },
+// Site pages. `href` is the real URL (each page is its own HTML file).
+export const pages = [
+  { id: 'about', label: 'About', href: '/about/' },
+  { id: 'programs', label: 'Programs', href: '/programs/' },
+  { id: 'consulting', label: 'Consulting', href: '/consulting/' },
+  { id: 'impact', label: 'Impact', href: '/impact/' },
+  { id: 'contact', label: 'Contact', href: '/contact/' },
 ];
 
+// Current figures, as published on the AI-PMP registration page.
 export const stats = [
-  { value: 6000, suffix: '+', label: 'Professionals trained worldwide' },
-  { value: 200, suffix: '+', label: 'Projects with corporates, governments & NGOs' },
-  { value: 50, suffix: '+', label: 'Countries represented by our members' },
-  { value: 6, suffix: '', label: 'Countries of presence' },
+  { value: 23, suffix: '', label: 'Years in management training & company development' },
+  { value: 20000, suffix: '+', label: 'Leaders & professionals trained and developed' },
+  { value: 30, suffix: '', label: 'Sectors and industries served' },
+  { value: 25, suffix: '', label: 'Companies developed and restructured' },
 ];
+
+export const founderHighlights = [
+  { k: '$50M+', v: 'in revenue growth delivered for client companies' },
+  { k: '120+', v: 'entrepreneurs supported in launching and growing ventures' },
+  { k: '23 yrs', v: 'turning struggling companies back to profitability' },
+];
+
+// AI programs (live registration pages under /register/)
+export const aiPmp = {
+  title: 'AI-Powered Project Management Professional',
+  short: 'AI-PMP',
+  tagline: 'Project management no longer depends on your experience alone.',
+  lede:
+    'Learn to use AI to plan projects, analyze risks, track execution and prepare reports — so you make decisions with confidence and efficiency.',
+  facts: [
+    ['3', 'recorded intensive sessions'],
+    ['6', 'training hours'],
+    ['100%', 'self-paced'],
+  ],
+  price: '$100',
+  includes: [
+    'A practical framework for using AI across every project phase — from planning to closure',
+    'A professional library of ready-made prompts for plans, project documents, reports and meeting minutes',
+    'Ready templates: Project Charter, WBS, Risk Register, Communication Plan, Status Report, Lessons Learned',
+    'A method for using AI in planning, risk management and decision-making',
+    'Smart tools to track progress, prepare executive reports and analyze performance',
+    'Certificate of completion from Global Golden Group',
+  ],
+  audience: [
+    'Project, program & portfolio managers',
+    'Operations and department managers',
+    'Engineers and engineering project managers',
+    'PMO members',
+    'Entrepreneurs and business owners',
+    'Consultants and business-development managers',
+  ],
+};
+
+export const aiSales = {
+  title: 'AI in Sales Strategy & Market Intelligence',
+  short: 'Bootcamp',
+  lede:
+    'Read market data, get ahead of competitors and turn sales decisions into well-founded strategies — a 3-day intensive live on Zoom.',
+  facts: [
+    ['3', 'live evenings on Zoom'],
+    ['2h', 'per session'],
+    ['15', 'seats per cohort'],
+  ],
+  learn: [
+    'Read sales data and uncover hidden growth opportunities',
+    'Understand markets and competitors in depth with AI tools',
+    'Build sales strategies on analysis, not guesswork',
+    'Anticipate trends before they appear in the market',
+  ],
+};
 
 export const credentials = [
   'Business & Leadership — Harvard University',
@@ -432,11 +491,60 @@ export const gallery2 = [
 export const reels = [];
 
 export const reelPlaceholders = [
-  { poster: 'gallery/presenting', title: 'How great leaders recruit' },
+  { poster: 'people/joumana-speaking', title: 'AI for business leaders' },
+  { poster: 'events/c30', title: 'Keynotes & talks' },
+  { poster: 'events/c21', title: 'Hands-on workshops' },
   { poster: 'gallery/IMG_3877', title: 'Leading the room' },
-  { poster: 'gallery/oman-ministry', title: 'Strategy in practice' },
-  { poster: 'gallery/irc', title: 'Building capacity with NGOs' },
-];
+]
 
 // Client logos (public/media/clients). Dark-background logos are excluded from the grayscale loop.
 export const clientLogos = ['c00', 'c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'c26', 'c28', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'c40', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46', 'c48'];
+
+// Participants of the AI programs (translated from the Arabic originals on the
+// registration pages). `photo` refers to public/media/people/t-*.webp.
+export const aiTestimonials = [
+  {
+    quote:
+      'The practical tools and ready-made templates were what impressed me most — I could use them immediately to plan projects, follow up on execution and produce professional reports.',
+    name: 'Dr. Colette Khoury',
+    role: 'Founder, Colette Khoury Music Academy',
+    photo: 't-colette',
+  },
+  {
+    quote:
+      'One of the most practical programs I have attended. Full of tools and templates that sped up our planning and documentation — I noticed a clear difference in speed and quality right away.',
+    name: 'Mohammad Alameh',
+    role: 'Head of Admission Office, Hospital',
+    photo: 't-alameh',
+  },
+  {
+    quote:
+      'A rare program that combines strategic thinking with practical application. It helped us organize our workflow and accelerate delivery without compromising quality.',
+    name: 'Ali Fahs',
+    role: 'Founder, United Group for Delivery & Shipping',
+    photo: 't-alifhs',
+  },
+  {
+    quote:
+      'After applying the tools, we redesigned our entire sales strategy. Within six months our deal value rose by 40% and the team works with far more clarity.',
+    name: 'Amani Nazzal',
+    role: 'Founder, Amanitrades — China Shipping',
+    photo: 't-amani',
+  },
+];
+
+// Recent training photos (public/media/events)
+export const events = [
+  { src: 'c34', place: 'Certified cohort' },
+  { src: 'ne1', place: 'Leadership program · Oman' },
+  { src: 'c21', place: 'AI tools workshop' },
+  { src: 'c30', place: 'AI keynote' },
+  { src: 'c11', place: 'Hands-on AI session' },
+  { src: 'ne2', place: 'Graduation · Oman' },
+  { src: 'c35', place: 'Executive workshop' },
+  { src: 'ai-workshop', place: 'AI for managers' },
+  { src: 'c32', place: 'One-to-one coaching' },
+  { src: 'c40', place: 'Team exercise' },
+  { src: 'c12', place: 'Strategy session' },
+  { src: 'c38', place: 'Executive training' },
+];

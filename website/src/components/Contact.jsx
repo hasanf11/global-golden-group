@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Reveal, SplitWords } from '../effects/primitives.jsx';
 import { Logo } from './Logo.jsx';
 import * as I from './Icons.jsx';
-import { contact, regionalDesks, nav } from '../data.js';
+import { contact, regionalDesks, pages } from '../data.js';
 
 const interests = [
   'Training for my team / organization',
@@ -14,8 +14,11 @@ const interests = [
   'Other',
 ];
 
-export function Contact({ interest, setInterest }) {
+export function Contact() {
   const [state, setState] = useState('idle'); // idle | sending | sent | error
+  const [interest, setInterest] = useState(() => {
+    try { return new URLSearchParams(window.location.search).get('interest') || ''; } catch { return ''; }
+  });
 
   const options = interest && !interests.includes(interest) ? [interest, ...interests] : interests;
 
@@ -36,14 +39,10 @@ export function Contact({ interest, setInterest }) {
   }
 
   return (
-    <section className="section contact" id="contact">
+    <section className="section contact contact-page" id="contact">
       <div className="container contact-grid">
         <div className="contact-info">
-          <Reveal as="p" className="eyebrow">Contact</Reveal>
-          <SplitWords as="h2" className="h2" text="Let’s build your next leaders together" accent={[4, 5]} />
-          <Reveal as="p" className="lede" delay={0.1}>
-            Tell us about your team or your goals. We reply within one business day.
-          </Reveal>
+          <Reveal as="h2" className="h3">Talk to us directly</Reveal>
 
           <Reveal className="contact-cards" delay={0.15}>
             <a className="c-card c-wa" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener">
@@ -77,7 +76,7 @@ export function Contact({ interest, setInterest }) {
           </Reveal>
         </div>
 
-        <Reveal className="form-card" delay={0.1}>
+        <Reveal className="form-card" delay={0.1} id="form">
           {state === 'sent' ? (
             <div className="form-done" role="status">
               <span className="done-ic"><I.Check width={28} height={28} /></span>
@@ -156,7 +155,8 @@ export function Footer() {
           </div>
           <nav className="footer-nav" aria-label="Footer">
             <p className="footer-k">Explore</p>
-            {nav.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}
+            <a href="/">Home</a>
+            {pages.map((n) => <a key={n.id} href={n.href}>{n.label}</a>)}
             <a href={contact.aiPmpUrl}>AI-PMP Program</a>
             <a href="/files/GGGROUP_Company_Profile.pdf" target="_blank" rel="noopener">Company profile (PDF)</a>
           </nav>
@@ -171,6 +171,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Global Golden Group. All rights reserved.</p>
           <div className="socials">
             <a href={contact.instagramFounder} target="_blank" rel="noopener" aria-label="Dr. Joumana Fakih on Instagram"><I.Instagram /></a>
+            <a href={contact.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><I.LinkedIn /></a>
             <a href={contact.facebook} target="_blank" rel="noopener" aria-label="Facebook"><I.Facebook /></a>
             <a href={contact.youtube} target="_blank" rel="noopener" aria-label="YouTube"><I.YouTube /></a>
           </div>
@@ -187,7 +188,7 @@ export function MobileDock() {
   useEffect(() => {
     const onScroll = () => {
       const nearBottom = window.innerHeight + window.scrollY > document.body.scrollHeight - 700;
-      setShow(window.scrollY > window.innerHeight * 0.8 && !nearBottom);
+      setShow(window.scrollY > window.innerHeight * 0.6 && !nearBottom);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -198,8 +199,8 @@ export function MobileDock() {
       <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" className="dock-wa" aria-label="Chat on WhatsApp" tabIndex={show ? 0 : -1}>
         <I.WhatsApp width={22} height={22} />
       </a>
-      <a href="#contact" className="dock-btn dock-ghost" tabIndex={show ? 0 : -1}>Enquire</a>
-      <a href={contact.aiPmpUrl} className="dock-btn dock-gold" tabIndex={show ? 0 : -1}>Register AI-PMP</a>
+      <a href="/contact/" className="dock-btn dock-ghost" tabIndex={show ? 0 : -1}>Enquire</a>
+      <a href={contact.aiPmpUrl} className="dock-btn dock-gold" tabIndex={show ? 0 : -1}>Start AI-PMP</a>
     </div>
   );
 }

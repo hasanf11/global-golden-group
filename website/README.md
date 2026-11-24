@@ -4,22 +4,24 @@ A modern, mobile-first one-page site for **gggroup.pro**, built with React + Vit
 It compiles to plain static files that drop into the existing cPanel `public_html`
 next to the current site.
 
-## What's inside
+## Pages
 
-| Section | Content source |
+Each page is a real HTML file at its own URL (good for Google and link previews):
+
+| URL | Content |
 |---|---|
-| Hero (animated gold silk background, founder portrait) | Company profile PDF |
-| Client logo loop | `public_html/img/gg our clinets` |
-| Founder, vision, mission, values | Company profile PDF |
-| Strategic Business & Leadership Diploma (Bronze / Silver / Golden) | Company profile PDF |
-| AI-PMP feature (links to `/register/ai-pmp.php`) | Existing registration page |
-| 8 detailed programs (tap → full course sheet), 9 diplomas, 99 certification courses (searchable) | `img/Diplomas Content/*.docx` + profile |
-| Consulting services, learning methods | Company profile PDF |
-| Impact photo gallery | `sitesdata/media_orig` (real training photos) |
-| Testimonials, membership, contact + regional desks | Company profile PDF |
-| Instagram reels | `src/data.js → reels` (see below) |
+| `/` | Hero, key numbers, founder intro, AI programs, program highlights, photo strip, testimonials |
+| `/about/` | Founder story & credentials, results, vision/mission/values, membership |
+| `/programs/` | AI-PMP & AI in Sales (full details), signature diploma, 8 course outlines, 9 diplomas, 99 searchable certification courses, learning methods |
+| `/consulting/` | Services, how we work, testimonials |
+| `/impact/` | Numbers, photo gallery, AI-program participant reviews, testimonials, client wall, Instagram |
+| `/contact/` | WhatsApp/email/phone, regional desks, enquiry form |
 
-**All text lives in `src/data.js`.** Edit it there; no component changes needed.
+Page content is composed in `src/pages/index.jsx`; section components live in
+`src/components/Sections.jsx`. **All text lives in `src/data.js`.**
+
+Sources: the company profile PDF, `img/Diplomas Content/*.docx`, the old site's media, and the
+current registration pages at `gggroup.pro/register/` (figures, AI programs, newer photos).
 
 ## Develop
 
@@ -33,7 +35,8 @@ npm run build      # outputs to dist/
 
 1. Run `npm run build` (or use the committed `dist/` folder).
 2. Upload **the contents of `dist/`** into `public_html/`, including the hidden `.htaccess`.
-   This adds `index.html`, `assets/`, `media/`, `api/` and `favicon.svg`. Existing folders
+   This adds `index.html`, the `about/ programs/ consulting/ impact/ contact/` folders, `assets/`,
+   `media/`, `api/` and `favicon.svg`. Existing folders
    (`register/`, `rcms/`, `files/`, `sitesdata/`) are untouched.
 3. The new `.htaccess` sets `DirectoryIndex index.html index.php`, so the new site becomes
    the homepage. It also keeps the HTTPS redirect and PHP handler, and 301-redirects old

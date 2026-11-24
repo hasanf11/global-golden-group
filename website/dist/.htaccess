@@ -7,25 +7,25 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Old site links (?page=...) -> matching section of the new one-page site
+# Old site links (?page=...) -> matching page of the new site (trailing ? drops the old query)
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
 RewriteCond %{QUERY_STRING} (^|&)page=(about)(&|$)
-RewriteRule ^ /#about [NE,R=301,L]
+RewriteRule ^ /about/? [R=301,L]
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
 RewriteCond %{QUERY_STRING} (^|&)page=(diplomas|diploma-details|course-plan|course-details|search-courses|upcoming-courses|learning-methods|method-details)(&|$)
-RewriteRule ^ /#programs [NE,R=301,L]
+RewriteRule ^ /programs/? [R=301,L]
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
 RewriteCond %{QUERY_STRING} (^|&)page=(services)(&|$)
-RewriteRule ^ /#services [NE,R=301,L]
+RewriteRule ^ /consulting/? [R=301,L]
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
 RewriteCond %{QUERY_STRING} (^|&)page=(our-clients|clients-say|portfolio|portfolio-details|bulliten|bulliten-details)(&|$)
-RewriteRule ^ /#impact [NE,R=301,L]
+RewriteRule ^ /impact/? [R=301,L]
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
 RewriteCond %{QUERY_STRING} (^|&)page=(contact|subscribe|membership)(&|$)
-RewriteRule ^ /#contact [NE,R=301,L]
+RewriteRule ^ /contact/? [R=301,L]
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
 RewriteCond %{QUERY_STRING} (^|&)page=(home)(&|$)
-RewriteRule ^ / [R=301,L]
+RewriteRule ^ /? [R=301,L]
 
 # Caching: hashed build assets and media are long-lived; HTML always revalidates
 <IfModule mod_headers.c>

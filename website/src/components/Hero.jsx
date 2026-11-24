@@ -11,8 +11,8 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 80]);
-  const frameY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 30]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 60]);
+  const frameY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 25]);
 
   const rise = (d) => ({
     initial: reduce ? false : { opacity: 0, y: 26, filter: 'blur(10px)' },
@@ -36,15 +36,15 @@ export default function Hero() {
             </motion.span>
           </h1>
           <motion.p className="hero-lede" {...rise(0.34)}>
-            Global Golden Group develops the leaders who build institutions. Founded by
-            Harvard-educated management expert <strong>Dr. Joumana Fakih</strong>, we train executives,
-            transform organizations and coach leaders across the Middle East and beyond.
+            Global Golden Group develops the leaders who build institutions. Led by
+            <strong> Dr. Joumana Fakih</strong> — business development and AI strategy expert with 23 years
+            of experience — we train executives, transform organizations and bring AI into how they work.
           </motion.p>
           <motion.div className="hero-actions" {...rise(0.44)}>
-            <a href="#programs" className="btn btn-dark">
+            <a href="/programs/" className="btn btn-dark">
               Explore programs <Arrow />
             </a>
-            <a href="#contact" className="btn btn-ghost">
+            <a href="/contact/" className="btn btn-ghost">
               Train your team
             </a>
           </motion.div>
@@ -65,7 +65,9 @@ export default function Hero() {
         </div>
 
         <div className="hero-visual">
-          <motion.div className="hero-frame" style={{ y: frameY }}
+          <motion.div
+            className="hero-frame"
+            style={{ y: frameY }}
             initial={reduce ? false : { opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.4, ease, delay: 0.25 }}
@@ -73,14 +75,14 @@ export default function Hero() {
           />
           <motion.div className="hero-portrait" style={{ y: portraitY }}>
             <motion.img
-              src="/media/people/joumana-cutout.webp"
+              src="/media/people/joumana-studio.webp"
               alt="Dr. Joumana Fakih, Founder & CEO of Global Golden Group"
-              width="438"
-              height="657"
+              width="1040"
+              height="1280"
               fetchpriority="high"
-              initial={reduce ? false : { opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, ease, delay: 0.2 }}
+              initial={reduce ? false : { opacity: 0, y: 30, scale: 1.04 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 1.3, ease, delay: 0.15 }}
             />
           </motion.div>
           <motion.div className="hero-chip chip-a" {...rise(0.7)}>
@@ -89,7 +91,7 @@ export default function Hero() {
           </motion.div>
           <motion.div className="hero-chip chip-b" {...rise(0.85)}>
             <span className="chip-dot" />
-            <span className="chip-v">6,000+ professionals trained</span>
+            <span className="chip-v">20,000+ professionals trained</span>
           </motion.div>
         </div>
       </div>
