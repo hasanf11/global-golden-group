@@ -464,7 +464,6 @@ a.c-card:hover { border-color: var(--gold-400); transform: translateX(4px); }
 .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237a5c14' stroke-width='1.8' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
 .field textarea { resize: vertical; min-height: 110px; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 0; border-color: var(--gold-500); background: #fff; box-shadow: 0 0 0 4px var(--gold-100); }
-.field input:user-invalid { border-color: #c2410c; }
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .form-error { margin-top: 14px; color: #9a3412; font-size: 14px; }
 .form-error a { text-decoration: underline; }
@@ -1211,3 +1210,17 @@ p.gold-text, .highlight-k, .lp-short, .lp-price, .notfound-code, .ai-short { dis
     .ai-cards .ai-actions { align-self: end; }
   }
 }
+
+/* ---------- Form validation (site-styled, no browser bubbles) ---------- */
+.field > span:first-child { display: inline-flex; gap: 3px; }
+.field:has([required]) > span:first-child::after { content: '*'; color: var(--gold-600); }
+.field.is-invalid > span:first-child { color: #b42318; }
+.field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea {
+  border-color: #d92d20; background: #fff6f5; box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.12);
+}
+.field.is-invalid::after {
+  content: attr(data-error); display: flex; align-items: center; gap: 6px;
+  margin-top: -1px; font-size: 13px; font-weight: 600; color: #b42318; animation: field-err 0.3s var(--ease);
+}
+.field.is-invalid input:focus, .field.is-invalid textarea:focus { border-color: #d92d20; box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.18); }
+@keyframes field-err { from { opacity: 0; transform: translateY(-4px); } }

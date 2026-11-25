@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Reveal, SplitWords } from '../effects/primitives.jsx';
 import { Logo } from './Logo.jsx';
 import * as I from './Icons.jsx';
+import { validateForm } from '../effects/validate.js';
 import { contact, regionalDesks, pages, ui, interests, isAr, landings, landingUi, L, waLink } from '../data.js';
 
 const C = ui.contactPage;
@@ -21,7 +22,7 @@ export function Contact() {
   async function submit(e) {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!form.reportValidity()) return;
+    if (!validateForm(form)) return;
     setState('sending');
     try {
       const fd = new FormData(form);

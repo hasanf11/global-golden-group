@@ -4,6 +4,7 @@ import { Reveal, SplitWords, Spotlight } from '../effects/primitives.jsx';
 import DotGrid from '../effects/DotGrid.jsx';
 import { LogoMark } from './Logo.jsx';
 import * as I from './Icons.jsx';
+import { validateForm } from '../effects/validate.js';
 import { contact, landingUi as L, stats, ui, isAr, L as loc, waLink } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -30,7 +31,7 @@ function RegisterForm({ p }) {
   async function submit(e) {
     e.preventDefault();
     const form = e.currentTarget;
-    if (!form.reportValidity()) return;
+    if (!validateForm(form)) return;
     setState('sending');
     try {
       const fd = new FormData(form);
