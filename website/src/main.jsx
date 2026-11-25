@@ -3,6 +3,8 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/fraunces/opsz-italic.css';
 import '@fontsource-variable/manrope';
+// Logo lettering (matches the Global Golden Group logo)
+import '@fontsource/montserrat/latin-600.css';
 // Arabic fonts: unicode-range subsets, so browsers only download them when Arabic text is shown.
 import '@fontsource-variable/el-messiri/index.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
