@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
+import { sitemapXml, robotsTxt } from './scripts/sitemap.mjs';
 
 // Multi-page build: every page is a real HTML file at its own URL (/about/, /programs/ …).
 // scripts/prerender.mjs then renders each page (English + Arabic at /ar/…) to static HTML.
@@ -28,6 +29,19 @@ const devForms = () => {
 };
 
 // Dev only: serve Arabic URLs (/ar/…) from the same page files, like the real servers do.
+// Dev: serve sitemap.xml and robots.txt (the build writes them as files).
+const devSeoFiles = () => ({
+  name: 'dev-seo-files',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const path = req.url.split('?')[0];
+      if (path === '/sitemap.xml') { res.setHeader('Content-Type', 'application/xml; charset=utf-8'); return res.end(sitemapXml()); }
+      if (path === '/robots.txt') { res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.end(robotsTxt()); }
+      next();
+    });
+  },
+});
+
 const devArabic = () => ({
   name: 'dev-arabic',
   configureServer(server) {
@@ -40,7 +54,7 @@ const devArabic = () => ({
 });
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), devForms(), devArabic()],
+  plugins: [react(), devForms(), devArabic(), devSeoFiles()],
   build: isSsrBuild
     ? { outDir: 'dist-ssr', emptyOutDir: true }
     : {

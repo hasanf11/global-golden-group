@@ -4,6 +4,7 @@
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { sitemapXml, robotsTxt, PAGES as SITEMAP_PAGES } from './sitemap.mjs';
 
 const SITE = 'https://www.gggroup.pro';
 const DIST = resolve('dist');
@@ -171,28 +172,12 @@ async function main() {
     }
   }
 
-  // sitemap with language alternates
-  const urls = PAGES.flatMap((id) =>
-    ['en', 'ar'].map(
-      (lang) => `  <url>
-    <loc>${urlOf(id, lang)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${id === 'home' || id.startsWith('ai-') ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${id === 'home' ? '1.0' : id.startsWith('ai-') || id === 'programs' ? '0.9' : '0.7'}</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${urlOf(id, 'en')}" />
-    <xhtml:link rel="alternate" hreflang="ar" href="${urlOf(id, 'ar')}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(id, 'en')}" />
-  </url>`
-    )
-  );
-  await writeFile(
-    join(DIST, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`
-  );
-  await writeFile(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  await writeFile(join(DIST, 'sitemap.xml'), sitemapXml());
+  await writeFile(join(DIST, 'robots.txt'), robotsTxt());
+  const urls = SITEMAP_PAGES.length * 2;
 
   await rm(resolve('dist-ssr'), { recursive: true, force: true });
-  console.log(`pre-rendered ${count} pages + 404, sitemap.xml (${urls.length} URLs), robots.txt`);
+  console.log(`pre-rendered ${count} pages + 404, sitemap.xml (${urls} URLs), robots.txt`);
 }
 
 main().catch((e) => {
