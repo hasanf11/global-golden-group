@@ -6,7 +6,7 @@ import { Arrow, ArrowUpRight, Close, WhatsApp, Globe } from './Icons.jsx';
 
 function LangButton({ className = '', page }) {
   // A real link (crawlable) to the same page in the other language.
-  const base = !page || page === 'home' ? '/' : `/${page}/`;
+  const base = !page || page === 'home' || page === 'notfound' ? '/' : `/${page}/`;
   const href = isAr ? base : '/ar' + base;
   return (
     <a

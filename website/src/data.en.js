@@ -1,7 +1,7 @@
 // All site copy lives here so it can be updated without touching components.
-// Sources: GGGROUP Company Profile (public_html/files), diploma content documents
-// (public_html/img/Diplomas Content), the previous gggroup.pro site and the
-// current registration pages (gggroup.pro/register/).
+// Content was gathered from the company profile, course documents and the previous
+// gggroup.pro pages. All images and files the site uses live inside this project
+// (public/media, public/files); nothing depends on the old website.
 
 export const contact = {
   email: 'headquarter@gggroup.pro',
@@ -39,7 +39,7 @@ export const founderHighlights = [
   { k: '23 yrs', v: 'turning struggling companies back to profitability' },
 ];
 
-// AI programs (live registration pages under /register/)
+// AI programs (pages /ai-pmp/ and /ai-sales/)
 export const aiPmp = {
   title: 'AI-Powered Project Management Professional',
   short: 'AI-PMP',
