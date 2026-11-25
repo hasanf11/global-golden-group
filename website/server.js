@@ -13,6 +13,7 @@
 //   CANONICAL_HOST  default www.gggroup.pro (bare domain redirects here)
 import http from 'node:http';
 import { createReadStream } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import nodemailer from 'nodemailer';
@@ -179,6 +180,15 @@ async function serveFile(req, res, pathname) {
     }
     const ext = extname(file).toLowerCase();
     const immutable = pathname.startsWith('/assets/') || pathname.startsWith('/media/');
+
+    // Pages contain full addresses of the real domain (preview image, canonical, sitemap).
+    // On a temporary address (e.g. *.up.railway.app) swap in that address so link
+    // previews and links work there too. On www.gggroup.pro nothing changes.
+    if (['.html', '.xml', '.txt'].includes(ext) && req.siteOrigin && req.siteOrigin !== `https://${CANONICAL_HOST}`) {
+      const body = (await readFile(file, 'utf8')).split(`https://${CANONICAL_HOST}`).join(req.siteOrigin);
+      res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': TYPES[ext], 'Content-Length': Buffer.byteLength(body), 'Cache-Control': 'no-cache' });
+      return res.end(req.method === 'HEAD' ? undefined : body);
+    }
     res.writeHead(200, {
       ...SECURITY_HEADERS,
       'Content-Type': TYPES[ext] || 'application/octet-stream',
@@ -222,6 +232,7 @@ http
 
       const url = new URL(req.url, 'http://local');
       const p = url.pathname;
+      if (host) req.siteOrigin = `${proto === 'http' || (!proto && /^(localhost|127\.)/.test(host)) ? 'http' : 'https'}://${host}`;
 
       if (p === '/api/contact' || p === '/api/contact/' || p === '/api/contact.php') return handleForm(req, res);
       if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, { Allow: 'GET, HEAD' });
