@@ -1255,30 +1255,3 @@ p.gold-text, .highlight-k, .lp-short, .lp-price, .notfound-code, .ai-short { dis
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 960px) { .toast { bottom: calc(96px + env(safe-area-inset-bottom)); } }
-
-/* ---------- Pay with Whish ---------- */
-.whish { margin-top: 18px; padding: 18px; border-radius: 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(231, 204, 122, 0.3); color: #fff; text-align: start; }
-.whish-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.whish-badge { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--gold-grad); color: #1a1406; font-weight: 800; font-size: 18px; }
-.whish-title { font-weight: 800; font-size: 16px; }
-.whish-lede { font-size: 13px; color: rgba(255, 255, 255, 0.62); }
-.whish-amount { margin-inline-start: auto; font-family: 'Fraunces Variable', Georgia, serif; font-size: 1.6rem; color: var(--gold-200); }
-.whish-steps { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: w; display: grid; gap: 8px; }
-.whish-steps li { counter-increment: w; display: flex; gap: 10px; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
-.whish-steps li::before { content: counter(w); flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--gold-200); border: 1px solid rgba(231, 204, 122, 0.45); }
-.whish-number { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 14px; margin-bottom: 12px; border-radius: 14px; background: rgba(0, 0, 0, 0.35); border: 1px dashed rgba(231, 204, 122, 0.45); }
-[dir='rtl'] .whish-number { padding: 10px 14px 10px 10px; }
-.whish-number small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
-.whish-number bdi { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.02em; }
-.whish-copy { flex: none; height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--ink); background: #fff; transition: transform 0.2s; }
-.whish-copy:active { transform: scale(0.95); }
-.whish .btn { height: 50px; }
-/* light version (after registering) */
-.whish.is-light { background: var(--ivory); border-color: var(--gold-200); color: var(--ink); width: 100%; }
-.whish.is-light .whish-lede, .whish.is-light .whish-number small { color: var(--muted); }
-.whish.is-light .whish-amount { color: var(--gold-700); }
-.whish.is-light .whish-steps li { color: var(--ink-2); }
-.whish.is-light .whish-steps li::before { color: var(--gold-700); border-color: var(--gold-300); }
-.whish.is-light .whish-number { background: #fff; border-color: var(--gold-300); }
-.whish.is-light .whish-copy { background: var(--ink); color: #fff; }
-.lp-price-card .pay-note + .lp-closing, .lp-price-card .whish + .lp-closing { margin-top: 18px; }
