@@ -1,11 +1,11 @@
 <?php
 // Contact + program registration endpoint (cPanel hosting).
-// Reached at /api/contact via .htaccess. Emails the headquarters mailbox.
+// Reached at /api/contact via .htaccess. Emails the contact-us@gggroup.pro mailbox.
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
-const TO_EMAIL = 'headquarter@gggroup.pro';
-const FROM_EMAIL = 'website@gggroup.pro';
+const TO_EMAIL = 'contact-us@gggroup.pro';
+const FROM_EMAIL = 'contact-us@gggroup.pro';
 
 function respond($ok, $code = 200, $error = null) {
     http_response_code($code);

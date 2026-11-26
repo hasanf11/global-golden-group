@@ -8,7 +8,7 @@
 //   SMTP_PORT       465 (SSL) or 587 (STARTTLS)
 //   SMTP_USER       mailbox used to send, e.g. website@gggroup.pro
 //   SMTP_PASS       that mailbox's password
-//   MAIL_TO         where enquiries go (default headquarter@gggroup.pro)
+//   MAIL_TO         where enquiries go (default contact-us@gggroup.pro)
 //   MAIL_FROM       sender address (default SMTP_USER)
 //   CANONICAL_HOST  default www.gggroup.pro (bare domain redirects here)
 import http from 'node:http';
@@ -20,7 +20,7 @@ import nodemailer from 'nodemailer';
 
 const ROOT = resolve('dist');
 const PORT = Number(process.env.PORT) || 3000;
-const MAIL_TO = process.env.MAIL_TO || 'headquarter@gggroup.pro';
+const MAIL_TO = process.env.MAIL_TO || 'contact-us@gggroup.pro';
 const CANONICAL_HOST = process.env.CANONICAL_HOST || 'www.gggroup.pro';
 const MAX_BODY = 64 * 1024;
 
