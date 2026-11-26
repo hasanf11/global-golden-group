@@ -401,6 +401,7 @@ export const ui = {
   enquire: 'استفسر',
   explore: 'اكتشف',
   close: 'إغلاق',
+  emailCopied: 'تم نسخ البريد الإلكتروني ✓',
   fieldRequired: 'هذا الحقل مطلوب',
   fieldEmail: 'يرجى إدخال بريد إلكتروني صحيح',
   fieldInvalid: 'يرجى التحقق من هذا الحقل',

@@ -591,6 +591,7 @@ export const ui = {
   enquire: 'Enquire',
   explore: 'Explore',
   close: 'Close',
+  emailCopied: 'Email copied ✓',
   fieldRequired: 'This field is required',
   fieldEmail: 'Please enter a valid email address',
   fieldInvalid: 'Please check this field',

@@ -14,6 +14,7 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
 import './styles.css';
 import { isAr } from './data.js';
 import Site from './App.jsx';
+import { enableEmailCopy } from './effects/mailCopy.js';
 
 const root = document.getElementById('root');
 const page = root.dataset.page || 'home';
@@ -27,5 +28,7 @@ const app = (
 );
 
 // Pages are pre-rendered to HTML at build time (SEO); the browser takes them over.
+enableEmailCopy();
+
 if (root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);
