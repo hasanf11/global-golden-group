@@ -27,7 +27,7 @@ function structuredData(id, lang, d) {
     name: 'Global Golden Group',
     alternateName: 'GGGROUP',
     url: `${SITE}/`,
-    logo: `${SITE}/media/icon-180.png`,
+    logo: `${SITE}/icons/icon-512.png`,
     image: `${SITE}/media/og.jpg`,
     email: en.contact.email,
     telephone: en.contact.phones[0],
