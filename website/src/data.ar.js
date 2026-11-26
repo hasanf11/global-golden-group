@@ -626,6 +626,7 @@ export const ui = {
     contact: 'تواصل مع Global Golden Group',
     'ai-pmp': 'إدارة المشاريع الاحترافية بالذكاء الاصطناعي (AI-PMP) | Global Golden Group',
     'ai-sales': 'الذكاء الاصطناعي في استراتيجيات المبيعات وذكاء السوق | Global Golden Group',
+    notfound: 'الصفحة غير موجودة | Global Golden Group',
   },
 };
 

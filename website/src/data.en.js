@@ -816,6 +816,7 @@ export const ui = {
     contact: 'Contact Global Golden Group',
     'ai-pmp': 'AI-Powered Project Management Professional (AI-PMP) | Global Golden Group',
     'ai-sales': 'AI in Sales Strategy & Market Intelligence Bootcamp | Global Golden Group',
+    notfound: 'Page not found | Global Golden Group',
   },
 };
 
