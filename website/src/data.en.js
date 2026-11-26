@@ -5,7 +5,7 @@
 
 export const contact = {
   email: 'info@gggroup.pro',
-  phones: ['+961 3 643 382', '+961 71 140 631'],
+  phones: ['+961 3 643 382', '+961 70 771 574'],
   whatsapp: '9613643382',
   address: ['Hazmiyeh, Mar Mkhayel Boulevard Bldg, 6th Floor', 'Baabda, Lebanon'],
   instagramFounder: 'https://www.instagram.com/dr.joumanafakih/',
