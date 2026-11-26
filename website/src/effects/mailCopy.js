@@ -2,9 +2,9 @@ import { ui } from '../data.js';
 
 // Clicking an email link opens the visitor's mail app (mailto:). Many computers have no
 // mail app set up, so the click also copies the address and shows a short confirmation.
-export function enableEmailCopy() {
-  let toast, timer;
-  const show = (text) => {
+let toast, timer;
+/** Short confirmation message at the bottom of the screen. */
+export function showToast(text) {
     if (!toast) {
       toast = document.createElement('div');
       toast.className = 'toast';
@@ -15,7 +15,10 @@ export function enableEmailCopy() {
     toast.classList.add('is-on');
     clearTimeout(timer);
     timer = setTimeout(() => toast.classList.remove('is-on'), 2600);
-  };
+}
+
+export function enableEmailCopy() {
+  const show = showToast;
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href^="mailto:"]');
     if (!a) return;

@@ -5,6 +5,7 @@ import DotGrid from '../effects/DotGrid.jsx';
 import { LogoMark } from './Logo.jsx';
 import * as I from './Icons.jsx';
 import { validateForm } from '../effects/validate.js';
+import { showToast } from '../effects/mailCopy.js';
 import { contact, landingUi as L, stats, ui, isAr, L as loc, waLink } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -22,8 +23,39 @@ function Stars({ label }) {
   );
 }
 
+const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+
+// Whish payment instructions, number with copy button, and a WhatsApp receipt button.
+function WhishPay({ p, name = '', light = false }) {
+  const v = { amount: p.price, program: p.short, name };
+  const digits = contact.whish.replace(/\s/g, '');
+  const copy = () => {
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(digits).then(() => showToast(`${L.numberCopied} ${contact.whish}`), () => showToast(contact.whish));
+    else showToast(contact.whish);
+  };
+  const receipt = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent([fill(L.receiptMsg, v), name && fill(L.receiptName, v), L.receiptEnd].filter(Boolean).join(' '))}`;
+  return (
+    <div className={`whish ${light ? 'is-light' : ''}`}>
+      <div className="whish-head">
+        <span className="whish-badge">W</span>
+        <div><p className="whish-title">{L.whishTitle}</p><p className="whish-lede">{L.whishLede}</p></div>
+        <span className="whish-amount"><bdi>{p.price}</bdi></span>
+      </div>
+      <ol className="whish-steps">
+        {L.whishSteps.map((s, i) => <li key={i}>{fill(s, v)}</li>)}
+      </ol>
+      <div className="whish-number">
+        <span><small>{L.whishNumber}</small><bdi dir="ltr">{contact.whish}</bdi></span>
+        <button type="button" className="whish-copy" onClick={copy}>{L.copy}</button>
+      </div>
+      <a className="btn btn-gold btn-block" href={receipt} target="_blank" rel="noopener"><I.WhatsApp /> {L.sendReceipt}</a>
+    </div>
+  );
+}
+
 function RegisterForm({ p }) {
   const [state, setState] = useState('idle');
+  const [name, setName] = useState('');
   const interest = p.status === 'interest';
   const opened = useRef(0);
   useEffect(() => { opened.current = Date.now(); }, []);
@@ -39,6 +71,7 @@ function RegisterForm({ p }) {
       const res = await fetch('/api/contact', { method: 'POST', body: fd });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error();
+      setName(String(fd.get('name') || ''));
       setState('sent');
       form.reset();
     } catch {
@@ -52,8 +85,8 @@ function RegisterForm({ p }) {
         <span className="done-ic"><I.Check width={28} height={28} /></span>
         <h3 className="h3">{L.doneTitle}</h3>
         <p className="body">{L.doneText}</p>
-        {!interest && <p className="pay-note"><bdi>{p.payment}</bdi></p>}
-        <a className="btn btn-dark" href={wa(`${p.program} — ${isAr ? 'تسجيل' : 'registration'}`)} target="_blank" rel="noopener">
+        {p.payNow && <WhishPay p={p} name={name} light />}
+        <a className="btn btn-ghost" href={wa(`${p.program} — ${isAr ? 'تسجيل' : 'registration'}`)} target="_blank" rel="noopener">
           <I.WhatsApp /> {L.ask}
         </a>
       </div>
@@ -263,7 +296,7 @@ export default function ProgramLanding({ p }) {
                 <ul className="aipmp-points">
                   {p.includes.map(([t]) => <li key={t}><I.Check width={18} height={18} /> {t}</li>)}
                 </ul>
-                <p className="pay-note">{p.payment}</p>
+                {p.payNow ? <WhishPay p={p} /> : <p className="pay-note">{p.payment}</p>}
                 <p className="lp-closing">{p.closing}</p>
               </div>
             </div>

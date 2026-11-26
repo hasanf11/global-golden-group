@@ -6,6 +6,7 @@
 export const contact = {
   email: 'info@gggroup.pro',
   phones: ['+961 3 643 382', '+961 70 771 574'],
+  whish: '+961 3 643 382', // Whish account that receives program payments
   whatsapp: '9613643382',
   address: ['Hazmiyeh, Mar Mkhayel Boulevard Bldg, 6th Floor', 'Baabda, Lebanon'],
   instagramFounder: 'https://www.instagram.com/dr.joumanafakih/',
@@ -867,7 +868,8 @@ export const landings = {
     ],
     price: '$100',
     priceNote: 'One-time payment · full program access',
-    payment: 'Pay via Whish to +961 3 643 382, or contact us to choose another payment method.',
+    payment: 'Pay with Whish — instructions below.',
+    payNow: true,
     closing: 'Invest in a skill that will change the way you manage projects — and give you a real competitive edge.',
     testimonials: [
       { quote: 'I joined to develop my project-management skills and the result exceeded my expectations. What I liked most were the practical tools and ready templates I could use immediately to plan projects, follow up on execution and prepare professional reports.', name: 'Dr. Colette Khoury', role: 'Founder, Colette Khoury Music Academy', photo: 't-colette' },
@@ -955,6 +957,21 @@ export const landings = {
 };
 
 export const landingUi = {
+  whishTitle: 'Pay with Whish',
+  whishLede: 'Quick and secure from the Whish app.',
+  whishSteps: [
+    'Open the Whish app and choose “Send”.',
+    'Send {amount} to the number below.',
+    'In the note, write your full name and “{program}”.',
+    'Send us the receipt on WhatsApp — we’ll confirm your access.',
+  ],
+  whishNumber: 'Whish number',
+  copy: 'Copy',
+  numberCopied: 'Number copied ✓',
+  sendReceipt: 'I’ve paid — send the receipt',
+  receiptMsg: 'I’ve paid {amount} via Whish for {program}.',
+  receiptName: 'My name: {name}.',
+  receiptEnd: '(Receipt attached)',
   register: 'Register now',
   registerInterest: 'Register your interest',
   ask: 'Ask on WhatsApp',
