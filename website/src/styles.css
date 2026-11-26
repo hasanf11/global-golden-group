@@ -1255,3 +1255,7 @@ p.gold-text, .highlight-k, .lp-short, .lp-price, .notfound-code, .ai-short { dis
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 960px) { .toast { bottom: calc(96px + env(safe-area-inset-bottom)); } }
+
+/* phone menu: only vertical scrolling (the decorative glow is wider than the screen) */
+.mobile-menu { overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; }
+.mobile-menu::before { left: 0; right: 0; inset-inline: 0; }
