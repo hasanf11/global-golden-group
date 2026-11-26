@@ -78,7 +78,7 @@ npm run build      # outputs to dist/
 
 ## Forms
 
-Every form posts to `/api/contact` and emails **contact-us@gggroup.pro** (registrations include
+Every form posts to `/api/contact` and emails **info@gggroup.pro** (registrations include
 program, country/city, job title and suggested topics). Spam protection: hidden honeypot field and
 5 submissions per 10 minutes per visitor.
 
