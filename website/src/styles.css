@@ -1357,3 +1357,26 @@ p.gold-text, .highlight-k, .lp-short, .lp-price, .notfound-code, .ai-short { dis
   .co-offer { padding: 22px; }
 }
 .coaching .lp-photo img { object-position: 50% 12%; }
+
+/* ---------- 3D tilted certificate card (AI-PMP page) ---------- */
+.lp-cert { background: #fff; overflow: hidden; }
+.lp-cert-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.lp-cert-copy .lede { margin-top: 16px; }
+.lp-cert-points { margin-top: 26px; }
+.lp-cert-card { position: relative; }
+.lp-cert-card::before { content: ''; position: absolute; inset: 8% 6% -6%; border-radius: 40px; background: radial-gradient(closest-side, rgba(212, 175, 55, 0.28), rgba(212, 175, 55, 0)); filter: blur(30px); z-index: 0; pointer-events: none; }
+.lp-cert-hint { position: relative; margin-top: 18px; text-align: center; font-size: 13px; color: var(--muted); }
+@media (hover: none) { .lp-cert-hint { display: none; } }
+
+.tilt { position: relative; z-index: 1; margin: 0; perspective: 1000px; touch-action: pan-y; }
+.tilt-inner { position: relative; border-radius: 18px; transform-style: preserve-3d; will-change: transform; box-shadow: 0 50px 90px -40px rgba(60, 44, 8, 0.55), 0 18px 40px -24px rgba(13, 13, 15, 0.35); }
+.tilt-img { display: block; width: 100%; height: auto; border-radius: 18px; transform: translateZ(0); user-select: none; -webkit-user-drag: none; }
+.tilt-glare { position: absolute; inset: 0; border-radius: 18px; mix-blend-mode: soft-light; pointer-events: none; transform: translateZ(1px); }
+.tilt-badge { position: absolute; top: 16px; left: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(13, 13, 15, 0.82); color: var(--gold-200); font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transform: translateZ(40px); backdrop-filter: blur(6px); }
+[dir='rtl'] .tilt-badge { left: auto; right: 16px; letter-spacing: 0; font-size: 12.5px; }
+.tilt-tip { position: absolute; left: 0; top: 0; z-index: 3; width: 0; height: 0; pointer-events: none; }
+.tilt-tip span { position: absolute; left: 0; bottom: 14px; transform: translateX(-50%); padding: 6px 12px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap; box-shadow: var(--shadow-1); border: 1px solid var(--line); }
+@media (max-width: 960px) {
+  .lp-cert-grid { grid-template-columns: 1fr; }
+  .lp-cert-card { order: -1; }
+}

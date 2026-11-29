@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Reveal, SplitWords, Spotlight } from '../effects/primitives.jsx';
 import DotGrid from '../effects/DotGrid.jsx';
+import TiltedCard from '../effects/TiltedCard.jsx';
 import { LogoMark } from './Logo.jsx';
 import * as I from './Icons.jsx';
 import { validateForm } from '../effects/validate.js';
@@ -191,6 +192,35 @@ export default function ProgramLanding({ p }) {
           </Reveal>
         </div>
       </section>
+
+      {/* ---------- Certificate (3D tilt card) ---------- */}
+      {p.certificate && (
+        <section className="section lp-cert" id="certificate">
+          <div className="container lp-cert-grid">
+            <div className="lp-cert-copy">
+              <Reveal as="p" className="eyebrow">{p.certificate.eyebrow}</Reveal>
+              <SplitWords as="h2" className="h2" text={p.certificate.title} accent={[]} />
+              <Reveal as="p" className="lede" delay={0.05}>{p.certificate.text}</Reveal>
+              <Reveal as="ul" className="lp-tool-list lp-cert-points" delay={0.1}>
+                {p.certificate.points.map((t) => (
+                  <li key={t}><span className="cred-ic"><I.Check width={16} height={16} /></span>{t}</li>
+                ))}
+              </Reveal>
+            </div>
+            <Reveal className="lp-cert-card" delay={0.1}>
+              <TiltedCard
+                src={p.certificate.img}
+                alt={p.certificate.alt}
+                width={1400}
+                height={1049}
+                caption={p.certificate.caption}
+                badge={p.certificate.badge}
+              />
+              <p className="lp-cert-hint">{p.certificate.hint}</p>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* ---------- Instructor ---------- */}
       <section className="section lp-instructor">
