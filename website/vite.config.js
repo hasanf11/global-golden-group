@@ -5,7 +5,7 @@ import { sitemapXml, robotsTxt } from './scripts/sitemap.mjs';
 
 // Multi-page build: every page is a real HTML file at its own URL (/about/, /programs/ …).
 // scripts/prerender.mjs then renders each page (English + Arabic at /ar/…) to static HTML.
-const pages = ['about', 'programs', 'consulting', 'impact', 'contact', 'ai-pmp', 'ai-sales'];
+const pages = ['about', 'programs', 'consulting', 'impact', 'contact', 'ai-pmp', 'coaching']; // 'ai-sales' paused
 
 // Local development only: accept form posts at /api/contact and print them in the
 // terminal instead of sending email (real sending happens in api/contact.php or server.js).

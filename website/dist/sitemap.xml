@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.gggroup.pro/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/" />
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/ar/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/" />
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/about/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/about/" />
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/ar/about/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/about/" />
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/programs/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/programs/" />
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/ar/programs/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/programs/" />
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/consulting/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/consulting/" />
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/ar/consulting/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/consulting/" />
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/impact/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/impact/" />
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/ar/impact/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/impact/" />
@@ -92,7 +92,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/contact/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/contact/" />
@@ -101,7 +101,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/ar/contact/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/contact/" />
@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/ai-pmp/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/ai-pmp/" />
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://www.gggroup.pro/ar/ai-pmp/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/ai-pmp/" />
@@ -127,21 +127,21 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gggroup.pro/ai-pmp/" />
   </url>
   <url>
-    <loc>https://www.gggroup.pro/ai-sales/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/ai-sales/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.gggroup.pro/ar/ai-sales/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gggroup.pro/ai-sales/" />
+    <loc>https://www.gggroup.pro/coaching/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/coaching/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.gggroup.pro/ar/coaching/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gggroup.pro/coaching/" />
   </url>
   <url>
-    <loc>https://www.gggroup.pro/ar/ai-sales/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/ai-sales/" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.gggroup.pro/ar/ai-sales/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gggroup.pro/ai-sales/" />
+    <loc>https://www.gggroup.pro/ar/coaching/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.gggroup.pro/coaching/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.gggroup.pro/ar/coaching/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.gggroup.pro/coaching/" />
   </url>
 </urlset>

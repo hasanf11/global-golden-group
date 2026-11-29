@@ -8,7 +8,7 @@ import * as I from './Icons.jsx';
 import {
   ui, stats, founderHighlights, credentials, values, tiers, courses, diplomas, tracks, services, methods,
   testimonials, aiTestimonials, gallery, gallery2, events, reels, reelPlaceholders, presence, contact,
-  aiPmp, aiSales, clientLogos, processSteps, teaserItems, isAr, L, waLink } from '../data.js';
+  aiPmp, aiSales, showAiSales, caseStudies, clientLogos, processSteps, teaserItems, isAr, L, waLink } from '../data.js';
 
 export const enquire = (what) => {
   window.location.href = L(`/contact/?interest=${encodeURIComponent(what)}#form`);
@@ -174,7 +174,15 @@ export function AiPrograms({ detailed = false }) {
               </div>
             </div>
           </Reveal>
-          <Reveal className="ai-card-wrap" delay={0.1}>
+          {!showAiSales && (
+            <Reveal className="ai-card-wrap" delay={0.1}>
+              <figure className="ai-cert">
+                <img src="/media/gallery/certificate-ai-pmp.webp" alt={a.certAlt} loading="lazy" width="1400" height="1049" />
+                <figcaption><strong>{a.certTitle}</strong>{a.certText}</figcaption>
+              </figure>
+            </Reveal>
+          )}
+          {showAiSales && <Reveal className="ai-card-wrap" delay={0.1}>
             <div className="aipmp-card is-quiet">
               <div className="aipmp-card-inner">
                 <div className="aipmp-card-top">
@@ -192,7 +200,7 @@ export function AiPrograms({ detailed = false }) {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </Reveal>}
         </div>
 
         {detailed && (
@@ -208,10 +216,14 @@ export function AiPrograms({ detailed = false }) {
               <ul className="ai-audience">
                 {aiPmp.audience.map((x) => <li key={x}>{x}</li>)}
               </ul>
-              <h3 className="h3 h3-light ai-sub">{a.salesLearn}</h3>
-              <ul className="aipmp-points">
-                {aiSales.learn.map((x) => <li key={x}><I.Check width={18} height={18} /> {x}</li>)}
-              </ul>
+              {showAiSales && (
+                <>
+                  <h3 className="h3 h3-light ai-sub">{a.salesLearn}</h3>
+                  <ul className="aipmp-points">
+                    {aiSales.learn.map((x) => <li key={x}><I.Check width={18} height={18} /> {x}</li>)}
+                  </ul>
+                </>
+              )}
             </Reveal>
           </div>
         )}
@@ -433,6 +445,7 @@ export function Services() {
                 <h3 className="service-title">{x.title}</h3>
                 <p className="service-text">{x.text}</p>
                 <ul className="service-points">{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                {x.href && <a className="service-link" href={L(x.href)}>{x.link} <I.Arrow className="flip" width={16} height={16} /></a>}
               </Spotlight>
             </Reveal>
           ))}
@@ -566,6 +579,53 @@ export function ClientsWall() {
   );
 }
 
+/* ---------- Institutional impact (case studies) ---------- */
+function CaseCard({ c, k }) {
+  const initials = c.name.replace(/[—(].*$/, '').split(/\s+/).filter((w) => /^[A-Za-z\u0600-\u06FF]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+  return (
+    <details className="case">
+      <summary>
+        <span className="case-logo" aria-hidden="true">
+          {c.logo ? <img src={`/media/clients/${c.logo}.webp`} alt="" loading="lazy" width="64" height="64" /> : <span>{initials}</span>}
+        </span>
+        <span className="case-head">
+          <strong className="case-name">{c.name}</strong>
+          {c.meta?.length > 0 && <span className="case-meta">{c.meta.join(' · ')}</span>}
+          <span className="case-impact"><b>{c.ongoing ? k.expected : k.impact}:</b> {c.impact}</span>
+          <span className="case-open">{k.open} <I.Plus className="track-ic" width={16} height={16} /></span>
+        </span>
+      </summary>
+      <div className="case-body">
+        {c.context && (<><h4>{k.context}</h4><p>{c.context}</p></>)}
+        <h4>{k.intervention}</h4>
+        <ul>{c.intervention.map((x) => <li key={x}>{x}</li>)}</ul>
+        {c.transformation?.length > 0 && (<><h4>{k.transformation}</h4><ul>{c.transformation.map((x) => <li key={x}>{x}</li>)}</ul></>)}
+      </div>
+    </details>
+  );
+}
+
+export function CaseStudies() {
+  const k = ui.cases;
+  return (
+    <section className="section cases" id="cases">
+      <div className="container">
+        <Head eyebrow={k.eyebrow} t={k.title} lede={k.lede} />
+        {['public', 'company'].map((g) => (
+          <div key={g} className="case-group">
+            <Reveal as="h3" className="case-group-k">{k[g]}</Reveal>
+            <div className="case-grid">
+              {caseStudies.filter((c) => c.group === g).map((c, i) => (
+                <Reveal key={c.id} delay={(i % 2) * 0.05}><CaseCard c={c} k={k} /></Reveal>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ---------- Testimonials ---------- */
 export function Testimonials() {
   const L = ui.testimonials;
@@ -639,6 +699,13 @@ export function Voices() {
           {aiTestimonials.map((t, i) => (
             <Reveal key={t.photo} delay={i * 0.06}>
               <Spotlight as="figure" className="voice">
+                <span className="stars" role="img" aria-label={ui.voices.stars}>
+                  {[0, 1, 2, 3, 4].map((k) => (
+                    <svg key={k} width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3L2.9 9.4l6.3-.9L12 2.8Z" />
+                    </svg>
+                  ))}
+                </span>
                 <blockquote>“{t.quote}”</blockquote>
                 <figcaption>
                   <img src={`/media/people/${t.photo}.webp`} alt="" loading="lazy" width="48" height="48" />

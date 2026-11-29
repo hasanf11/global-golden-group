@@ -14,8 +14,9 @@ Each page is a real HTML file at its own URL (good for Google and link previews)
 | `/about/` | Founder story & credentials, results, vision/mission/values, membership |
 | `/programs/` | AI-PMP & AI in Sales (full details), signature diploma, 8 course outlines, 9 diplomas, 99 searchable certification courses, learning methods |
 | `/consulting/` | Services, how we work, testimonials |
-| `/impact/` | Numbers, photo gallery, AI-program participant reviews, testimonials, client wall, Instagram |
+| `/impact/` | Numbers, photo gallery, institutional impact case studies, participant reviews, testimonials, client wall, Instagram |
 | `/contact/` | WhatsApp/email/phone, regional desks, enquiry form |
+| `/coaching/` | One-to-one executive coaching landing page (from her Arabic brief) with a free-session booking form — share this link on WhatsApp/Instagram |
 
 Page content is composed in `src/pages/index.jsx`; section components live in
 `src/components/Sections.jsx`.
@@ -39,7 +40,7 @@ current registration pages at `gggroup.pro/register/` (figures, AI programs, new
 ## Program pages (replace the old /register/ pages)
 
 - `/ai-pmp/`: AI-Powered Project Management Professional, with a registration form
-- `/ai-sales/`: AI in Sales Strategy & Market Intelligence bootcamp, with a "next cohort" form
+- `/ai-sales/`: AI in Sales bootcamp — **paused** (`showAiSales = false` in `src/data.en.js`); the URL redirects to `/programs/`. To bring it back, set it to `true` and add `'ai-sales'` back to the page lists in `vite.config.js`, `scripts/prerender.mjs` and `scripts/sitemap.mjs`
 
 Content for both is in `landings` in `src/data.en.js` / `src/data.ar.js`. Old links redirect:
 `/register/ai-pmp.php` → `/ai-pmp/`, `/register/register-pmp.php` → `/ai-pmp/#register`,
@@ -78,7 +79,7 @@ npm run build      # outputs to dist/
 
 ## Forms
 
-Every form posts to `/api/contact` and emails **info@gggroup.pro** (registrations include
+Every form posts to `/api/contact` and emails **contact@gggroup.pro** (registrations include
 program, country/city, job title and suggested topics). Spam protection: hidden honeypot field and
 5 submissions per 10 minutes per visitor.
 

@@ -34,8 +34,11 @@ RewriteRule ^api/contact/?$ api/contact.php [L]
 # ---------- Her previous registration pages -> new program pages ----------
 RewriteRule ^register/ai-pmp\.php$ /ai-pmp/ [R=301,L]
 RewriteRule ^register/register-pmp\.php$ /ai-pmp/#register [R=301,NE,L]
-RewriteRule ^register/register\.php$ /ai-sales/#register [R=301,NE,L]
-RewriteRule ^register(/.*)?$ /ai-sales/ [R=301,L]
+RewriteRule ^register/register\.php$ /programs/ [R=302,L]
+RewriteRule ^register(/.*)?$ /programs/ [R=302,L]
+
+# ---------- AI in Sales bootcamp is paused: send its page to Programs (temporary) ----------
+RewriteRule ^(ar/)?ai-sales(/.*)?$ /$1programs/ [R=302,L]
 
 # ---------- Old site links (?page=...) -> matching new page ----------
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$

@@ -9,7 +9,7 @@ import { sitemapXml, robotsTxt, PAGES as SITEMAP_PAGES } from './sitemap.mjs';
 const SITE = 'https://www.gggroup.pro';
 const DIST = resolve('dist');
 const SSR = resolve('dist-ssr/entry-server.js');
-const PAGES = ['home', 'about', 'programs', 'consulting', 'impact', 'contact', 'ai-pmp', 'ai-sales'];
+const PAGES = ['home', 'about', 'programs', 'consulting', 'impact', 'contact', 'ai-pmp', 'coaching']; // 'ai-sales' paused
 const pathOf = (id) => (id === 'home' ? '/' : `/${id}/`);
 const urlOf = (id, lang) => SITE + (lang === 'ar' ? '/ar' : '') + pathOf(id);
 const fileOf = (id, lang) => join(DIST, lang === 'ar' ? 'ar' : '', id === 'home' ? '' : id, 'index.html');
@@ -56,7 +56,8 @@ function structuredData(id, lang, d) {
   } else {
     const items = [{ name: home, url: urlOf('home', lang) }];
     if (id === 'ai-pmp' || id === 'ai-sales') items.push({ name: d.ui.pageHeroes.programs.crumb, url: urlOf('programs', lang) });
-    const label = id === 'ai-pmp' ? 'AI-PMP' : id === 'ai-sales' ? landings.aiSales.title : d.ui.pageHeroes[id]?.crumb || id;
+    if (id === 'coaching') items.push({ name: d.ui.pageHeroes.consulting.crumb, url: urlOf('consulting', lang) });
+    const label = id === 'ai-pmp' ? 'AI-PMP' : id === 'ai-sales' ? landings.aiSales.title : id === 'coaching' ? d.coaching.crumb : d.ui.pageHeroes[id]?.crumb || id;
     items.push({ name: label, url: urlOf(id, lang) });
     graph.push({ '@type': 'BreadcrumbList', itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.url })) });
   }
@@ -96,6 +97,12 @@ function structuredData(id, lang, d) {
     graph.push({
       '@type': 'FAQPage',
       mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    });
+  }
+  if (id === 'coaching') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: d.coaching.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     });
   }
   return { '@context': 'https://schema.org', '@graph': graph };

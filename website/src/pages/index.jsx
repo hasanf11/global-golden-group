@@ -4,10 +4,11 @@ import PageHero from '../components/PageHero.jsx';
 import {
   Stats, Founder, Highlights, Beliefs, AiPrograms, ProgramsTeaser, Signature, Programs, CourseSheet,
   Services, Process, Methods, ImpactStrip, Gallery, ClientsWall, Testimonials, Voices, Reels,
-  Membership, CtaBand,
+  Membership, CtaBand, CaseStudies,
 } from '../components/Sections.jsx';
 import { Contact } from '../components/Contact.jsx';
 import ProgramLanding from '../components/ProgramLanding.jsx';
+import Coaching from '../components/Coaching.jsx';
 import { ui, landings } from '../data.js';
 
 const H = ui.pageHeroes;
@@ -80,6 +81,7 @@ function Impact() {
       <PageHero {...hero('impact')} />
       <Stats />
       <Gallery />
+      <CaseStudies />
       <Voices />
       <Testimonials />
       <ClientsWall />
@@ -120,5 +122,5 @@ function NotFound() {
 
 export const PAGES = {
   home: Home, about: About, programs: ProgramsPage, consulting: Consulting, impact: Impact, contact: ContactPage,
-  'ai-pmp': AiPmpPage, 'ai-sales': AiSalesPage, notfound: NotFound,
+  'ai-pmp': AiPmpPage, 'ai-sales': AiSalesPage, coaching: Coaching, notfound: NotFound,
 };

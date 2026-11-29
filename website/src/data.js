@@ -58,10 +58,10 @@ const merged = isAr ? { ...en, ...ar, contact: { ...en.contact, ...ar.contact },
 const D = isAr ? { ...merged, contact: localizeLinks(merged.contact), pages: localizeLinks(merged.pages), teaserItems: localizeLinks(merged.teaserItems) } : merged;
 
 export const {
-  ui, contact, pages, stats, founderHighlights, aiPmp, aiSales, credentials, values, presence,
+  ui, contact, pages, stats, founderHighlights, aiPmp, aiSales, showAiSales, caseStudies, credentials, values, presence,
   regionalDesks, tiers, courses, diplomas, tracks, services, methods, testimonials, gallery, gallery2,
   reels, reelPlaceholders, clientLogos, aiTestimonials, events, interests, processSteps, teaserItems,
-  landings, landingUi, seo,
+  landings, landingUi, seo, coaching,
 } = D;
 
 /** WhatsApp link with a ready-to-send first message (about `topic`, or a general greeting). */

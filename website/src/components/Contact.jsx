@@ -3,7 +3,7 @@ import { Reveal, SplitWords } from '../effects/primitives.jsx';
 import { Logo } from './Logo.jsx';
 import * as I from './Icons.jsx';
 import { validateForm } from '../effects/validate.js';
-import { contact, regionalDesks, pages, ui, interests, isAr, landings, landingUi, L, waLink } from '../data.js';
+import { contact, regionalDesks, pages, ui, interests, isAr, landings, landingUi, coaching, L, waLink } from '../data.js';
 
 const C = ui.contactPage;
 
@@ -59,20 +59,29 @@ export function Contact() {
               <span><small>{C.phone}</small><bdi dir="ltr">{contact.phones[1]}</bdi></span>
               <I.ArrowUpRight className="c-go" width={18} height={18} />
             </a>
+            {contact.phones[2] && (
+              <a className="c-card" href={`tel:${contact.phones[2].replace(/\s/g, '')}`}>
+                <span className="c-ic"><I.Phone /></span>
+                <span><small>{C.phoneOman}</small><bdi dir="ltr">{contact.phones[2]}</bdi></span>
+                <I.ArrowUpRight className="c-go" width={18} height={18} />
+              </a>
+            )}
             <div className="c-card c-static">
               <span className="c-ic"><I.Pin /></span>
               <span><small>{C.hq}</small>{contact.address.join(isAr ? '، ' : ', ')}</span>
             </div>
           </Reveal>
 
-          <Reveal className="desks" delay={0.2}>
-            <p className="desks-k">{C.desks}</p>
-            <ul>
-              {regionalDesks.map(([city, mail]) => (
-                <li key={city}><a href={`mailto:${mail}`}>{city}</a></li>
-              ))}
-            </ul>
-          </Reveal>
+          {regionalDesks.length > 0 && (
+            <Reveal className="desks" delay={0.2}>
+              <p className="desks-k">{C.desks}</p>
+              <ul>
+                {regionalDesks.map(([city, mail]) => (
+                  <li key={city}><a href={`mailto:${mail}`}>{city}</a></li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
         </div>
 
         <Reveal className="form-card" delay={0.1} id="form">
@@ -183,30 +192,33 @@ export function Footer() {
 // Sticky action bar on phones, shown after the hero.
 export function MobileDock({ page }) {
   const landing = page === 'ai-pmp' ? landings.aiPmp : page === 'ai-sales' ? landings.aiSales : null;
+  const isCoaching = page === 'coaching';
   const [show, setShow] = useState(false);
   useEffect(() => {
     // hide the bar while a form or a closing call-to-action is on screen
-    const blockers = [document.getElementById('register'), document.getElementById('contact'), document.querySelector('.lp-closing-band'), document.querySelector('.cta-band')].filter(Boolean);
+    const blockers = [document.getElementById('register'), document.getElementById('book'), document.getElementById('contact'), document.querySelector('.lp-closing-band'), document.querySelector('.cta-band')].filter(Boolean);
     const onScroll = () => {
       const nearBottom = window.innerHeight + window.scrollY > document.body.scrollHeight - 700;
       const formVisible = blockers.some((el) => {
         const r = el.getBoundingClientRect();
         return r.top < window.innerHeight * 0.8 && r.bottom > 120;
       });
-      const start = landing ? -1 : window.innerHeight * 0.6;
+      const start = landing || isCoaching ? -1 : window.innerHeight * 0.6;
       setShow(window.scrollY > start && !nearBottom && !formVisible);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [landing]);
+  }, [landing, isCoaching]);
   const t = show ? 0 : -1;
   return (
     <div className={`dock ${show ? 'is-on' : ''}`} aria-hidden={!show}>
       <a href={waLink()} target="_blank" rel="noopener" className="dock-wa" aria-label={ui.chatWhatsApp} tabIndex={t}>
         <I.WhatsApp width={22} height={22} />
       </a>
-      {landing ? (
+      {isCoaching ? (
+        <a href="#book" className="dock-btn dock-gold dock-wide" tabIndex={t}>{coaching.cta}</a>
+      ) : landing ? (
         <a href="#register" className="dock-btn dock-gold dock-wide" tabIndex={t}>
           {landing.status === 'interest' ? landingUi.registerInterest : landingUi.register}
           <span className="dock-price"><bdi>{landing.price}</bdi></span>

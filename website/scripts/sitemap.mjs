@@ -1,6 +1,6 @@
 // sitemap.xml and robots.txt content — used by the build (prerender.mjs) and by `npm run dev`.
 export const SITE = 'https://www.gggroup.pro';
-export const PAGES = ['home', 'about', 'programs', 'consulting', 'impact', 'contact', 'ai-pmp', 'ai-sales'];
+export const PAGES = ['home', 'about', 'programs', 'consulting', 'impact', 'contact', 'ai-pmp', 'coaching']; // 'ai-sales' paused
 const pathOf = (id) => (id === 'home' ? '/' : `/${id}/`);
 export const urlOf = (id, lang, site = SITE) => site + (lang === 'ar' ? '/ar' : '') + pathOf(id);
 

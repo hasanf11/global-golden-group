@@ -8,7 +8,7 @@
 //   SMTP_PORT       465 (SSL) or 587 (STARTTLS)
 //   SMTP_USER       mailbox used to send, e.g. website@gggroup.pro
 //   SMTP_PASS       that mailbox's password
-//   MAIL_TO         where enquiries go (default info@gggroup.pro)
+//   MAIL_TO         where enquiries go (default contact@gggroup.pro)
 //   MAIL_FROM       sender address (default SMTP_USER)
 //   CANONICAL_HOST  default www.gggroup.pro (bare domain redirects here)
 import http from 'node:http';
@@ -20,7 +20,7 @@ import nodemailer from 'nodemailer';
 
 const ROOT = resolve('dist');
 const PORT = Number(process.env.PORT) || 3000;
-const MAIL_TO = process.env.MAIL_TO || 'info@gggroup.pro';
+const MAIL_TO = process.env.MAIL_TO || 'contact@gggroup.pro';
 const CANONICAL_HOST = process.env.CANONICAL_HOST || 'www.gggroup.pro';
 const MAX_BODY = 64 * 1024;
 
@@ -46,7 +46,7 @@ const TYPES = {
 const PATH_REDIRECTS = {
   '/register/ai-pmp.php': '/ai-pmp/',
   '/register/register-pmp.php': '/ai-pmp/#register',
-  '/register/register.php': '/ai-sales/#register',
+  '/register/register.php': '/programs/',
   '/index.php': '/',
 };
 const OLD_PAGES = [
@@ -251,7 +251,9 @@ http
       }
 
       if (PATH_REDIRECTS[p]) return redirect(res, PATH_REDIRECTS[p]);
-      if (p === '/register' || p.startsWith('/register/')) return redirect(res, '/ai-sales/');
+      if (p === '/register' || p.startsWith('/register/')) return redirect(res, '/programs/');
+      // AI in Sales bootcamp is paused
+      { const m = p.match(/^(\/ar)?\/ai-sales(\/.*)?$/); if (m) return redirect(res, (m[1] || '') + '/programs/'); }
 
       if ((p === '/' || p === '/index.php') && url.searchParams.has('page')) {
         const old = url.searchParams.get('page');

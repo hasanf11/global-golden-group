@@ -4,8 +4,8 @@
 // (public/media, public/files); nothing depends on the old website.
 
 export const contact = {
-  email: 'info@gggroup.pro',
-  phones: ['+961 3 643 382', '+961 70 771 574'],
+  email: 'contact@gggroup.pro',
+  phones: ['+961 3 643 382', '+961 70 771 574', '+968 9732 0041'],
   whatsapp: '9613643382',
   address: ['Hazmiyeh, Mar Mkhayel Boulevard Bldg, 6th Floor', 'Baabda, Lebanon'],
   instagramFounder: 'https://www.instagram.com/dr.joumanafakih/',
@@ -14,7 +14,12 @@ export const contact = {
   youtube: 'https://www.youtube.com/channel/UC1VqPOTQzz3rHabKgCcEwLA',
   aiPmpUrl: '/ai-pmp/',
   aiSalesUrl: '/ai-sales/',
+  coachingUrl: '/coaching/',
 };
+
+// The AI in Sales bootcamp is paused (no date set). Its content is kept below; set this
+// to true and add 'ai-sales' back to the page lists (vite.config.js, scripts/) to bring it back.
+export const showAiSales = false;
 
 // Site pages. `href` is the real URL (each page is its own HTML file).
 export const pages = [
@@ -99,15 +104,8 @@ export const values = ['Passion', 'Professionalism', 'Empowerment', 'Integrity',
 
 export const presence = ['Lebanon', 'UAE', 'Oman', 'United Kingdom', 'Canada', 'USA'];
 
-export const regionalDesks = [
-  ['USA', 'usa-info@gggroup.pro'],
-  ['London', 'london-info@gggroup.pro'],
-  ['Paris', 'paris-info@gggroup.pro'],
-  ['Dubai', 'dubai-info@gggroup.pro'],
-  ['Abu Dhabi', 'abudhabi-info@gggroup.pro'],
-  ['Muscat', 'muscat-info@gggroup.pro'],
-  ['Egypt', 'egypt-info@gggroup.pro'],
-];
+// Regional email desks were removed (inactive addresses). Left empty on purpose.
+export const regionalDesks = [];
 
 export const tiers = [
   {
@@ -392,7 +390,7 @@ export const tracks = [
   {
     code: 'CLC9',
     name: 'Certified Life Coaching',
-    items: ['Life Coaching Certificate', 'Coaching Skills for Managers', 'Career Coaching Certificate', 'Goal Setting to Success', 'Life Balance Planning', 'Happiness Life Coach Certification', 'Certified Relationship Workshop Facilitator', 'The Science of Well-Being', 'Mindshift: Break Through Obstacles to Learning', 'Designing Your Personal Wellness Plan'],
+    items: ['Life Coaching Certificate', 'Coaching Skills for Managers', 'Career Coaching Certificate', 'Goal Setting to Success', 'Life Balance Planning', 'Happiness Life Coach Certification', 'Certified Relationship Workshop Facilitator', 'The Science of Well-Being', 'Mindshift: Break Through Obstacles to Learning'],
   },
   {
     code: 'SSS10',
@@ -411,6 +409,8 @@ export const services = [
     title: 'Executive Coaching',
     text: 'One-to-one and team coaching for leaders, led by an ATD Certified Master Coach — focused on decisions, influence and leading through change.',
     points: ['C-suite & senior managers', 'Emerging leaders', 'Leadership teams'],
+    href: '/coaching/',
+    link: 'Book a free strategy session',
   },
   {
     title: 'Hiring & Recruiting Talent',
@@ -498,35 +498,58 @@ export const reelPlaceholders = [
 ]
 
 // Client logos (public/media/clients). Dark-background logos are excluded from the grayscale loop.
-export const clientLogos = ['c00', 'c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'c26', 'c28', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'c40', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46', 'c48'];
+export const clientLogos = ['c00', 'c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'c26', 'c28', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'c40', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46', 'c48',
+  // Added Nov 2026: Harb Holding, Alfa Interfood, Zein J. Harb & Partners, Data Consult, Ezzedine Solar Energy,
+  // Shoumar Trading (STC), United Group, Fadel Trading, Agri Masters, Intaglio, Happy Hooves Horse Club
+  'c49', 'c50', 'c51', 'c52', 'c53', 'c54', 'c55', 'c56', 'c57', 'c58', 'c59'];
 
-// Participants of the AI programs (translated from the Arabic originals on the
-// registration pages). `photo` refers to public/media/people/t-*.webp.
+// Long-term participants (from "Testimonials & about Joumana Fakih", Nov 2026).
+// `photo` refers to public/media/people/t-*.webp.
 export const aiTestimonials = [
   {
-    quote:
-      'The practical tools and ready-made templates were what impressed me most — I could use them immediately to plan projects, follow up on execution and produce professional reports.',
+    quote: 'Over the years, I attended several diplomas and training programs with Dr. Joumana. What makes her programs different is the teaching style — practical, strategic, and directly applicable to real business challenges. Beyond the knowledge, the continuous support and trust built through the years helped us implement new approaches to understanding our market and strengthening our business decisions.',
     name: 'Dr. Colette Khoury',
-    role: 'Founder, Colette Khoury Music Academy',
+    role: 'Founder, Colette Khoury Academy',
     photo: 't-colette',
   },
   {
-    quote:
-      'One of the most practical programs I have attended. Full of tools and templates that sped up our planning and documentation — I noticed a clear difference in speed and quality right away.',
-    name: 'Mohammad Alameh',
-    role: 'Head of Admission Office, Hospital',
+    quote: 'I participated in multiple programs and workshops led by Dr. Joumana. Each experience added new strategic insight into how we analyze data and make business decisions. Her approach combines strong analytical thinking with practical tools, and the support we received during and after the programs helped us apply these concepts effectively in our company.',
+    name: 'Dr. Ziad El-Ibrik',
+    role: 'Founder, Cane By Ziad',
+    photo: 't-ziad',
+  },
+  {
+    quote: 'I attended several training programs delivered by Dr. Joumana over the years. What stands out is her ability to translate complex business concepts into practical frameworks that teams can actually use. The training style encourages critical thinking, and the follow-up support helps participants implement what they learn in real organizational settings.',
+    name: 'Mohammad Allameh',
+    role: 'Head of the Admission Office, Hospital',
     photo: 't-alameh',
   },
   {
-    quote:
-      'A rare program that combines strategic thinking with practical application. It helped us organize our workflow and accelerate delivery without compromising quality.',
+    quote: 'Through multiple programs and diplomas with Dr. Joumana, I gained a completely different perspective on business strategy and market analysis. Her teaching approach is both structured and practical, and the trust built throughout the learning journey made it easier to implement new strategies within my companies.',
+    name: 'Dr. Wissam Salameh',
+    role: 'Founder, The Dental SPA & Signee',
+    photo: 't-salameh',
+  },
+  {
+    quote: 'I have attended a number of Dr. Joumana’s programs and diplomas over the years. What makes them exceptional is the balance between strategic thinking and real-world business application. The insights, tools, and ongoing guidance helped us improve how we analyze performance and develop stronger commercial strategies.',
     name: 'Ali Fahs',
     role: 'Founder, United Group for Delivery & Shipping',
     photo: 't-alifhs',
   },
   {
-    quote:
-      'After applying the tools, we redesigned our entire sales strategy. Within six months our deal value rose by 40% and the team works with far more clarity.',
+    quote: 'After participating in several of Dr. Joumana’s programs, I developed a much stronger understanding of strategic decision-making and market analysis. Her structured teaching style and practical tools make complex topics accessible and directly applicable in real business environments.',
+    name: 'Mirna Fadel',
+    role: 'Business Development Manager, Fadel Holding',
+    photo: 't-mirnafadel',
+  },
+  {
+    quote: 'Dr. Joumana’s programs are unique in the way they combine academic rigor with practical business insight. Over time, through different training experiences, I gained valuable frameworks that support both professional development and strategic thinking.',
+    name: 'Dr. Reem Deeb',
+    role: 'Instructor, American University of Beirut (AUB)',
+    photo: 't-reemdeeb',
+  },
+  {
+    quote: 'Through several programs with Dr. Joumana, we were able to rethink how we approach strategy and sales within our company. Her teaching style focuses on real implementation, and the ongoing support helped us translate learning into tangible improvements in our business performance.',
     name: 'Amani Nazzal',
     role: 'Founder, Amanitrades — China Shipping',
     photo: 't-amani',
@@ -553,7 +576,6 @@ export const interests = [
   'Training for my team / organization',
   'Individual enrollment',
   'AI-PMP Program',
-  'AI in Sales bootcamp',
   'Strategic Business & Leadership Diploma',
   'Consulting (OD, ISO, recruitment)',
   'Executive coaching',
@@ -568,7 +590,7 @@ export const processSteps = [
 ];
 
 export const teaserItems = [
-  { k: 'AI programs', t: 'AI-PMP & AI in Sales', d: 'Use AI to plan, decide and sell — with ready templates and prompts.', href: '/programs/#ai', img: '/media/events/c21.webp' },
+  { k: 'AI program', t: 'AI-Powered Project Management', d: 'Use AI to plan, decide and report — with ready templates, prompts and a certificate.', href: '/programs/#ai', img: '/media/events/c21.webp' },
   { k: 'Signature diploma', t: 'Strategic Business & Leadership', d: 'Bronze, Silver and Golden award certificates — from manager to consultant.', href: '/programs/#signature', img: '/media/events/c34.webp' },
   { k: 'Certifications', t: '100+ accredited courses', d: 'Leadership, HR, project management, quality, finance, HSE and more.', href: '/programs/#catalog', img: '/media/gallery/workshop-3.webp' },
 ];
@@ -658,6 +680,9 @@ export const ui = {
     salesLearn: 'In the sales bootcamp you learn to',
     waPmp: 'the AI-PMP program.',
     waSales: 'the next AI in Sales Strategy & Market Intelligence bootcamp.',
+    certTitle: 'Your certificate of completion',
+    certText: 'Finish AI-PMP and receive this certificate from Global Golden Group, signed by Dr. Joumana Fakih.',
+    certAlt: 'Sample AI-PMP certificate of completion from Global Golden Group',
   },
 
   teaser: {
@@ -715,8 +740,21 @@ export const ui = {
     title: ['Governments, international organizations and companies', [2, 3]],
     lede: 'A selection of the institutions that have trusted Global Golden Group with their people.',
   },
+  cases: {
+    eyebrow: 'Institutional impact',
+    title: ['Companies and institutions we have developed', [3, 4]],
+    lede: 'National programs, governments, NGOs and growing companies — what we were asked to solve, what we did, and what changed.',
+    public: 'Governments, programs & NGOs',
+    company: 'Companies',
+    context: 'Context',
+    intervention: 'Strategic intervention',
+    transformation: 'Structural transformation',
+    impact: 'Impact',
+    expected: 'Expected impact',
+    open: 'Read the case',
+  },
   testimonials: { eyebrow: 'What leaders say', prev: 'Previous testimonial', next: 'Next testimonial', from: 'Testimonial from' },
-  voices: { eyebrow: 'AI program participants', title: ['Results our participants report', [1]] },
+  voices: { eyebrow: 'Long-term participants', title: ['Results our participants report', [1]], stars: '5 out of 5' },
   reels: {
     eyebrow: 'Watch & learn',
     title: ['Leadership insights from Dr. Joumana', [3, 4]],
@@ -750,6 +788,7 @@ export const ui = {
     whatsapp: 'WhatsApp',
     email: 'Email',
     phone: 'Phone',
+    phoneOman: 'Phone · Oman',
     hq: 'Headquarters',
     desks: 'Regional desks',
     name: 'Full name',
@@ -817,6 +856,7 @@ export const ui = {
     contact: 'Contact Global Golden Group',
     'ai-pmp': 'AI-Powered Project Management Professional (AI-PMP) | Global Golden Group',
     'ai-sales': 'AI in Sales Strategy & Market Intelligence Bootcamp | Global Golden Group',
+    coaching: 'Executive Coaching with Dr. Joumana Fakih — Free Strategy Session | Global Golden Group',
     notfound: 'Page not found | Global Golden Group',
   },
 };
@@ -871,10 +911,9 @@ export const landings = {
     closing: 'Invest in a skill that will change the way you manage projects — and give you a real competitive edge.',
     testimonials: [
       { quote: 'I joined to develop my project-management skills and the result exceeded my expectations. What I liked most were the practical tools and ready templates I could use immediately to plan projects, follow up on execution and prepare professional reports.', name: 'Dr. Colette Khoury', role: 'Founder, Colette Khoury Music Academy', photo: 't-colette' },
-      { quote: 'This program changed how I see project management with AI. I learned to prepare project plans, analyze risks and produce reports in record time without compromising quality. The results showed quickly in how we manage projects.', name: 'Dr. Ziad Al Ibrik', role: 'Founder, Cane By Ziad', photo: 't-ziad' },
-      { quote: 'One of the most practical project-management programs I have attended. The content wasn’t theoretical — it was full of tools and templates that sped up planning, organized our projects and helped us produce documents professionally.', name: 'Mohammad Alameh', role: 'Head of Admission Office, Hospital', photo: 't-alameh' },
+      { quote: 'This program changed how I see project management with AI. I learned to prepare project plans, analyze risks and produce reports in record time without compromising quality. The results showed quickly in how we manage projects.', name: 'Dr. Ziad El-Ibrik', role: 'Founder, Cane By Ziad', photo: 't-ziad' },
+      { quote: 'One of the most practical project-management programs I have attended. The content wasn’t theoretical — it was full of tools and templates that sped up planning, organized our projects and helped us produce documents professionally.', name: 'Mohammad Allameh', role: 'Head of Admission Office, Hospital', photo: 't-alameh' },
       { quote: 'The program gave me a clear, practical framework for managing projects with AI. The ready templates and practical applications helped me improve planning, follow execution and make more effective decisions.', name: 'Dr. Wissam Salameh', role: 'Founder, The Dental SPA & Signee', photo: 't-salameh' },
-      { quote: 'I learned how AI can be a real project-management tool, not just a way to save time. After applying it, preparing project plans, analyzing risks and writing reports became faster and more accurate.', name: 'Dina El Chami', role: 'International Business Consultant', photo: 't-dina' },
       { quote: 'A rare program that combines strategic thinking with practical application. The tools and templates helped us improve project planning, organize our workflow and speed up delivery without compromising quality.', name: 'Ali Fahs', role: 'Founder, United Group for Delivery & Shipping', photo: 't-alifhs' },
     ],
     faq: [
@@ -936,7 +975,7 @@ export const landings = {
     testimonials: [
       { quote: 'After applying the tools from the program, we redesigned our entire sales strategy. Within six months our deal value rose by 40%, and the sales team now works with far more clarity and data-driven decisions.', name: 'Amani Nazzal', role: 'Founder, Amanitrades — China Shipping', photo: 't-amani' },
       { quote: 'What sets this program apart is that it links AI to real commercial decisions. After applying the tools we started spotting market opportunities faster and achieved clear revenue growth within the first quarter.', name: 'Mirna Fadel', role: 'Business Development Manager, Fadel Holding', photo: 't-mirnafadel' },
-      { quote: 'This program changed how I use data in commercial decisions. I learned how AI can support sales strategy and reveal market opportunities faster. The results showed quickly in how our team works.', name: 'Dr. Ziad Al Ibrik', role: 'Founder, Cane By Ziad', photo: 't-ziad' },
+      { quote: 'This program changed how I use data in commercial decisions. I learned how AI can support sales strategy and reveal market opportunities faster. The results showed quickly in how our team works.', name: 'Dr. Ziad El-Ibrik', role: 'Founder, Cane By Ziad', photo: 't-ziad' },
       { quote: 'I joined to improve how we analyze the market and make more accurate sales decisions. Afterwards we started using new analysis methods that helped us understand our customers more deeply and build more effective sales strategies.', name: 'Dr. Colette Khoury', role: 'Founder, Colette Khoury Music Academy', photo: 't-colette' },
       { quote: 'A rare program that combines strategic thinking with practical application. The tools and models helped us improve how we analyze commercial performance and make more accurate sales decisions.', name: 'Dr. Reem Deeb', role: 'American University of Beirut (AUB)', photo: 't-reemdeeb' },
       { quote: 'The program gave me a clear framework for understanding the market and competitors differently. It helped me develop new strategies for dealing with customers and build stronger, more persuasive offers.', name: 'Dr. Wissam Salameh', role: 'Founder, The Dental SPA & Signee', photo: 't-salameh' },
@@ -987,11 +1026,236 @@ export const landingUi = {
 export const seo = {
   home: 'Global Golden Group develops leaders and organizations through executive programs, AI training, consulting and coaching — led by Dr. Joumana Fakih. 20,000+ professionals trained across 30 sectors.',
   about: 'Founded by Dr. Joumana Fakih — Harvard-educated business development and AI strategy expert with 23 years of experience, $50M+ in client revenue growth and 20,000+ professionals trained.',
-  programs: 'AI-Powered Project Management (AI-PMP), AI in Sales bootcamp, the Strategic Business & Leadership Diploma and 100+ accredited courses in Arabic and English.',
+  programs: 'AI-Powered Project Management (AI-PMP), the Strategic Business & Leadership Diploma and 100+ accredited courses in Arabic and English.',
   consulting: 'Organizational development, executive coaching, recruitment and ISO quality management consulting for companies, governments and NGOs in Lebanon, the Gulf and beyond.',
   impact: 'Trusted by ministries, international organizations and companies across Lebanon, the Gulf and beyond. See our programs in action and what participants say.',
-  contact: 'Talk to Global Golden Group about training your team, AI programs or consulting. WhatsApp +961 3 643 382 · info@gggroup.pro',
+  contact: 'Talk to Global Golden Group about training your team, AI programs or consulting. WhatsApp +961 3 643 382 · contact@gggroup.pro',
   'ai-pmp': 'Learn to use AI to plan projects, analyze risks, track execution and prepare reports. 3 recorded sessions, 6 hours, self-paced, certificate. Taught by Dr. Joumana Fakih. $100.',
   'ai-sales': 'A live 3-session bootcamp on Zoom: read market data, get ahead of competitors and build sales strategies on analysis, not guesswork. With Dr. Joumana Fakih.',
+  coaching: 'One-to-one executive coaching with Dr. Joumana Fakih: a tailored leadership plan, practical AI tools and clear success indicators. Book a free 45-minute strategy session.',
   notfound: 'Page not found.',
 };
+
+// One-to-one executive coaching landing page (/coaching/), from "Landing_Page_Arabic_v3".
+// Shared on WhatsApp/Instagram: visitors fill a short qualifying form; it is emailed to
+// the team and the visitor can send it to WhatsApp too. Set `calendly` to a booking link
+// to show it on the thank-you screen (only after the form, as the brief asks).
+export const coaching = {
+  crumb: 'Executive coaching',
+  program: 'Executive coaching — free strategy session',
+  calendly: '',
+  kicker: 'One-to-one executive coaching',
+  title: 'Turn your vision into measurable results',
+  lede: 'A one-to-one coaching program for leaders and executives that brings together modern leadership, management intelligence and digital transformation.',
+  heroImg: '/media/people/joumana-executive.webp',
+  name: 'Dr. Joumana Fakih',
+  nameRole: 'Founder, Global Golden Group',
+  stats: [['23+', 'Years of experience'], ['20,000+', 'Leaders and professionals trained'], ['$50M+', 'Revenue growth for clients'], ['30+', 'Sectors and industries']],
+  offerTitle: 'Book a free 45-minute strategy session',
+  offerNote: 'No commitment · On Zoom · Leave with a first action plan',
+  cta: 'Book your free strategy session',
+  limited: 'Free sessions are limited each month.',
+  aboutTitle: 'Who is Dr. Joumana Fakih?',
+  about: [
+    'With more than twenty-three years in company development and growth strategy, Dr. Joumana Fakih has helped clients achieve over $50 million in revenue growth, helped rescue struggling companies and return them to profitability, and supported more than 120 entrepreneurs in launching and growing successful ventures.',
+    'She holds a doctorate in business administration and founded Global Golden Group, a legally registered consulting and training company that specializes in developing leaders and transforming companies toward sustainable growth.',
+  ],
+  challengesTitle: 'Are you facing one of these challenges?',
+  challenges: [
+    'A team that needs clearer direction and faster decisions.',
+    'Administrative and financial processes that consume your time instead of serving you.',
+    'You want to use AI but don’t know where to start.',
+    'A feeling that your experience deserves a higher level of leadership.',
+  ],
+  getTitle: 'What will you get?',
+  get: [
+    ['A tailored leadership plan', 'Built on the reality of your company and your priorities — not ready-made templates.'],
+    ['Practical AI tools', 'To speed up decisions, analyze performance and automate tasks.'],
+    ['Ongoing support between sessions', 'By email and WhatsApp, so your decisions are supported when you make them.'],
+    ['Clear success indicators', 'You measure the change in numbers, not impressions.'],
+  ],
+  testimonialsTitle: 'What others say',
+  testimonials: [
+    { quote: 'After applying what I learned, we redesigned our entire sales strategy. Within just six months our deal value rose by 40%, and the sales team now works with data-driven decisions.', name: 'Amani Nazzal', role: 'Founder, Amanitrades', photo: 't-amani' },
+    { quote: 'One of the most practical programs I have attended. The tools and models we received helped us reorganize data analysis in our company and make smarter decisions.', name: 'Mohammad Allameh', role: 'Head of the Admission Office, Hospital', photo: 't-alameh' },
+    { quote: 'The program gave me a clear framework for understanding the market and competitors differently. What I learned helped me develop new strategies and build stronger, more persuasive offers.', name: 'Dr. Wissam Salameh', role: 'Founder, The Dental SPA', photo: 't-salameh' },
+  ],
+  photosTitle: 'From our sessions',
+  photos: [
+    { src: '/media/events/c32.webp', alt: 'One-to-one coaching session' },
+    { src: '/media/events/c12.webp', alt: 'Strategy session' },
+    { src: '/media/events/c35.webp', alt: 'Executive workshop' },
+    { src: '/media/events/c38.webp', alt: 'Executive training' },
+    { src: '/media/events/ne1.webp', alt: 'Leadership program, Oman' },
+    { src: '/media/events/c30.webp', alt: 'AI keynote' },
+  ],
+  faqTitle: 'Frequently asked questions',
+  faq: [
+    ['How is this different from a group training course?', 'This is one-to-one coaching tailored to you, your goals and your field — not ready-made templates, but a plan built on a direct diagnosis of your company. Every session serves your priorities, not those of a group of twenty trainees.'],
+    ['What happens in the free strategy session?', 'Forty-five minutes with Dr. Joumana to diagnose your current challenge and set a first framework of priorities. You leave with an initial action plan, even if you don’t continue with the program.'],
+    ['Is the program for entrepreneurs or only for executives?', 'It suits both. The focus differs: with entrepreneurs we work on building structure and strategy; with executives we work on developing leadership and improving organizational performance.'],
+    ['Do I need technical experience or knowledge of AI?', 'No. The tools are explained in a practical, simple way. Whether you use AI every day or have never tried it, the program meets you where you are.'],
+    ['What if I change my mind after the first paid session?', 'The first session of the package is a trial. If we are not a professional fit, you can withdraw and the full value of the remaining sessions is refunded — no commitment, no conditions.'],
+    ['Will I get a certificate when I finish?', 'Yes — an accredited certificate of completion from Global Golden Group, a legally registered training and consulting company. Certificates are awarded on completing the twelfth session and the twenty-fourth session.'],
+  ],
+  formTitle: 'Book your free strategy session',
+  formLede: 'Answer a few quick questions so Dr. Joumana can prepare for your session. We’ll contact you within one business day to set the time.',
+  fName: 'Full name',
+  fEmail: 'Email',
+  fPhone: 'Phone / WhatsApp',
+  fRole: 'Your role',
+  fCompany: 'Company / organization',
+  fCountry: 'Country / City',
+  fChallenge: 'Your main challenge right now',
+  fChallengeOther: 'Something else',
+  fChoose: 'Choose one',
+  fGoal: 'What result would you like in the next 6 months? (optional)',
+  submit: 'Request my free session',
+  sending: 'Sending…',
+  doneTitle: 'Thank you — your request is in!',
+  doneText: 'We’ll contact you within one business day to set your session time. To speed things up, send your details to Dr. Joumana’s team on WhatsApp now.',
+  doneWa: 'Send on WhatsApp',
+  doneBook: 'Choose a time now',
+  waIntro: 'Hello Dr. Joumana 👋 I just requested a free strategy session on your website.',
+  error: 'Something went wrong. Please send your request on WhatsApp or by email:',
+};
+
+// Institutional impact case studies (from "INSTITUTIONAL IMPACT.docx", Nov 2026), shown on /impact/.
+// `logo` is a client logo in public/media/clients (or null). `group`: 'public' or 'company'.
+export const caseStudies = [
+  {
+    id: 'qitabi', group: 'public', logo: 'c45',
+    name: 'National Education Reform Program (Qitabi) — USAID-funded, Lebanon',
+    meta: ['Senior Consultant, Trainer & Quality Monitor', '2015–2019'],
+    context: 'A $90M national education reform program aimed at strengthening Lebanon’s public education system and modernizing institutional performance.',
+    intervention: ['Executive training for administrators, trainers, facilitators and supervisors', 'Field performance monitoring and structured evaluation', 'Leadership development for school directors and coordinators', 'Institutional support to the Ministry of Education and CERD'],
+    transformation: ['Strengthened leadership capacity at national and regional levels', 'Improved monitoring and quality assurance mechanisms', 'Enhanced institutional alignment with updated national curriculum frameworks'],
+    impact: 'National-scale capacity building across public education institutions, with measurable improvements in governance, leadership performance and operational quality.',
+  },
+  {
+    id: 'oman', group: 'public', logo: 'c36',
+    name: 'Strategic Leadership Program — Supreme Planning Council, Sultanate of Oman',
+    meta: ['Program Designer & Lead Trainer', '2018'],
+    context: 'Executive-level leadership development initiative focused on strategic governance and performance management.',
+    intervention: ['Strategy formulation frameworks', 'Vision–mission alignment systems', 'Crisis management and change leadership models', 'KPI-driven performance architecture'],
+    transformation: ['Strengthened executive strategic thinking', 'Improved decision alignment across departments', 'Enhanced institutional execution discipline'],
+    impact: 'Upgraded leadership capability within government planning structures through applied strategic management frameworks.',
+  },
+  {
+    id: 'municipal', group: 'public', logo: null,
+    name: 'Municipal Governance & EU-Funded Development Programs, Lebanon',
+    meta: ['2016–2020'],
+    context: 'EU-funded governance improvement programs, including ISO standard implementation across municipalities.',
+    intervention: ['Governance restructuring', 'Quality management system implementation', 'Administrative process redesign', 'Institutional policy frameworks'],
+    transformation: ['Strengthened municipal governance models', 'Standardized operational processes', 'Increased compliance and service quality'],
+    impact: 'Improved transparency, accountability and operational efficiency across municipal administrations.',
+  },
+  {
+    id: 'redcross', group: 'public', logo: 'c22',
+    name: 'Lebanese Red Cross — Disaster Risk Reduction Program (EU MADAD Fund)',
+    meta: ['Business Analyst, Strategic Consultant & Leadership Trainer', '2015–2025'],
+    context: 'Multi-ministry disaster preparedness and community resilience program.',
+    intervention: ['Strategic planning frameworks', 'Monitoring & evaluation systems', 'Leadership training', 'Cross-institutional coordination models'],
+    transformation: [],
+    impact: 'Enhanced institutional disaster preparedness capacity across schools, ministries and community networks.',
+  },
+  {
+    id: 'humancall', group: 'public', logo: 'c05',
+    name: 'Human Call Association & Affiliated Hospital',
+    meta: [],
+    context: 'Non-governmental association and healthcare institution requiring structured governance, HR systems and operational efficiency frameworks.',
+    intervention: ['Institutional governance redesign', 'HR architecture and recruitment framework', 'Monitoring & evaluation systems', 'Policy and procedure formalization', 'Leadership and administrative training programs'],
+    transformation: ['Strengthened institutional accountability', 'Standardized HR and performance systems', 'Improved administrative coordination', 'Enhanced service delivery efficiency'],
+    impact: 'Higher operational clarity, improved workforce performance, reinforced institutional credibility and stronger organizational sustainability.',
+  },
+  {
+    id: 'harb', group: 'company', logo: 'c49',
+    name: 'Harb Holding S.A.L. — Industrial & Commercial Group',
+    meta: ['6 years'],
+    context: 'Large-scale commercial group requiring structural modernization and performance optimization.',
+    intervention: ['Organizational structure redesign', 'Competitive environment analysis', 'Process re-engineering', 'Leadership development programs', 'Project management system implementation'],
+    transformation: ['Streamlined operations', 'Improved executive alignment', 'Strengthened innovation culture'],
+    impact: 'Sustainable performance growth, operational efficiency improvements and reinforced market positioning.',
+  },
+  {
+    id: 'alfa', group: 'company', logo: 'c50',
+    name: 'Alfa Interfood S.A.L.',
+    meta: [],
+    context: 'Major company requiring HR and operational system modernization.',
+    intervention: ['Full HR department restructuring', 'Recruitment and performance systems', 'Employee development architecture', 'Process optimization'],
+    transformation: [],
+    impact: 'Improved HR performance, higher employee engagement, enhanced operational stability and long-term organizational growth.',
+  },
+  {
+    id: 'dataconsult', group: 'company', logo: 'c52',
+    name: 'Data Consult Group',
+    meta: [],
+    context: 'Need for a comprehensive HR architecture and compensation system redesign.',
+    intervention: ['Market salary benchmarking (local & international)', 'Structured grading and compensation system', 'Performance evaluation system', 'HR policy framework', 'Executive HR leadership training'],
+    transformation: [],
+    impact: 'Reduced turnover, improved talent acquisition, increased transparency, and enhanced employee satisfaction and productivity.',
+  },
+  {
+    id: 'ezzedine', group: 'company', logo: 'c53',
+    name: 'Ezzedine for Solar Energy',
+    meta: [],
+    context: 'Operational and strategic expansion transformation.',
+    intervention: ['Departmental creation and structural integration', 'HR systems implementation', 'Marketing identity enhancement', 'Policy and procedure architecture', 'Performance evaluation systems'],
+    transformation: [],
+    impact: 'Operational integration, improved communication flow, strengthened brand identity and sustained growth.',
+  },
+  {
+    id: 'shoumar', group: 'company', logo: 'c54',
+    name: 'Shoumar Trading Company — Paints & Tools',
+    meta: [],
+    context: 'Market expansion and supply chain optimization initiative.',
+    intervention: ['Market analysis and competitive positioning', 'Supply chain and inventory optimization', 'Product line expansion', 'Sales team training', 'Digital marketing activation'],
+    transformation: [],
+    impact: 'Significant increase in sales volume, improved market share, stronger customer satisfaction and enhanced competitive positioning.',
+  },
+  {
+    id: 'dashoil', group: 'company', logo: null,
+    name: 'Dash Oil — Engine Oils',
+    meta: [],
+    context: '',
+    intervention: ['Production quality enhancement', 'Product diversification', 'Distribution network expansion', 'Strategic partnerships', 'Sales and technical team training'],
+    transformation: [],
+    impact: 'Sales growth, stronger brand positioning, expanded regional presence and improved customer loyalty.',
+  },
+  {
+    id: 'unitedgroup', group: 'company', logo: 'c55', ongoing: true,
+    name: 'United Group & United Group Plus — Global Shipping & Delivery',
+    meta: ['Ongoing'],
+    context: 'Full operational restructuring and strategic expansion.',
+    intervention: ['Operational process re-engineering', 'Digital tracking system integration', 'Internal policy & labor contract modernization', 'Performance evaluation systems', 'Market expansion strategy'],
+    transformation: [],
+    impact: 'Increased operational efficiency, cost reduction, improved customer satisfaction, market expansion and long-term sustainability.',
+  },
+  {
+    id: 'noureddine', group: 'company', logo: null,
+    name: 'Noureddine Metal S.A.R.L.',
+    meta: [],
+    context: '',
+    intervention: ['Production process modernization', 'Supply chain optimization', 'Workforce capability development', 'Quality and contract value enhancement'],
+    transformation: [],
+    impact: 'Higher productivity, increased contract value, improved operational quality and expanded market share.',
+  },
+  {
+    id: 'amanitrades', group: 'company', logo: null,
+    name: 'Amanitrades — International General Trading (China Imports & Wholesale)',
+    meta: ['Multi-year strategic development'],
+    context: 'Wholesale trading company importing products from China, operating in a highly competitive, pricing- and supply-chain-sensitive market.',
+    intervention: ['Market positioning and sourcing optimization', 'Supplier negotiation and procurement restructuring', 'Inventory and wholesale distribution strategy', 'Margin optimization and pricing architecture', 'Operational workflow redesign'],
+    transformation: ['Improved supply chain coordination', 'Optimized stock management and turnover', 'Strengthened wholesale client acquisition strategy', 'Enhanced profitability through cost-control systems'],
+    impact: 'Increased operational efficiency, stronger supplier leverage, improved gross margin stability and enhanced competitive positioning in the wholesale trading sector.',
+  },
+  {
+    id: 'cane', group: 'company', logo: null,
+    name: 'Cane by Ziad — Elderly Care Center',
+    meta: [],
+    context: 'Healthcare and elderly support center requiring operational structuring, service quality improvement and institutional growth planning.',
+    intervention: ['Organizational structure development', 'HR policy design and staff performance systems', 'Service quality standards implementation', 'Internal governance framework', 'Leadership coaching and team alignment'],
+    transformation: ['Clear operational hierarchy and accountability', 'Improved patient-care workflow systems', 'Strengthened staff coordination and service consistency', 'Enhanced compliance and quality management practices'],
+    impact: 'Improved service quality, increased family trust and client satisfaction, stronger internal governance and sustainable operational stability.',
+  },
+];

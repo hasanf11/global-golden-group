@@ -25,7 +25,7 @@ function LangButton({ className = '', page }) {
 }
 
 // Pages whose top section is dark: header uses light text until the page scrolls.
-const DARK_PAGES = ['ai-pmp', 'ai-sales'];
+const DARK_PAGES = ['ai-pmp', 'ai-sales', 'coaching'];
 
 export default function Header({ page }) {
   const [scrolled, setScrolled] = useState(false);
