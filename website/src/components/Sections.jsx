@@ -581,16 +581,19 @@ export function ClientsWall() {
 
 /* ---------- Institutional impact (case studies) ---------- */
 function CaseCard({ c, k }) {
-  const initials = c.name.replace(/[—(].*$/, '').split(/\s+/).filter((w) => /^[A-Za-z\u0600-\u06FF]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
   return (
     <details className="case">
       <summary>
         <span className="case-logo" aria-hidden="true">
-          {c.logo ? <img src={`/media/clients/${c.logo}.webp`} alt="" loading="lazy" width="64" height="64" /> : <span>{initials}</span>}
+          {c.logo ? <img src={`/media/clients/${c.logo}.webp`} alt="" loading="lazy" width="64" height="64" /> : (
+            <svg className="case-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M12 10h.01M15 10h.01M9 13h.01M12 13h.01M15 13h.01" />
+            </svg>
+          )}
         </span>
         <span className="case-head">
           <strong className="case-name">{c.name}</strong>
-          {c.meta?.length > 0 && <span className="case-meta">{c.meta.join(' · ')}</span>}
+          <span className="case-meta">{c.meta?.length ? c.meta.join(' · ') : '\u00a0'}</span>
           <span className="case-impact"><b>{c.ongoing ? k.expected : k.impact}:</b> {c.impact}</span>
           <span className="case-open">{k.open} <I.Plus className="track-ic" width={16} height={16} /></span>
         </span>

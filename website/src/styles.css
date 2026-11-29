@@ -1380,3 +1380,14 @@ p.gold-text, .highlight-k, .lp-short, .lp-price, .notfound-code, .ai-short { dis
   .lp-cert-grid { grid-template-columns: 1fr; }
   .lp-cert-card { order: -1; }
 }
+
+/* Case cards: identical height when closed (fixed line counts), full text when opened */
+.case-name, .case-meta, .case-impact { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.case-name { -webkit-line-clamp: 2; line-clamp: 2; height: calc(2 * 1.4em); }
+.case-meta { -webkit-line-clamp: 1; line-clamp: 1; height: 1.5em; line-height: 1.5; }
+.case-impact { -webkit-line-clamp: 3; line-clamp: 3; height: calc(3 * 1.65em); }
+.case[open] .case-name, .case[open] .case-meta, .case[open] .case-impact { display: block; -webkit-line-clamp: unset; line-clamp: none; height: auto; overflow: visible; }
+.case-open { margin-top: auto; padding-top: 4px; }
+[dir='rtl'] .case-name { line-height: 1.5; height: calc(2 * 1.5em); }
+[dir='rtl'] .case-impact { line-height: 1.75; height: calc(3 * 1.75em); }
+.case-logo .case-ic { color: var(--gold-600); }
