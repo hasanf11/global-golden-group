@@ -110,7 +110,7 @@ export default function ProgramLanding({ p }) {
           <div className="lp-hero-copy">
             <motion.nav className="crumbs crumbs-light" aria-label="Breadcrumb" {...rise(0)}>
               <a href={loc('/')}>{ui.home}</a><span aria-hidden="true">/</span>
-              <a href={loc('/programs/')}>{ui.pageHeroes.programs.crumb}</a><span aria-hidden="true">/</span>
+              <a href={loc('/training/')}>{ui.pageHeroes.training.crumb}</a><span aria-hidden="true">/</span>
               <span aria-current="page" dir="ltr">{p.short}</span>
             </motion.nav>
             <motion.p className="eyebrow eyebrow-light" {...rise(0.05)}><span className="live-dot" /> {p.kicker}</motion.p>

@@ -1,6 +1,6 @@
 // sitemap.xml and robots.txt content — used by the build (prerender.mjs) and by `npm run dev`.
 export const SITE = 'https://www.gggroup.pro';
-export const PAGES = ['home', 'about', 'programs', 'consulting', 'impact', 'contact', 'ai-pmp', 'coaching']; // 'ai-sales' paused
+export const PAGES = ['home', 'about', 'company-development', 'training', 'coaching', 'impact', 'contact', 'ai-pmp']; // 'ai-sales' paused
 const pathOf = (id) => (id === 'home' ? '/' : `/${id}/`);
 export const urlOf = (id, lang, site = SITE) => site + (lang === 'ar' ? '/ar' : '') + pathOf(id);
 
@@ -12,7 +12,7 @@ export function sitemapXml(site = SITE) {
     <loc>${urlOf(id, lang, site)}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${id === 'home' || id.startsWith('ai-') ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${id === 'home' ? '1.0' : id.startsWith('ai-') || id === 'programs' ? '0.9' : '0.7'}</priority>
+    <priority>${id === 'home' ? '1.0' : id === 'coaching' || id === 'company-development' || id === 'training' ? '0.9' : '0.7'}</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${urlOf(id, 'en', site)}" />
     <xhtml:link rel="alternate" hreflang="ar" href="${urlOf(id, 'ar', site)}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${urlOf(id, 'en', site)}" />

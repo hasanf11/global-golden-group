@@ -8,7 +8,8 @@ import * as I from './Icons.jsx';
 import {
   ui, stats, founderHighlights, credentials, values, tiers, courses, diplomas, tracks, services, methods,
   testimonials, aiTestimonials, gallery, gallery2, events, reels, reelPlaceholders, presence, contact,
-  aiPmp, aiSales, showAiSales, caseStudies, clientLogos, processSteps, teaserItems, isAr, L, waLink } from '../data.js';
+  aiPmp, aiSales, showAiSales, caseStudies, clientLogos, processSteps, teaserItems, servicePaths, approach,
+  trainingFormats, certInfo, featuredCases, isAr, L, waLink } from '../data.js';
 
 export const enquire = (what) => {
   window.location.href = L(`/contact/?interest=${encodeURIComponent(what)}#form`);
@@ -80,7 +81,7 @@ export function Founder({ full = false }) {
         <div className="about-copy">
           <Reveal as="p" className="eyebrow">{f.eyebrow}</Reveal>
           <SplitWords as="h2" className="h2" text={f.title[0]} accent={f.title[1]} />
-          <Reveal as="p" className="lede" delay={0.1}>{f.lede}</Reveal>
+          <Reveal as="p" className="lede" delay={0.1}>{full ? f.lede : f.short}</Reveal>
           {full && <Reveal as="p" className="body" delay={0.15}>{f.full}</Reveal>}
           <Reveal as="ul" className="cred-list" delay={0.2}>
             {credentials.map((c) => (
@@ -96,7 +97,16 @@ export function Founder({ full = false }) {
               <cite>{f.cite}</cite>
             </Reveal>
           ) : (
-            <Reveal delay={0.25}><MoreLink href={L('/about/')}>{f.more}</MoreLink></Reveal>
+            <>
+              <Reveal className="founder-ggg" delay={0.25}>
+                <LogoMark size={26} />
+                <p><strong>{f.gggK}</strong> {f.gggText}</p>
+              </Reveal>
+              <Reveal className="more-links" delay={0.3}>
+                <MoreLink href={L('/about/#founder')}>{f.more}</MoreLink>
+                <MoreLink href={L('/about/#who')}>{f.discover}</MoreLink>
+              </Reveal>
+            </>
           )}
         </div>
       </div>
@@ -239,7 +249,7 @@ export function ProgramsTeaser() {
     <section className="section teaser">
       <div className="container">
         <Head eyebrow={t.eyebrow} t={t.title} lede={t.lede} split>
-          <MoreLink href={L('/programs/')}>{t.all}</MoreLink>
+          <MoreLink href={L('/training/')}>{t.all}</MoreLink>
         </Head>
         <div className="teaser-grid">
           {teaserItems.map((x, i) => (
@@ -431,14 +441,14 @@ export function CourseSheet({ course, onClose }) {
 }
 
 /* ---------- Consulting ---------- */
-export function Services() {
-  const s = ui.services;
+export function Services({ items = services, head = ui.services, id = 'services', className = '' }) {
+  const s = head;
   return (
-    <section className="section services" id="services">
+    <section className={`section services ${className}`} id={id}>
       <div className="container">
         <Head eyebrow={s.eyebrow} t={s.title} lede={s.lede} split />
         <div className="services-grid">
-          {services.map((x, i) => (
+          {items.map((x, i) => (
             <Reveal key={x.title} delay={i * 0.08}>
               <Spotlight className="service">
                 <span className="service-num">0{i + 1}</span>
@@ -455,13 +465,13 @@ export function Services() {
   );
 }
 
-export function Process() {
+export function Process({ steps = processSteps, head = ui.process, id = 'process', className = '' }) {
   return (
-    <section className="section process">
+    <section className={`section process ${className}`} id={id}>
       <div className="container">
-        <Head center eyebrow={ui.process.eyebrow} t={ui.process.title} />
-        <ol className="steps">
-          {processSteps.map(([t, d], i) => (
+        <Head center eyebrow={head.eyebrow} t={head.title} lede={head.lede} />
+        <ol className={`steps steps-${steps.length}`}>
+          {steps.map(([t, d], i) => (
             <Reveal as="li" key={t} className="step" delay={i * 0.08}>
               <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
               <h3>{t}</h3>
@@ -469,10 +479,73 @@ export function Process() {
             </Reveal>
           ))}
         </ol>
+        {head.note && <Reveal as="p" className="steps-note">{head.note}</Reveal>}
       </div>
     </section>
   );
 }
+
+/* ---------- Home: the three service paths ---------- */
+export function ServicePaths() {
+  const t = ui.paths;
+  return (
+    <section className="section teaser paths" id="services">
+      <div className="container">
+        <Head eyebrow={t.eyebrow} t={t.title} lede={t.lede} />
+        <div className="teaser-grid">
+          {servicePaths.map((x, i) => (
+            <Reveal key={x.id} delay={i * 0.08}>
+              <a href={x.href} className={`teaser-card ${x.featured ? 'is-featured' : ''}`}>
+                <div className="teaser-img"><img src={x.img} alt="" loading="lazy" /></div>
+                <div className="teaser-body">
+                  <span className="service-num">0{i + 1}</span>
+                  <h3 className="course-title">{x.t}</h3>
+                  <p className="course-sum">{x.d}</p>
+                  <span className="course-more">{x.link} <I.Arrow className="flip" width={16} height={16} /></span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- About: who we are ---------- */
+export function WhoWeAre() {
+  const a = ui.about;
+  return (
+    <section className="section who" id="who">
+      <div className="container who-grid">
+        <div>
+          <Reveal as="p" className="eyebrow">{a.whoEyebrow}</Reveal>
+          <SplitWords as="h2" className="h2" text={a.whoTitle[0]} accent={a.whoTitle[1]} />
+        </div>
+        <Reveal delay={0.1}>
+          <p className="lede">{a.who}</p>
+          <ul className="who-links">
+            {servicePaths.map((x) => (
+              <li key={x.id}><a href={x.href}>{x.t} <I.Arrow className="flip" width={16} height={16} /></a></li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export const Approach = () => (
+  <Process steps={approach} head={{ eyebrow: ui.about.approachEyebrow, title: ui.about.approachTitle }} id="approach" />
+);
+
+export const TrainingFormats = () => (
+  <Services items={trainingFormats} head={ui.formats} id="formats" className="formats" />
+);
+
+export const CertInfo = () => (
+  <Process steps={certInfo} head={ui.cert} id="certification" className="cert-info" />
+);
 
 export function Methods() {
   return (
@@ -533,7 +606,7 @@ export function Gallery() {
   const items = all.map((g) => ({ ...photo(g), layoutId: `photo-${g.dir}-${g.src}` }));
   const [open, setOpen] = useState(null);
   return (
-    <section className="section gallery-section">
+    <section className="section gallery-section" id="training-portfolio">
       <div className="container">
         <Head eyebrow={ui.gallery.eyebrow} t={ui.gallery.title} split>
           <div className="presence">
@@ -566,7 +639,7 @@ export function Gallery() {
 
 export function ClientsWall() {
   return (
-    <section className="section clients">
+    <section className="section clients" id="beneficiaries">
       <div className="container">
         <Head center eyebrow={ui.clients.eyebrow} t={ui.clients.title} lede={ui.clients.lede} />
         <Reveal className="clients-grid">
@@ -608,8 +681,23 @@ function CaseCard({ c, k }) {
   );
 }
 
-export function CaseStudies() {
+export function CaseStudies({ featured = false }) {
   const k = ui.cases;
+  if (featured) {
+    const list = featuredCases.map((id) => caseStudies.find((c) => c.id === id)).filter(Boolean);
+    return (
+      <section className="section cases cases-featured" id="stories">
+        <div className="container">
+          <Head eyebrow={k.eyebrow} t={k.featuredTitle} lede={k.featuredLede} split>
+            <MoreLink href={L('/impact/')}>{k.more}</MoreLink>
+          </Head>
+          <div className="case-grid case-grid-3">
+            {list.map((c, i) => <Reveal key={c.id} delay={i * 0.06}><CaseCard c={c} k={k} /></Reveal>)}
+          </div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="section cases" id="cases">
       <div className="container">
@@ -695,7 +783,7 @@ export function Testimonials() {
 
 export function Voices() {
   return (
-    <section className="section voices">
+    <section className="section voices" id="stories">
       <div className="container">
         <Head eyebrow={ui.voices.eyebrow} t={ui.voices.title} />
         <div className="voices-grid">
@@ -793,7 +881,7 @@ export function Membership() {
 }
 
 /* ---------- Closing CTA ---------- */
-export function CtaBand({ title = ui.cta.title, text = ui.cta.text }) {
+export function CtaBand({ title = ui.cta.title, text = ui.cta.text, btn = ui.bookConsult, href = '/contact/' }) {
   return (
     <section className="cta-band">
       <div className="container">
@@ -803,7 +891,7 @@ export function CtaBand({ title = ui.cta.title, text = ui.cta.text }) {
             <p className="lede">{text}</p>
           </div>
           <div className="cta-actions">
-            <a href={L('/contact/')} className="btn btn-dark">{ui.bookConsult} <I.Arrow className="flip" /></a>
+            <a href={L(href)} className="btn btn-dark">{btn} <I.Arrow className="flip" /></a>
             <a href={waLink()} className="btn btn-ghost" target="_blank" rel="noopener"><I.WhatsApp /> {ui.whatsapp}</a>
           </div>
         </Reveal>

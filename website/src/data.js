@@ -55,13 +55,13 @@ function localizeLinks(v, key = '') {
 }
 
 const merged = isAr ? { ...en, ...ar, contact: { ...en.contact, ...ar.contact }, ui: deepMerge(en.ui, ar.ui) } : en;
-const D = isAr ? { ...merged, contact: localizeLinks(merged.contact), pages: localizeLinks(merged.pages), teaserItems: localizeLinks(merged.teaserItems) } : merged;
+const D = isAr ? { ...merged, contact: localizeLinks(merged.contact), pages: localizeLinks(merged.pages), teaserItems: localizeLinks(merged.teaserItems), servicePaths: localizeLinks(merged.servicePaths), trainingFormats: localizeLinks(merged.trainingFormats) } : merged;
 
 export const {
   ui, contact, pages, stats, founderHighlights, aiPmp, aiSales, showAiSales, caseStudies, credentials, values, presence,
   regionalDesks, tiers, courses, diplomas, tracks, services, methods, testimonials, gallery, gallery2,
   reels, reelPlaceholders, clientLogos, aiTestimonials, events, interests, processSteps, teaserItems,
-  landings, landingUi, seo, coaching,
+  landings, landingUi, seo, coaching, servicePaths, approach, trainingFormats, certInfo, featuredCases,
 } = D;
 
 /** WhatsApp link with a ready-to-send first message (about `topic`, or a general greeting). */

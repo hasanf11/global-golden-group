@@ -22,13 +22,50 @@ export const contact = {
 export const showAiSales = false;
 
 // Site pages. `href` is the real URL (each page is its own HTML file).
+// Structure from the "Website Structure & IT Brief" (Sept 2026): GGGroup develops
+// companies, trains people and coaches leaders. Contact stays in the footer and
+// behind the "Book a consultation" button.
 export const pages = [
   { id: 'about', label: 'About', href: '/about/' },
-  { id: 'programs', label: 'Programs', href: '/programs/' },
-  { id: 'consulting', label: 'Consulting', href: '/consulting/' },
+  { id: 'company-development', label: 'Company Development', href: '/company-development/' },
+  { id: 'training', label: 'Training & Certification', href: '/training/' },
+  { id: 'coaching', label: 'Business Coaching', href: '/coaching/' },
   { id: 'impact', label: 'Impact', href: '/impact/' },
   { id: 'contact', label: 'Contact', href: '/contact/' },
 ];
+
+// The three service paths (home page cards). Coaching is highlighted: a session
+// with Dr. Joumana is the founder's main offer.
+export const servicePaths = [
+  { id: 'company', t: 'Company Development', d: 'Building stronger structures, systems, leadership and performance.', href: '/company-development/', img: '/media/events/c12.webp', link: 'Explore company development' },
+  { id: 'training', t: 'Training & Certification', d: 'Practical learning delivered live online, in person, and through recorded on-demand programs.', href: '/training/', img: '/media/events/c21.webp', link: 'Explore training' },
+  { id: 'coaching', t: 'Business Coaching', d: 'One-to-one guidance with Dr. Joumana for clearer decisions, stronger leadership and business growth.', href: '/coaching/', img: '/media/events/c32.webp', link: 'Book a coaching session', featured: true },
+];
+
+// About page: our approach.
+export const approach = [
+  ['Clarity', 'Understand priorities and define the right direction.'],
+  ['Structure', 'Turn goals into practical roles, systems and actions.'],
+  ['Measurable progress', 'Follow implementation and review evidence of improvement.'],
+];
+
+// Training page: the four formats, each with its registration path.
+export const trainingFormats = [
+  { id: 'online', title: 'Live Online Training', text: 'Scheduled interactive sessions delivered online, in a set cohort with live discussion.', points: ['Scheduled cohorts', 'Interactive', 'Arabic & English'], link: 'Register for online training', href: '/contact/?service=training&format=online#form' },
+  { id: 'inperson', title: 'In-Person Public Training', text: 'Scheduled programs in the classroom, open to individual registrations.', points: ['Set dates & venue', 'Individual registration', 'Certificate'], link: 'Register for in-person training', href: '/contact/?service=training&format=inperson#form' },
+  { id: 'corporate', title: 'Corporate In-House Training', text: 'Customized training for your organization’s team, on-site or online, built around your goals.', points: ['Built on your needs', 'On-site or online', 'For teams'], link: 'Request corporate training', href: '/contact/?service=training&format=corporate#form' },
+  { id: 'recorded', title: 'Recorded On-Demand Training', text: 'Pre-recorded programs to access anytime and complete at your own pace, within the stated access period.', points: ['Anytime', 'Your own pace', 'Completion certificate'], link: 'Explore recorded programs', href: '#ai' },
+];
+
+// Training page: what participants receive.
+export const certInfo = [
+  ['Certificate of completion', 'Recorded programs such as AI-PMP: awarded when you complete all sessions.'],
+  ['Certificate of attendance', 'Live online and in-person courses: awarded on completing the program hours.'],
+  ['Diploma award certificates', 'Strategic Business & Leadership Diploma: Bronze, Silver and Golden awards as you complete each level.'],
+];
+
+// Home page: featured success stories (ids from caseStudies).
+export const featuredCases = ['harb', 'oman', 'redcross'];
 
 // Current figures, as published on the AI-PMP registration page.
 export const stats = [
@@ -398,28 +435,27 @@ export const tracks = [
   },
 ];
 
+// Company Development: the four pillars (/company-development/).
 export const services = [
   {
-    title: 'Organizational Development',
-    text: 'We help organizations formulate, implement and improve corporate strategy — strengthening processes, structure, talent management, marketing & sales, customer service, IT infrastructure and resource management.',
-    points: ['Strategy formulation & execution', 'Structure & process redesign', 'Talent & performance systems'],
+    title: 'Strategy & Direction',
+    text: 'We clarify where the company is going and how it will get there: priorities, goals and a plan the whole team understands.',
+    points: ['Strategy formulation & execution', 'Business plans & priorities', 'KPIs & targets'],
   },
   {
-    title: 'Executive Coaching',
-    text: 'One-to-one and team coaching for leaders, led by Dr. Joumana Fakih (PhD in AI in Business Management, Microsoft AI & Copilot specializations) — focused on decisions, influence and leading through change.',
-    points: ['C-suite & senior managers', 'Emerging leaders', 'Leadership teams'],
-    href: '/coaching/',
-    link: 'Book a free strategy session',
+    title: 'Structure & Responsibilities',
+    text: 'A clear organizational structure, roles and processes, so work no longer depends on one person and decisions move faster.',
+    points: ['Organizational structure', 'Roles & job descriptions', 'Process redesign'],
   },
   {
-    title: 'Hiring & Recruiting Talent',
-    text: 'Finding the right talent can be difficult, costly and slow. It doesn’t have to be. Our crafted processes match you with the right people — we know what to do, and we do it for you.',
-    points: ['Executive search', 'Assessment & selection', 'Onboarding design'],
+    title: 'People & Leadership',
+    text: 'The right people in the right roles, and leaders who can guide them, from hiring and onboarding to leadership development.',
+    points: ['Hiring & recruiting', 'Performance & talent systems', 'Leadership development'],
   },
   {
-    title: 'Quality Management — ISO',
-    text: 'In-house expertise developing and implementing international standards in hundreds of organizations, plus consultancy across all organizational functions and best practices.',
-    points: ['ISO 9001 · OHSAS 18001', 'ISO 22000 · ISO 27001', 'ISO 50001'],
+    title: 'Systems & Performance',
+    text: 'Management systems that keep quality and results consistent, including international standards and the tools to measure progress.',
+    points: ['ISO 9001 · 22000 · 27001', 'Performance management', 'Reporting & follow-up'],
   },
 ];
 
@@ -571,27 +607,25 @@ export const events = [
   { src: 'c38', place: 'Executive training' },
 ];
 
-export const interests = [
-  'Training for my team / organization',
-  'Individual enrollment',
-  'AI-PMP Program',
-  'Strategic Business & Leadership Diploma',
-  'Consulting (OD, ISO, recruitment)',
-  'Executive coaching',
-  'Other',
-];
+// Consultation form: service of interest. Order matches ?service=company|training|coaching|other.
+export const interests = ['Company Development', 'Training & Certification', 'Business Coaching', 'Other'];
 
+// Company Development: the development process.
 export const processSteps = [
-  ['Diagnose', 'We study your organization, people and numbers to find what really limits growth.'],
-  ['Design', 'A clear plan: structure, processes, KPIs and the capabilities your team needs.'],
-  ['Deliver', 'Training, coaching and hands-on implementation alongside your leaders.'],
-  ['Measure', 'We track results against the goals we set together — and adjust.'],
+  ['Initial meeting', 'Understand the company, its priorities and expectations.'],
+  ['Business assessment', 'Evaluate structure, processes, people and challenges.'],
+  ['Tailored proposal', 'Define scope, phases, deliverables and timeline.'],
+  ['Agreement', 'Confirm responsibilities, priorities and implementation terms.'],
+  ['Implementation', 'Begin the approved development plan with your team.'],
+  ['Progress monitoring', 'Follow implementation, performance and team adoption.'],
+  ['Reporting', 'Regular progress updates, findings and recommendations.'],
+  ['Completion & roadmap', 'Review results and set the next priorities.'],
 ];
 
 export const teaserItems = [
-  { k: 'AI program', t: 'AI-Powered Project Management', d: 'Use AI to plan, decide and report — with ready templates, prompts and a certificate.', href: '/programs/#ai', img: '/media/events/c21.webp' },
-  { k: 'Signature diploma', t: 'Strategic Business & Leadership', d: 'Bronze, Silver and Golden award certificates — from manager to consultant.', href: '/programs/#signature', img: '/media/events/c34.webp' },
-  { k: 'Certifications', t: '100+ accredited courses', d: 'Leadership, HR, project management, quality, finance, HSE and more.', href: '/programs/#catalog', img: '/media/gallery/workshop-3.webp' },
+  { k: 'AI program', t: 'AI-Powered Project Management', d: 'Use AI to plan, decide and report — with ready templates, prompts and a certificate.', href: '/training/#ai', img: '/media/events/c21.webp' },
+  { k: 'Signature diploma', t: 'Strategic Business & Leadership', d: 'Bronze, Silver and Golden award certificates — from manager to consultant.', href: '/training/#signature', img: '/media/events/c34.webp' },
+  { k: 'Certifications', t: '100+ accredited courses', d: 'Leadership, HR, project management, quality, finance, HSE and more.', href: '/training/#catalog', img: '/media/gallery/workshop-3.webp' },
 ];
 
 // Interface text. Headings are [title, [indexes of gold words]].
@@ -601,12 +635,13 @@ export const ui = {
   langSwitchLabel: 'عرض الموقع باللغة العربية',
   home: 'Home',
   announceBadge: 'New',
-  announce: 'AI-Powered Project Management (AI-PMP) — start learning today',
+  announce: 'Business coaching with Dr. Joumana Fakih — book your free strategy session',
   bookConsult: 'Book a consultation',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
   menu: 'Menu',
   startAiPmp: 'Start AI-PMP',
+  bookCoaching: 'Book a coaching session',
   chatWhatsApp: 'Chat on WhatsApp',
   whatsapp: 'WhatsApp',
   enquire: 'Enquire',
@@ -623,14 +658,14 @@ export const ui = {
   openPhoto: 'Open photo:',
 
   hero: {
-    eyebrow: 'Executive Education & Consulting',
-    line1: 'Power on your',
-    line2: 'full potential.',
-    ledeA: 'Global Golden Group develops the leaders who build institutions. Led by',
+    eyebrow: 'Company development · Training · Business coaching',
+    lines: ['Transforming businesses.', 'Developing people.', 'Building lasting growth.'],
+    ledeA: 'Company development, professional training and business coaching designed to create measurable progress. Led by',
     name: 'Dr. Joumana Fakih',
-    ledeB: '— business development and AI strategy expert with 23 years of experience — we train executives, transform organizations and bring AI into how they work.',
-    explore: 'Explore programs',
-    train: 'Train your team',
+    ledeB: '— executive business consultant with 23 years of experience.',
+    primary: 'Book a session with Dr. Joumana',
+    secondary: 'Explore our services',
+    note: 'Business coaching · Free 45-minute strategy session on Zoom',
     proof: [['Harvard', 'Business & Leadership'], ['PhD', 'AI in Business Management'], ['Microsoft', 'AI & Copilot Specializations']],
     chipRole: 'Founder & CEO',
     chipStat: '20,000+ professionals trained',
@@ -645,6 +680,10 @@ export const ui = {
     title: ['Dr. Joumana Fakih', [2]],
     badgeK: '$50M+',
     badgeV: 'revenue growth delivered for clients',
+    short: 'Executive business consultant with 23 years of experience in management, HR, business development, leadership and organizational transformation. She works directly with owners and leaders through company development and one-to-one business coaching.',
+    gggK: 'Global Golden Group',
+    gggText: 'A business development and professional learning company supporting individuals, teams and organizations across Lebanon and the GCC.',
+    discover: 'Discover GGGroup',
     lede: 'Business development and AI strategy expert. Over 23 years she has helped companies achieve more than $50 million in revenue growth, brought struggling businesses back to profitability, and supported 120+ entrepreneurs in launching and growing successful ventures.',
     full: 'She studied Business and Leadership at Harvard University, holds a PhD in AI in Business Management, and has Microsoft AI & Copilot specializations. Her programs have trained more than 20,000 leaders and professionals across 30 sectors — for corporates, governments and international organizations.',
     quote: '“As you progress, old ideas and perspectives die off. While as new powers are unleashed, you are initiated into higher levels of seeing the world.”',
@@ -665,7 +704,7 @@ export const ui = {
   },
 
   ai: {
-    eyebrow: 'AI programs · Now enrolling',
+    eyebrow: 'Recorded on-demand · Self-paced',
     title: ['Lead with AI, not behind it', [2, 3]],
     lede: 'Practical, Arabic-language programs that show managers exactly how to use AI in their daily work — with ready-made tools, templates and a certificate from Global Golden Group.',
     pmpTag: 'Self-paced · Certificate',
@@ -725,18 +764,44 @@ export const ui = {
   },
 
   services: {
-    eyebrow: 'What we do',
-    title: ['Beyond training: we build stronger organizations', [5, 6]],
-    lede: 'Sole trader, family business, corporate, cooperative or public institution — our team works for one purpose: your success.',
+    eyebrow: 'What we develop',
+    title: ['Four pillars of a stronger business', [4, 5]],
+    lede: 'Every engagement starts from the reality of your company and builds the parts that hold it back.',
   },
-  process: { eyebrow: 'How we work', title: ['From diagnosis to measurable results', [3, 4]] },
+  process: {
+    eyebrow: 'Our development process',
+    title: ['A clear journey from first meeting to next stage', [7, 8]],
+    note: 'Monitoring and reporting continue throughout implementation, not only at the end.',
+  },
+  paths: {
+    eyebrow: 'What we do',
+    title: ['Three ways we help you grow', [5]],
+    lede: 'Develop your company, train your people, or work one-to-one with Dr. Joumana.',
+  },
+  about: {
+    whoEyebrow: 'Who we are',
+    whoTitle: ['Global Golden Group', [1, 2]],
+    who: 'Global Golden Group is a business development and professional learning company supporting individuals, teams and organizations across Lebanon and the GCC. We work in three areas (company development, training & certification, and business coaching) with one approach: understand the real priorities, build the structure to act on them, and follow through until progress is measurable.',
+    approachEyebrow: 'Our approach',
+    approachTitle: ['Clarity, structure, measurable progress', [2, 3]],
+  },
+  formats: {
+    eyebrow: 'Training formats',
+    title: ['Four ways to learn with us', [0, 1]],
+    lede: 'Recorded on-demand is its own format: learn anytime, at your own pace.',
+  },
+  cert: {
+    eyebrow: 'Certification',
+    title: ['What you receive', [2]],
+    lede: 'Each program states what it awards and what is required to receive it.',
+  },
   methods: { eyebrow: 'Learning methods', title: ['Learning that fits how leaders work', [4, 5]] },
 
   impact: { eyebrow: 'Impact', title: ['In the room with leaders across the region', [3]], more: 'See our impact' },
-  gallery: { eyebrow: 'Gallery', title: ['Moments from our programs', [2]], where: 'Where we work' },
+  gallery: { eyebrow: 'Training portfolio', title: ['Moments from our programs', [2]], where: 'Where we work' },
   clients: {
-    eyebrow: 'Clients',
-    title: ['Governments, international organizations and companies', [2, 3]],
+    eyebrow: 'Beneficiaries & partners',
+    title: ['Organizations and professionals we have supported', [5]],
     lede: 'A selection of the institutions that have trusted Global Golden Group with their people.',
   },
   cases: {
@@ -751,6 +816,9 @@ export const ui = {
     impact: 'Impact',
     expected: 'Expected impact',
     open: 'Read the case',
+    featuredTitle: ['Selected success stories', [1, 2]],
+    featuredLede: 'A few of the companies and institutions we have helped develop.',
+    more: 'Explore our impact',
   },
   testimonials: { eyebrow: 'What leaders say', prev: 'Previous testimonial', next: 'Next testimonial', from: 'Testimonial from' },
   voices: { eyebrow: 'Long-term participants', title: ['Results our participants report', [1]], stars: '5 out of 5' },
@@ -774,11 +842,14 @@ export const ui = {
     ],
   },
   cta: {
-    title: 'Ready to develop your leaders?',
-    text: 'Tell us about your team and goals — we’ll recommend the right program or engagement within one business day.',
-    programsTitle: 'Need a program for your whole team?',
+    title: 'Ready to move from challenges to clarity?',
+    text: 'Tell us where your business or career needs to go next. We’ll suggest the right starting point within one business day.',
+    programsTitle: 'Need training for your whole team?',
     programsText: 'We tailor any program to your organization’s goals and deliver it on-site, online or blended.',
-    consultingTitle: 'Let’s talk about your organization',
+    programsBtn: 'Request corporate training',
+    consultingTitle: 'Ready for a business assessment?',
+    consultingText: 'Tell us about your company. We’ll arrange an initial meeting to understand your priorities.',
+    consultingBtn: 'Request a business assessment',
   },
   highlightsLabel: 'Results',
 
@@ -795,67 +866,71 @@ export const ui = {
     company: 'Organization',
     phoneField: 'Phone / WhatsApp',
     emailField: 'Work email',
-    interest: 'I’m interested in',
-    message: 'Message',
-    messagePh: 'Team size, timing, goals…',
-    send: 'Send message',
+    interest: 'Service of interest',
+    format: 'Preferred format',
+    message: 'What would you like to achieve?',
+    messagePh: 'Your goals, team size, timing…',
+    send: 'Send request',
     sending: 'Sending…',
     error: 'Something went wrong. Please email us or message us on WhatsApp:',
     note: 'We respect your privacy and never share your details.',
-    doneTitle: 'Thank you — message received.',
-    doneText: 'Our team will be in touch shortly. For anything urgent, reach us on WhatsApp.',
-    another: 'Send another message',
+    doneTitle: 'Thank you — your request is in.',
+    doneText: 'We’ll review it and contact you within one business day to arrange a time. Nothing is booked yet; for anything urgent, reach us on WhatsApp.',
+    another: 'Send another request',
   },
   footer: {
-    about: 'A professional membership organization supporting people around the world to achieve their full potential through high-quality training, consulting and coaching.',
+    about: 'Global Golden Group develops companies, trains people and coaches leaders across Lebanon and the GCC.',
     explore: 'Explore',
     reach: 'Reach us',
     aiPmp: 'AI-PMP Program',
     profile: 'Company profile (PDF)',
     rights: 'Global Golden Group. All rights reserved.',
   },
-  dock: { enquire: 'Enquire', start: 'Start AI-PMP' },
+  dock: { enquire: 'Consultation', start: 'Book a session' },
 
   pageHeroes: {
     about: {
       crumb: 'About', eyebrow: 'About Global Golden Group',
-      title: ['Twenty-three years of building leaders and organizations', [5, 6]],
-      lede: 'A professional membership organization founded and led by Dr. Joumana Fakih. We support people around the world to achieve their full potential through high-quality training, consulting and coaching — to Harvard University standards.',
+      title: ['We develop companies, train people and coach leaders', [6, 7]],
+      lede: 'Founded and led by Dr. Joumana Fakih, Global Golden Group helps individuals, teams and organizations across Lebanon and the GCC grow with clarity and structure.',
+      jump: [['#who', 'Global Golden Group'], ['#founder', 'Dr. Joumana Fakih'], ['#approach', 'Our approach']],
     },
-    programs: {
-      crumb: 'Programs', eyebrow: 'Programs & certifications',
-      title: ['Learn what moves organizations forward', [4, 5]],
-      lede: 'AI programs, our signature leadership diploma and 100+ internationally accredited courses — in Arabic and English, in the classroom, live online, self-paced or on-site.',
-      jump: [['#ai', 'AI programs'], ['#signature', 'Signature diploma'], ['#catalog', 'Courses & certifications'], ['#methods', 'Learning methods']],
-    },
-    consulting: {
-      crumb: 'Consulting', eyebrow: 'Consulting & coaching',
-      title: ['Stronger organizations, built from the inside', [0, 1]],
-      lede: 'Strategy, structure, people and quality — we diagnose what limits your growth and work alongside your leaders until the results show.',
+    'company-development': {
+      crumb: 'Company Development', eyebrow: 'Company development',
+      title: ['From individual effort to a stronger business system', [5, 6, 7]],
+      lede: 'We help companies strengthen their structure, people, processes, leadership and performance.',
       imageAlt: 'Dr. Joumana Fakih facilitating a strategy session',
+      cta: 'Request a business assessment',
+    },
+    training: {
+      crumb: 'Training & Certification', eyebrow: 'Training & certification',
+      title: ['Practical training that moves people into action', [5, 6]],
+      lede: 'Professional programs for leaders, managers, teams, entrepreneurs and emerging trainers: live online, in person, in-house or recorded on demand.',
+      jump: [['#formats', 'Training formats'], ['#ai', 'Recorded: AI-PMP'], ['#signature', 'Signature diploma'], ['#catalog', 'Program catalog'], ['#certification', 'Certificates']],
     },
     impact: {
       crumb: 'Impact', eyebrow: 'Our impact',
       title: ['20,000 professionals. 30 sectors. Real results.', [0, 1]],
       lede: 'From ministries in Oman and the UAE to the Lebanese Red Cross, international NGOs and fast-growing companies — this is what our work looks like.',
+      jump: [['#cases', 'Companies developed'], ['#training-portfolio', 'Training portfolio'], ['#beneficiaries', 'Beneficiaries & partners'], ['#stories', 'Success stories']],
     },
     contact: {
-      crumb: 'Contact', eyebrow: 'Contact',
-      title: ['Let’s build your next leaders together', [4, 5]],
-      lede: 'Tell us about your team or your goals. We reply within one business day.',
+      crumb: 'Book a consultation', eyebrow: 'Consultation',
+      title: ['Tell us where you want to go next', [6, 7]],
+      lede: 'Share a few details about your company, your team or your goals. We reply within one business day to arrange a time.',
     },
   },
 
   titles: {
-    home: 'Global Golden Group — Executive Education, Leadership & Consulting | Dr. Joumana Fakih',
+    home: 'Global Golden Group — Company Development, Training & Business Coaching | Dr. Joumana Fakih',
     about: 'About Global Golden Group & Dr. Joumana Fakih',
-    programs: 'Programs & Certifications | Global Golden Group',
-    consulting: 'Consulting & Executive Coaching | Global Golden Group',
+    'company-development': 'Company Development | Global Golden Group',
+    training: 'Training & Certification — AI-PMP, Leadership Diploma, Courses | Global Golden Group',
     impact: 'Our Impact | Global Golden Group',
-    contact: 'Contact Global Golden Group',
+    contact: 'Book a Consultation | Global Golden Group',
     'ai-pmp': 'AI-Powered Project Management Professional (AI-PMP) | Global Golden Group',
     'ai-sales': 'AI in Sales Strategy & Market Intelligence Bootcamp | Global Golden Group',
-    coaching: 'Executive Coaching with Dr. Joumana Fakih — Free Strategy Session | Global Golden Group',
+    coaching: 'Business Coaching with Dr. Joumana Fakih — Free Strategy Session | Global Golden Group',
     notfound: 'Page not found | Global Golden Group',
   },
 };
@@ -1038,15 +1113,15 @@ export const landingUi = {
 
 // Search-result descriptions (meta description / social previews), one per page.
 export const seo = {
-  home: 'Global Golden Group develops leaders and organizations through executive programs, AI training, consulting and coaching — led by Dr. Joumana Fakih. 20,000+ professionals trained across 30 sectors.',
+  home: 'Global Golden Group develops companies, trains people and coaches leaders across Lebanon and the GCC. Book a business coaching session with Dr. Joumana Fakih.',
   about: 'Founded by Dr. Joumana Fakih — Harvard-educated business development and AI strategy expert with 23 years of experience, $50M+ in client revenue growth and 20,000+ professionals trained.',
-  programs: 'AI-Powered Project Management (AI-PMP), the Strategic Business & Leadership Diploma and 100+ accredited courses in Arabic and English.',
-  consulting: 'Organizational development, executive coaching, recruitment and ISO quality management consulting for companies, governments and NGOs in Lebanon, the Gulf and beyond.',
+  'company-development': 'Company development for growing businesses: strategy, structure, people, leadership and performance systems. Request a business assessment with Global Golden Group.',
+  training: 'Live online, in-person, corporate in-house and recorded on-demand training: AI-PMP, the Strategic Business & Leadership Diploma and 100+ courses in Arabic and English.',
   impact: 'Trusted by ministries, international organizations and companies across Lebanon, the Gulf and beyond. See our programs in action and what participants say.',
-  contact: 'Talk to Global Golden Group about training your team, AI programs or consulting. WhatsApp +961 3 643 382 · contact@gggroup.pro',
+  contact: 'Book a consultation with Global Golden Group for company development, training or business coaching. WhatsApp +961 3 643 382 · contact@gggroup.pro',
   'ai-pmp': 'Learn to use AI to plan projects, analyze risks, track execution and prepare reports. 3 recorded sessions, 6 hours, self-paced, certificate. Taught by Dr. Joumana Fakih. $100.',
   'ai-sales': 'A live 3-session bootcamp on Zoom: read market data, get ahead of competitors and build sales strategies on analysis, not guesswork. With Dr. Joumana Fakih.',
-  coaching: 'One-to-one executive coaching with Dr. Joumana Fakih: a tailored leadership plan, practical AI tools and clear success indicators. Book a free 45-minute strategy session.',
+  coaching: 'One-to-one business coaching with Dr. Joumana Fakih for business owners, executives and professionals. Book a free 45-minute strategy session.',
   notfound: 'Page not found.',
 };
 
@@ -1055,12 +1130,39 @@ export const seo = {
 // the team and the visitor can send it to WhatsApp too. Set `calendly` to a booking link
 // to show it on the thank-you screen (only after the form, as the brief asks).
 export const coaching = {
-  crumb: 'Executive coaching',
-  program: 'Executive coaching — free strategy session',
+  crumb: 'Business coaching',
+  program: 'Business coaching — free strategy session',
   calendly: '',
-  kicker: 'One-to-one executive coaching',
-  title: 'Turn your vision into measurable results',
-  lede: 'A one-to-one coaching program for leaders and executives that brings together modern leadership, management intelligence and digital transformation.',
+  kicker: 'Business coaching with Dr. Joumana Fakih',
+  title: 'Clarity for the next stage of your business and career',
+  lede: 'Individual coaching that turns your experience, challenges and ideas into a structured path forward.',
+  whatTitle: 'What is business coaching?',
+  what: 'Business coaching is a one-to-one working relationship. Together we look honestly at your business and your role in it, decide what matters most, and turn it into decisions and actions you carry out between sessions. It is not a course: everything is built around your company and your goals.',
+  whatHow: 'How it develops companies',
+  whatPoints: [
+    'Owners and managers make clearer, faster decisions.',
+    'Roles, systems and the way you work with your team are put in order.',
+    'Leaders delegate better, so the business stops depending on one person.',
+    'Growth follows a plan with milestones you can measure.',
+  ],
+  pathsTitle: 'Coaching paths',
+  paths: [
+    ['Business Owner Coaching', 'For owners who need stronger systems, decisions, teams and growth direction.'],
+    ['Executive & Leadership Coaching', 'For leaders developing influence, decision-making, delegation and performance.'],
+    ['From Employee to Expert to Business Owner', 'For professionals turning their expertise into positioning, services and income.'],
+  ],
+  howTitle: 'How coaching works',
+  how: [
+    ['Clarity & diagnostic session', 'We look at where you are, what is in the way and what you want to achieve.'],
+    ['Personalized roadmap', 'A clear plan with priorities, actions and milestones.'],
+    ['Coaching & guided implementation', 'Regular sessions while you apply the plan, with support in between.'],
+    ['Progress review & next steps', 'We review results together and set the next stage.'],
+  ],
+  outcomesTitle: 'Potential outcomes',
+  outcomes: ['Clearer professional direction', 'Stronger positioning', 'Better leadership decisions', 'Structured services and offers', 'A practical implementation roadmap'],
+  outcomesNote: 'Results depend on each client’s situation and commitment.',
+  fPath: 'Coaching path',
+  fPathUnsure: 'Not sure yet',
   heroImg: '/media/people/joumana-executive.webp',
   name: 'Dr. Joumana Fakih',
   nameRole: 'Founder, Global Golden Group',

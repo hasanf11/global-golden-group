@@ -34,11 +34,15 @@ RewriteRule ^api/contact/?$ api/contact.php [L]
 # ---------- Her previous registration pages -> new program pages ----------
 RewriteRule ^register/ai-pmp\.php$ /ai-pmp/ [R=301,L]
 RewriteRule ^register/register-pmp\.php$ /ai-pmp/#register [R=301,NE,L]
-RewriteRule ^register/register\.php$ /programs/ [R=302,L]
-RewriteRule ^register(/.*)?$ /programs/ [R=302,L]
+RewriteRule ^register/register\.php$ /training/ [R=302,L]
+RewriteRule ^register(/.*)?$ /training/ [R=302,L]
 
-# ---------- AI in Sales bootcamp is paused: send its page to Programs (temporary) ----------
-RewriteRule ^(ar/)?ai-sales(/.*)?$ /$1programs/ [R=302,L]
+# ---------- AI in Sales bootcamp is paused: send its page to Training (temporary) ----------
+RewriteRule ^(ar/)?ai-sales(/.*)?$ /$1training/ [R=302,L]
+
+# ---------- Renamed pages (Dec 2026 restructure) ----------
+RewriteRule ^(ar/)?programs(/.*)?$ /$1training/ [R=301,L]
+RewriteRule ^(ar/)?consulting(/.*)?$ /$1company-development/ [R=301,L]
 
 # ---------- Old site links (?page=...) -> matching new page ----------
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
@@ -46,10 +50,10 @@ RewriteCond %{QUERY_STRING} (^|&)page=(about)(&|$)
 RewriteRule ^ /about/? [R=301,L]
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
 RewriteCond %{QUERY_STRING} (^|&)page=(diplomas|diploma-details|course-plan|course-details|search-courses|upcoming-courses|learning-methods|method-details)(&|$)
-RewriteRule ^ /programs/? [R=301,L]
+RewriteRule ^ /training/? [R=301,L]
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
 RewriteCond %{QUERY_STRING} (^|&)page=(services)(&|$)
-RewriteRule ^ /consulting/? [R=301,L]
+RewriteRule ^ /company-development/? [R=301,L]
 RewriteCond %{REQUEST_URI} ^/(index\.php)?$
 RewriteCond %{QUERY_STRING} (^|&)page=(our-clients|clients-say|portfolio|portfolio-details|bulliten|bulliten-details)(&|$)
 RewriteRule ^ /impact/? [R=301,L]

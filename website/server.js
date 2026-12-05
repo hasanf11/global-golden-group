@@ -46,13 +46,13 @@ const TYPES = {
 const PATH_REDIRECTS = {
   '/register/ai-pmp.php': '/ai-pmp/',
   '/register/register-pmp.php': '/ai-pmp/#register',
-  '/register/register.php': '/programs/',
+  '/register/register.php': '/training/',
   '/index.php': '/',
 };
 const OLD_PAGES = [
   [/^(about)$/, '/about/'],
-  [/^(diplomas|diploma-details|course-plan|course-details|search-courses|upcoming-courses|learning-methods|method-details)$/, '/programs/'],
-  [/^(services)$/, '/consulting/'],
+  [/^(diplomas|diploma-details|course-plan|course-details|search-courses|upcoming-courses|learning-methods|method-details)$/, '/training/'],
+  [/^(services)$/, '/company-development/'],
   [/^(our-clients|clients-say|portfolio|portfolio-details|bulliten|bulliten-details)$/, '/impact/'],
   [/^(contact|subscribe|membership)$/, '/contact/'],
   [/^(home)$/, '/'],
@@ -251,9 +251,11 @@ http
       }
 
       if (PATH_REDIRECTS[p]) return redirect(res, PATH_REDIRECTS[p]);
-      if (p === '/register' || p.startsWith('/register/')) return redirect(res, '/programs/');
+      if (p === '/register' || p.startsWith('/register/')) return redirect(res, '/training/');
       // AI in Sales bootcamp is paused
-      { const m = p.match(/^(\/ar)?\/ai-sales(\/.*)?$/); if (m) return redirect(res, (m[1] || '') + '/programs/'); }
+      { const m = p.match(/^(\/ar)?\/ai-sales(\/.*)?$/); if (m) return redirect(res, (m[1] || '') + '/training/'); }
+      // Renamed pages
+      { const m = p.match(/^(\/ar)?\/(programs|consulting)(\/.*)?$/); if (m) return redirect(res, (m[1] || '') + (m[2] === 'programs' ? '/training/' : '/company-development/'), 301); }
 
       if ((p === '/' || p === '/index.php') && url.searchParams.has('page')) {
         const old = url.searchParams.get('page');

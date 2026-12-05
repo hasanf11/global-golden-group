@@ -65,7 +65,7 @@ export default function Header({ page }) {
 
   return (
     <>
-      <a className="announce" href={contact.aiPmpUrl}>
+      <a className="announce" href={contact.coachingUrl}>
         <span className="announce-badge">{ui.announceBadge}</span>
         <span className="announce-text">{ui.announce}</span>
         <ArrowUpRight className="flip" width={16} height={16} />
@@ -77,7 +77,7 @@ export default function Header({ page }) {
           </a>
           <nav className="header-nav" aria-label="Main">
             {nav.map((n) => (
-              <a key={n.id} href={n.href} className={page === n.id ? 'is-active' : ''} aria-current={page === n.id ? 'page' : undefined}>
+              <a key={n.id} href={n.href} className={`${page === n.id ? 'is-active' : ''} ${n.id === 'home' ? 'nav-home' : ''}`} aria-current={page === n.id ? 'page' : undefined}>
                 {n.label}
               </a>
             ))}
@@ -114,7 +114,7 @@ export default function Header({ page }) {
               </button>
             </div>
             <nav className="mobile-menu-nav">
-              {[{ id: 'home', label: ui.home, href: L('/') }, ...pages].map((n, i) => (
+              {nav.map((n, i) => (
                 <motion.a
                   key={n.id}
                   href={n.href}
@@ -130,8 +130,11 @@ export default function Header({ page }) {
             </nav>
             <div className="mobile-menu-foot">
               <LangButton className="lang-btn-block" page={page} />
-              <a href={contact.aiPmpUrl} className="btn btn-gold btn-block">
-                {ui.startAiPmp} <Arrow className="flip" />
+              <a href={contact.coachingUrl} className="btn btn-gold btn-block">
+                {ui.bookCoaching} <Arrow className="flip" />
+              </a>
+              <a href={L('/contact/')} className="btn btn-dark btn-block">
+                {ui.bookConsult}
               </a>
               <a href={waLink()} className="btn btn-ghost btn-block" target="_blank" rel="noopener">
                 <WhatsApp /> {ui.chatWhatsApp}

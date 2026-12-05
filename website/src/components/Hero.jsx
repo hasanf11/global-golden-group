@@ -1,9 +1,8 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import GoldSilk from '../effects/GoldSilk.jsx';
-import { Loop } from '../effects/primitives.jsx';
 import { Arrow } from './Icons.jsx';
-import { clientLogos, ui, L } from '../data.js';
+import { ui, L } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -30,23 +29,25 @@ export default function Hero() {
           <motion.p className="eyebrow" {...rise(0.05)}>
             {h.eyebrow}
           </motion.p>
-          <h1 className="hero-title">
-            <motion.span className="line" {...rise(0.12)}>{h.line1}</motion.span>{' '}
-            <motion.span className="line" {...rise(0.22)}>
-              <em className="gold-text">{h.line2}</em>
-            </motion.span>
+          <h1 className="hero-title hero-title-3">
+            {h.lines.map((l, i) => (
+              <motion.span key={l} className="line" {...rise(0.12 + i * 0.08)}>
+                {i === h.lines.length - 1 ? <em className="gold-text">{l}</em> : l}
+              </motion.span>
+            ))}
           </h1>
           <motion.p className="hero-lede" {...rise(0.34)}>
             {h.ledeA} <strong>{h.name}</strong> {h.ledeB}
           </motion.p>
           <motion.div className="hero-actions" {...rise(0.44)}>
-            <a href={L('/programs/')} className="btn btn-dark">
-              {h.explore} <Arrow className="flip" />
+            <a href={L('/coaching/')} className="btn btn-dark">
+              {h.primary} <Arrow className="flip" />
             </a>
-            <a href={L('/contact/')} className="btn btn-ghost">
-              {h.train}
+            <a href="#services" className="btn btn-ghost">
+              {h.secondary}
             </a>
           </motion.div>
+          <motion.p className="hero-note" {...rise(0.5)}><span className="chip-dot" /> {h.note}</motion.p>
           <motion.dl className="hero-proof" lang="en" {...rise(0.54)}>
             {h.proof.map(([k, v]) => (
               <div key={k}>
@@ -89,16 +90,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="trust">
-        <div className="container">
-          <p className="trust-label">{h.trust}</p>
-        </div>
-        <Loop speed={70} className="trust-loop">
-          {clientLogos.map((l) => (
-            <img key={l} src={`/media/clients/${l}.webp`} alt="" loading="lazy" width="142" height="142" />
-          ))}
-        </Loop>
-      </div>
     </section>
   );
 }

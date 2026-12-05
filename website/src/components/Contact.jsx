@@ -3,18 +3,27 @@ import { Reveal, SplitWords } from '../effects/primitives.jsx';
 import { Logo } from './Logo.jsx';
 import * as I from './Icons.jsx';
 import { validateForm } from '../effects/validate.js';
-import { contact, regionalDesks, pages, ui, interests, isAr, landings, landingUi, coaching, L, waLink } from '../data.js';
+import { contact, regionalDesks, pages, ui, interests, trainingFormats, isAr, landings, landingUi, coaching, L, waLink } from '../data.js';
+
+const SERVICE_KEYS = ['company', 'training', 'coaching', 'other'];
 
 const C = ui.contactPage;
 
 export function Contact() {
   const [state, setState] = useState('idle'); // idle | sending | sent | error
   const [interest, setInterest] = useState('');
+  const [format, setFormat] = useState('');
   const opened = useRef(0);
   useEffect(() => { opened.current = Date.now(); }, []);
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get('interest');
-    if (q) setInterest(q.slice(0, 200));
+    // ?service=company|training|coaching preselects the service; ?format= adds the training format;
+    // ?interest= (a program name) is shown as its own option.
+    const q = new URLSearchParams(window.location.search);
+    const svc = SERVICE_KEYS.indexOf(q.get('service'));
+    if (q.get('interest')) setInterest(q.get('interest').slice(0, 200));
+    else if (svc >= 0) setInterest(interests[svc]);
+    const f = trainingFormats.find((x) => x.id === q.get('format'));
+    if (f) setFormat(f.title);
   }, []);
 
   const options = interest && !interests.includes(interest) ? [interest, ...interests] : interests;
@@ -124,6 +133,14 @@ export function Contact() {
                   {options.map((x) => <option key={x}>{x}</option>)}
                 </select>
               </label>
+              {format && (
+                <label className="field">
+                  <span>{C.format}</span>
+                  <select name="program" value={format} onChange={(e) => setFormat(e.target.value)}>
+                    {trainingFormats.map((x) => <option key={x.id}>{x.title}</option>)}
+                  </select>
+                </label>
+              )}
               <label className="field">
                 <span>{C.message}</span>
                 <textarea name="message" rows={4} maxLength={3000} placeholder={C.messagePh} />
@@ -226,7 +243,7 @@ export function MobileDock({ page }) {
       ) : (
         <>
           <a href={L('/contact/')} className="dock-btn dock-ghost" tabIndex={t}>{ui.dock.enquire}</a>
-          <a href={contact.aiPmpUrl} className="dock-btn dock-gold" tabIndex={t}>{ui.dock.start}</a>
+          <a href={contact.coachingUrl} className="dock-btn dock-gold" tabIndex={t}>{ui.dock.start}</a>
         </>
       )}
     </div>

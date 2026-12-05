@@ -42,6 +42,7 @@ function QualifyForm() {
       C.waIntro,
       `${C.fName}: ${get('name')}`,
       `${C.fRole}: ${get('title')}${get('company') ? ' — ' + get('company') : ''}`,
+      `${C.fPath}: ${get('program').replace(/^[^:]*:\s*/, '')}`,
       `${C.fCountry}: ${get('country')}`,
       `${C.fChallenge}: ${get('interest')}`,
       get('message') ? `${C.fGoal.replace(/\s*\(.*\)$/, '')}: ${get('message')}` : '',
@@ -80,7 +81,7 @@ function QualifyForm() {
     <form onSubmit={submit} noValidate>
       <h3 className="h3 form-title">{C.formTitle}</h3>
       <p className="form-lede">{C.formLede}</p>
-      <input type="hidden" name="program" value={C.program} />
+
       <div className="field-row">
         <label className="field"><span>{C.fName}</span><input name="name" required autoComplete="name" maxLength={120} /></label>
         <label className="field"><span>{C.fPhone}</span><input name="phone" type="tel" required autoComplete="tel" maxLength={40} /></label>
@@ -93,6 +94,14 @@ function QualifyForm() {
         <label className="field"><span>{C.fRole}</span><input name="title" required autoComplete="organization-title" maxLength={120} /></label>
         <label className="field"><span>{C.fCompany}</span><input name="company" autoComplete="organization" maxLength={160} /></label>
       </div>
+      <label className="field">
+        <span>{C.fPath}</span>
+        <select name="program" required defaultValue="">
+          <option value="" disabled>{C.fChoose}</option>
+          {C.paths.map(([p]) => <option key={p} value={`${C.program}: ${p}`}>{p}</option>)}
+          <option value={`${C.program}: ${C.fPathUnsure}`}>{C.fPathUnsure}</option>
+        </select>
+      </label>
       <label className="field">
         <span>{C.fChallenge}</span>
         <select name="interest" required defaultValue="">
@@ -135,7 +144,6 @@ export default function Coaching() {
           <div className="lp-hero-copy">
             <motion.nav className="crumbs crumbs-light" aria-label="Breadcrumb" {...rise(0)}>
               <a href={loc('/')}>{ui.home}</a><span aria-hidden="true">/</span>
-              <a href={loc('/consulting/')}>{ui.pageHeroes.consulting.crumb}</a><span aria-hidden="true">/</span>
               <span aria-current="page">{C.crumb}</span>
             </motion.nav>
             <motion.p className="eyebrow eyebrow-light" {...rise(0.05)}><span className="live-dot" /> {C.kicker}</motion.p>
@@ -170,6 +178,66 @@ export default function Coaching() {
               <p>{C.offerNote}</p>
             </div>
             <a href="#book" className="btn btn-dark">{C.cta} <I.Arrow className="flip" /></a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- What coaching is ---------- */}
+      <section className="section co-what" id="what">
+        <div className="container co-what-grid">
+          <div>
+            <SplitWords as="h2" className="h2" text={C.whatTitle} accent={[]} />
+            <Reveal as="p" className="lede" delay={0.08}>{C.what}</Reveal>
+          </div>
+          <Reveal className="co-what-card" delay={0.12}>
+            <p className="co-what-k">{C.whatHow}</p>
+            <ul className="co-challenge-list co-what-list">
+              {C.whatPoints.map((c) => <li key={c}><span className="cred-ic"><I.Check width={16} height={16} /></span>{c}</li>)}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- Coaching paths ---------- */}
+      <section className="section services co-paths" id="paths">
+        <div className="container">
+          <div className="section-head">
+            <SplitWords as="h2" className="h2" text={C.pathsTitle} accent={[]} />
+          </div>
+          <div className="services-grid co-paths-grid">
+            {C.paths.map(([t, d], i) => (
+              <Reveal key={t} delay={i * 0.08}>
+                <Spotlight className="service">
+                  <span className="service-num">0{i + 1}</span>
+                  <h3 className="service-title">{t}</h3>
+                  <p className="service-text">{d}</p>
+                  <a className="service-link" href="#book">{C.cta} <I.Arrow className="flip" width={16} height={16} /></a>
+                </Spotlight>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- How it works + outcomes ---------- */}
+      <section className="section process co-how" id="how">
+        <div className="container">
+          <div className="section-head center">
+            <SplitWords as="h2" className="h2" text={C.howTitle} accent={[]} />
+          </div>
+          <ol className="steps">
+            {C.how.map(([t, d], i) => (
+              <Reveal as="li" key={t} className="step" delay={i * 0.08}>
+                <span className="step-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal className="co-outcomes">
+            <p className="co-what-k">{C.outcomesTitle}</p>
+            <ul className="value-chips">{C.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
+            <p className="co-outcomes-note">{C.outcomesNote}</p>
           </Reveal>
         </div>
       </section>
@@ -236,22 +304,6 @@ export default function Coaching() {
                     <span><strong>{t.name}</strong>{t.role}</span>
                   </figcaption>
                 </Spotlight>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Photos ---------- */}
-      <section className="section co-photos-section">
-        <div className="container">
-          <div className="section-head">
-            <SplitWords as="h2" className="h2" text={C.photosTitle} accent={[]} />
-          </div>
-          <div className="co-photos">
-            {C.photos.map((p, i) => (
-              <Reveal key={p.src} className="co-photo" delay={(i % 3) * 0.05}>
-                <img src={p.src} alt={p.alt} loading="lazy" />
               </Reveal>
             ))}
           </div>
