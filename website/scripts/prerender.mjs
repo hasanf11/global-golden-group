@@ -45,7 +45,7 @@ function structuredData(id, lang, d) {
     worksFor: { '@id': `${SITE}/#organization` },
     image: `${SITE}/media/people/joumana-studio.webp`,
     alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Harvard University' }, { '@type': 'CollegeOrUniversity', name: 'American University of Beirut' }],
-    knowsAbout: ['Leadership', 'Business Management', 'Human Resources', 'Organization Development', 'Project Management', 'Artificial Intelligence in Business', 'Strategic Planning'],
+    knowsAbout: ['Leadership', 'AI in Business Management', 'Microsoft Copilot', 'Business Management', 'Human Resources', 'Organization Development', 'Project Management', 'Artificial Intelligence in Business', 'Strategic Planning'],
     sameAs: [en.contact.instagramFounder, en.contact.linkedin],
   };
   const graph = [org, person];

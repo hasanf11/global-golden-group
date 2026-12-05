@@ -407,7 +407,7 @@ export const services = [
   },
   {
     title: 'Executive Coaching',
-    text: 'One-to-one and team coaching for leaders, led by an ATD Certified Master Coach — focused on decisions, influence and leading through change.',
+    text: 'One-to-one and team coaching for leaders, led by Dr. Joumana Fakih (PhD in AI in Business Management, Microsoft AI & Copilot specializations) — focused on decisions, influence and leading through change.',
     points: ['C-suite & senior managers', 'Emerging leaders', 'Leadership teams'],
     href: '/coaching/',
     link: 'Book a free strategy session',
@@ -647,7 +647,7 @@ export const ui = {
     badgeK: '$50M+',
     badgeV: 'revenue growth delivered for clients',
     lede: 'Business development and AI strategy expert. Over 23 years she has helped companies achieve more than $50 million in revenue growth, brought struggling businesses back to profitability, and supported 120+ entrepreneurs in launching and growing successful ventures.',
-    full: 'She studied Business and Leadership at Harvard University and Human Resources Management at the American University of Beirut, holds a PhD in AI in Business Management, and is an ATD Certified Master Coach. Her programs have trained more than 20,000 leaders and professionals across 30 sectors — for corporates, governments and international organizations.',
+    full: 'She studied Business and Leadership at Harvard University and Human Resources Management at the American University of Beirut, holds a PhD in AI in Business Management, and has Microsoft AI & Copilot specializations. Her programs have trained more than 20,000 leaders and professionals across 30 sectors — for corporates, governments and international organizations.',
     quote: '“As you progress, old ideas and perspectives die off. While as new powers are unleashed, you are initiated into higher levels of seeing the world.”',
     cite: '— Joumana Fakih, Founder & CEO',
     more: 'Meet Dr. Joumana',
@@ -1073,7 +1073,7 @@ export const coaching = {
   aboutTitle: 'Who is Dr. Joumana Fakih?',
   about: [
     'With more than twenty-three years in company development and growth strategy, Dr. Joumana Fakih has helped clients achieve over $50 million in revenue growth, helped rescue struggling companies and return them to profitability, and supported more than 120 entrepreneurs in launching and growing successful ventures.',
-    'She holds a doctorate in business administration and founded Global Golden Group, a legally registered consulting and training company that specializes in developing leaders and transforming companies toward sustainable growth.',
+    'She holds a PhD in AI in Business Management, has Microsoft AI & Copilot specializations, studied Business & Leadership at Harvard, and founded Global Golden Group, a legally registered consulting and training company that specializes in developing leaders and transforming companies toward sustainable growth.',
   ],
   challengesTitle: 'Are you facing one of these challenges?',
   challenges: [
