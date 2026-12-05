@@ -96,7 +96,7 @@ export const aiSales = {
 export const credentials = [
   'Business & Leadership — Harvard University',
   'HR Management — American University of Beirut',
-  'PhD, Human Resources & Organization Development',
+  'PhD, Business & Management',
   'Certified Master Coach — ATD',
 ];
 
@@ -632,7 +632,7 @@ export const ui = {
     ledeB: '— business development and AI strategy expert with 23 years of experience — we train executives, transform organizations and bring AI into how they work.',
     explore: 'Explore programs',
     train: 'Train your team',
-    proof: [['Harvard', 'Business & Leadership'], ['PhD', 'HR & Organization Dev.'], ['ATD', 'Certified Master Coach']],
+    proof: [['Harvard', 'Business & Leadership'], ['PhD', 'Business & Management'], ['ATD', 'Certified Master Coach']],
     chipRole: 'Founder & CEO',
     chipStat: '20,000+ professionals trained',
     portraitAlt: 'Dr. Joumana Fakih, Founder & CEO of Global Golden Group',
@@ -647,7 +647,7 @@ export const ui = {
     badgeK: '$50M+',
     badgeV: 'revenue growth delivered for clients',
     lede: 'Business development and AI strategy expert. Over 23 years she has helped companies achieve more than $50 million in revenue growth, brought struggling businesses back to profitability, and supported 120+ entrepreneurs in launching and growing successful ventures.',
-    full: 'She studied Business and Leadership at Harvard University and Human Resources Management at the American University of Beirut, holds a PhD in Human Resources & Organization Development, and is an ATD Certified Master Coach. Her programs have trained more than 20,000 leaders and professionals across 30 sectors — for corporates, governments and international organizations.',
+    full: 'She studied Business and Leadership at Harvard University and Human Resources Management at the American University of Beirut, holds a PhD in Business & Management, and is an ATD Certified Master Coach. Her programs have trained more than 20,000 leaders and professionals across 30 sectors — for corporates, governments and international organizations.',
     quote: '“As you progress, old ideas and perspectives die off. While as new powers are unleashed, you are initiated into higher levels of seeing the world.”',
     cite: '— Joumana Fakih, Founder & CEO',
     more: 'Meet Dr. Joumana',
