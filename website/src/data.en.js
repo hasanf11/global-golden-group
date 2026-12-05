@@ -95,7 +95,6 @@ export const aiSales = {
 
 export const credentials = [
   'Business & Leadership — Harvard University',
-  'HR Management — American University of Beirut',
   'PhD, AI in Business Management',
   'Microsoft — AI & Copilot Specializations',
 ];
@@ -647,7 +646,7 @@ export const ui = {
     badgeK: '$50M+',
     badgeV: 'revenue growth delivered for clients',
     lede: 'Business development and AI strategy expert. Over 23 years she has helped companies achieve more than $50 million in revenue growth, brought struggling businesses back to profitability, and supported 120+ entrepreneurs in launching and growing successful ventures.',
-    full: 'She studied Business and Leadership at Harvard University and Human Resources Management at the American University of Beirut, holds a PhD in AI in Business Management, and has Microsoft AI & Copilot specializations. Her programs have trained more than 20,000 leaders and professionals across 30 sectors — for corporates, governments and international organizations.',
+    full: 'She studied Business and Leadership at Harvard University, holds a PhD in AI in Business Management, and has Microsoft AI & Copilot specializations. Her programs have trained more than 20,000 leaders and professionals across 30 sectors — for corporates, governments and international organizations.',
     quote: '“As you progress, old ideas and perspectives die off. While as new powers are unleashed, you are initiated into higher levels of seeing the world.”',
     cite: '— Joumana Fakih, Founder & CEO',
     more: 'Meet Dr. Joumana',
