@@ -47,7 +47,7 @@ export default function Hero() {
               {h.train}
             </a>
           </motion.div>
-          <motion.dl className="hero-proof" {...rise(0.54)}>
+          <motion.dl className="hero-proof" lang="en" {...rise(0.54)}>
             {h.proof.map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
