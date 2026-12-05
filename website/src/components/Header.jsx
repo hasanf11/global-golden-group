@@ -77,7 +77,7 @@ export default function Header({ page }) {
           </a>
           <nav className="header-nav" aria-label="Main">
             {nav.map((n) => (
-              <a key={n.id} href={n.href} className={`${page === n.id ? 'is-active' : ''} ${n.id === 'home' ? 'nav-home' : ''}`} aria-current={page === n.id ? 'page' : undefined}>
+              <a key={n.id} href={n.href} className={page === n.id ? 'is-active' : ''} aria-current={page === n.id ? 'page' : undefined}>
                 {n.label}
               </a>
             ))}

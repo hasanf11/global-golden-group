@@ -37,9 +37,9 @@ export const pages = [
 // The three service paths (home page cards). Coaching is highlighted: a session
 // with Dr. Joumana is the founder's main offer.
 export const servicePaths = [
-  { id: 'company', t: 'Company Development', d: 'Building stronger structures, systems, leadership and performance.', href: '/company-development/', img: '/media/events/c12.webp', link: 'Explore company development' },
-  { id: 'training', t: 'Training & Certification', d: 'Practical learning delivered live online, in person, and through recorded on-demand programs.', href: '/training/', img: '/media/events/c21.webp', link: 'Explore training' },
-  { id: 'coaching', t: 'Business Coaching', d: 'One-to-one guidance with Dr. Joumana for clearer decisions, stronger leadership and business growth.', href: '/coaching/', img: '/media/events/c32.webp', link: 'Book a coaching session', featured: true },
+  { id: 'company', t: 'Company Development', d: 'Building stronger structures, systems, leadership and performance.', href: '/company-development/', img: '/media/photos/img-1227.webp', link: 'Explore company development' },
+  { id: 'training', t: 'Training & Certification', d: 'Practical learning delivered live online, in person, and through recorded on-demand programs.', href: '/training/', img: '/media/photos/img-0428.webp', link: 'Explore training' },
+  { id: 'coaching', t: 'Business Coaching', d: 'One-to-one guidance with Dr. Joumana for clearer decisions, stronger leadership and business growth.', href: '/coaching/', img: '/media/photos/img-3747.webp', link: 'Book a coaching session', featured: true },
 ];
 
 // About page: our approach.
@@ -495,15 +495,24 @@ export const testimonials = [
 ];
 
 // Training photos. `place` is shown as a caption.
+// New photos (Dec 2026), public/media/photos. `k` is the caption key (see photoCaptions).
+export const photoCaptions = {
+  oman: 'Training program · Oman', grad: 'Graduation · Oman', omanWs: 'Group workshop · Oman',
+  ws: 'Hands-on workshop', cohort: 'Certified cohort', speak: 'Dr. Joumana Fakih speaking', team: 'Coaching a team',
+};
+export const photos = [
+  ['img-0428', 'oman'], ['img-6113', 'team'], ['img-1800', 'grad'], ['img-0719', 'speak'], ['img-0727', 'omanWs'],
+  ['img-6735', 'cohort'], ['img-1380', 'oman'], ['img-6766', 'ws'], ['img-1812', 'grad'], ['img-1227', 'omanWs'],
+  ['img-6166', 'ws'], ['img-0787', 'omanWs'], ['img-8974', 'cohort'], ['img-1699', 'oman'], ['img-6102', 'ws'],
+  ['img-1776', 'grad'], ['img-0720', 'speak'], ['img-1693', 'oman'], ['img-6771', 'ws'], ['img-1818', 'grad'],
+  ['img-0760', 'omanWs'], ['img-1754', 'ws'], ['img-1816', 'grad'], ['img-0427', 'oman'],
+].map(([src, k]) => ({ src, k }));
+
 export const gallery = [
   { src: 'ceremony', place: 'Graduation ceremony · Lebanon' },
   { src: 'redcross-room', place: 'Lebanese Red Cross · Leadership program' },
   { src: 'workshop-3', place: 'Strategic Business & Leadership Diploma' },
   { src: 'i-005-052', place: 'Strategic training · Gulf region' },
-  { src: 'graduates', place: 'Certified cohort · Lebanon' },
-  { src: 'session-5', place: 'Executive workshop' },
-  { src: 'workshop-1', place: 'Team-building simulation' },
-  { src: 'redcross-group', place: 'Lebanese Red Cross cohort' },
   { src: 'oman-team', place: 'Strategic planning · Oman' },
   { src: 'workshop-2', place: 'Project Management for Engineers' },
   { src: 'session-4', place: 'Organizational Leadership Challenge' },
@@ -623,9 +632,9 @@ export const processSteps = [
 ];
 
 export const teaserItems = [
-  { k: 'AI program', t: 'AI-Powered Project Management', d: 'Use AI to plan, decide and report — with ready templates, prompts and a certificate.', href: '/training/#ai', img: '/media/events/c21.webp' },
-  { k: 'Signature diploma', t: 'Strategic Business & Leadership', d: 'Bronze, Silver and Golden award certificates — from manager to consultant.', href: '/training/#signature', img: '/media/events/c34.webp' },
-  { k: 'Certifications', t: '100+ accredited courses', d: 'Leadership, HR, project management, quality, finance, HSE and more.', href: '/training/#catalog', img: '/media/gallery/workshop-3.webp' },
+  { k: 'AI program', t: 'AI-Powered Project Management', d: 'Use AI to plan, decide and report — with ready templates, prompts and a certificate.', href: '/training/#ai', img: '/media/photos/img-8583.webp' },
+  { k: 'Signature diploma', t: 'Strategic Business & Leadership', d: 'Bronze, Silver and Golden award certificates — from manager to consultant.', href: '/training/#signature', img: '/media/photos/img-6735.webp' },
+  { k: 'Certifications', t: '100+ accredited courses', d: 'Leadership, HR, project management, quality, finance, HSE and more.', href: '/training/#catalog', img: '/media/photos/img-1812.webp' },
 ];
 
 // Interface text. Headings are [title, [indexes of gold words]].

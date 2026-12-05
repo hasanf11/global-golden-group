@@ -1,8 +1,9 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import GoldSilk from '../effects/GoldSilk.jsx';
+import { Loop } from '../effects/primitives.jsx';
 import { Arrow } from './Icons.jsx';
-import { ui, L } from '../data.js';
+import { clientLogos, ui, L } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -90,6 +91,16 @@ export default function Hero() {
         </div>
       </div>
 
+      <div className="trust">
+        <div className="container">
+          <p className="trust-label">{h.trust}</p>
+        </div>
+        <Loop speed={70} className="trust-loop">
+          {clientLogos.map((l) => (
+            <img key={l} src={`/media/clients/${l}.webp`} alt="" loading="lazy" width="142" height="142" />
+          ))}
+        </Loop>
+      </div>
     </section>
   );
 }

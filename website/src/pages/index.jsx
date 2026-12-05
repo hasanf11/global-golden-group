@@ -3,7 +3,7 @@ import Hero from '../components/Hero.jsx';
 import PageHero from '../components/PageHero.jsx';
 import {
   Stats, Founder, Highlights, AiPrograms, Signature, Programs, CourseSheet, Services, Process, Gallery,
-  ClientsWall, Testimonials, Voices, CtaBand, CaseStudies, ServicePaths, WhoWeAre, Approach, TrainingFormats, CertInfo,
+  ClientsWall, Testimonials, Voices, Reels, ProgramsTeaser, ImpactStrip, CtaBand, CaseStudies, ServicePaths, WhoWeAre, Approach, TrainingFormats, CertInfo,
 } from '../components/Sections.jsx';
 import { Contact } from '../components/Contact.jsx';
 import ProgramLanding from '../components/ProgramLanding.jsx';
@@ -24,10 +24,11 @@ function Home() {
     <>
       <Hero />
       <ServicePaths />
-      <Founder />
       <Stats />
+      <Founder />
+      <ProgramsTeaser />
+      <ImpactStrip />
       <CaseStudies featured />
-      <ClientsWall />
       <CtaBand />
     </>
   );
@@ -87,6 +88,7 @@ function Impact() {
       <ClientsWall />
       <Voices />
       <Testimonials />
+      <Reels />
       <CtaBand />
     </>
   );

@@ -1449,16 +1449,16 @@ p.gold-text, .highlight-k, .lp-short, .lp-price, .notfound-code, .ai-short { dis
 .co-outcomes-note { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
 [dir='rtl'] .co-what-k { letter-spacing: 0; }
 
-/* header: six sections (the logo is the Home link on desktop) */
+/* header: Home + six sections */
 .header-nav a { white-space: nowrap; }
-.header-nav .nav-home { display: none; }
-@media (max-width: 1400px) {
-  .header-nav a { padding: 8px 12px; font-size: 14px; }
+@media (max-width: 1440px) {
+  .header-nav { gap: 2px; }
+  .header-nav a { padding: 8px 11px; font-size: 13.5px; }
   .header-inner { gap: 14px; }
   .header-cta .lang-long { display: none; }
   .header-cta .lang-short { display: inline; }
 }
-@media (max-width: 1240px) {
+@media (max-width: 1260px) {
   .header-nav, .header-cta .btn { display: none; }
   .burger { display: flex; }
 }
@@ -1472,4 +1472,34 @@ p.gold-text, .highlight-k, .lp-short, .lp-price, .notfound-code, .ai-short { dis
   .hero-title.hero-title-3 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
   [dir='rtl'] .hero-title.hero-title-3 { font-size: clamp(2.2rem, 10vw, 2.8rem); }
   .steps.steps-3 { grid-template-columns: 1fr; }
+}
+
+/* home: the three service cards on phones — coaching first and large, the other two compact rows */
+@media (max-width: 640px) {
+  .paths .teaser-grid { display: grid; grid-template-columns: 1fr; gap: 12px; overflow: visible; margin: 0; padding: 0; }
+  .paths .teaser-grid > * { width: auto; }
+  .paths .teaser-grid > *:has(.is-featured) { order: -1; }
+  .paths .teaser-card:not(.is-featured) { flex-direction: row; border-radius: 18px; }
+  .paths .teaser-card:not(.is-featured) .teaser-img { flex: none; width: 34%; aspect-ratio: auto; }
+  .paths .teaser-card:not(.is-featured) .teaser-body { padding: 14px 16px; gap: 6px; }
+  .paths .teaser-card:not(.is-featured) .service-num { display: none; }
+  .paths .teaser-card:not(.is-featured) .course-title { font-size: 1.15rem; }
+  .paths .teaser-card:not(.is-featured) .course-sum { font-size: 13.5px; line-height: 1.5; }
+  .paths .teaser-card:not(.is-featured) .course-more { font-size: 13px; padding-top: 4px; }
+  .paths .teaser-card.is-featured .teaser-img { aspect-ratio: 4 / 3; }
+  .paths .teaser-card.is-featured .teaser-img img { object-position: 50% 30%; }
+  .masonry { columns: 2; column-gap: 8px; }
+  .masonry-item { margin-bottom: 8px; }
+}
+.header-logo { flex: none; }
+.header-logo .logo-name { white-space: nowrap; }
+@media (max-width: 1360px) {
+  .header-nav a { padding: 8px 9px; font-size: 13px; }
+  .header-cta { gap: 8px; }
+  .header-book { padding-left: 16px; padding-right: 16px; }
+}
+@media (max-width: 640px) {
+  .paths .teaser-card .service-num { display: none; }
+  .masonry .shot-cap { font-size: 11px; padding: 5px 8px; left: 6px; right: 6px; bottom: 6px; border-radius: 8px; }
+  .masonry .shot-zoom { display: none; }
 }

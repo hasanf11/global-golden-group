@@ -9,7 +9,7 @@ import {
   ui, stats, founderHighlights, credentials, values, tiers, courses, diplomas, tracks, services, methods,
   testimonials, aiTestimonials, gallery, gallery2, events, reels, reelPlaceholders, presence, contact,
   aiPmp, aiSales, showAiSales, caseStudies, clientLogos, processSteps, teaserItems, servicePaths, approach,
-  trainingFormats, certInfo, featuredCases, isAr, L, waLink } from '../data.js';
+  trainingFormats, certInfo, featuredCases, photos, photoCaptions, isAr, L, waLink } from '../data.js';
 
 export const enquire = (what) => {
   window.location.href = L(`/contact/?interest=${encodeURIComponent(what)}#form`);
@@ -571,9 +571,10 @@ export function Methods() {
 
 /* ---------- Impact ---------- */
 const photo = (g) => ({ src: `/media/${g.dir}/${g.src}.webp`, alt: g.place, caption: g.place });
+const newPhotos = photos.map((p) => ({ src: p.src, dir: 'photos', place: photoCaptions[p.k] }));
 
 export function ImpactStrip() {
-  const row = [...events.slice(0, 6).map((e) => ({ ...e, dir: 'events' })), ...gallery.slice(0, 4).map((e) => ({ ...e, dir: 'gallery' }))];
+  const row = newPhotos.slice(0, 12);
   const items = row.map(photo);
   const [open, setOpen] = useState(null);
   return (
@@ -599,10 +600,10 @@ export function ImpactStrip() {
 
 export function Gallery() {
   const all = [
-    ...events.map((e) => ({ ...e, dir: 'events' })),
+    ...newPhotos,
     ...gallery.map((e) => ({ ...e, dir: 'gallery' })),
     ...gallery2.map((e) => ({ ...e, dir: 'gallery' })),
-  ].slice(0, 20);
+  ].slice(0, 30);
   const items = all.map((g) => ({ ...photo(g), layoutId: `photo-${g.dir}-${g.src}` }));
   const [open, setOpen] = useState(null);
   return (
