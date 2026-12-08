@@ -135,8 +135,8 @@ function applyHead(html, { id, lang, d, body }) {
     head.push(`<meta property="og:locale:alternate" content="${altLocale}" />`);
     head.push(`<meta name="twitter:title" content="${esc(title.split(' | ')[0])}" />`);
     head.push(`<meta name="twitter:description" content="${esc(desc)}" />`);
-    // Link-preview image (WhatsApp, LinkedIn, Facebook…): the current home hero, in the page's language.
-    const og = `${SITE}/media/${lang === 'ar' ? 'og-ar-2026' : 'og-2026'}.jpg`;
+    // Link-preview image (WhatsApp, LinkedIn, Facebook…): the current home hero, English on every page.
+    const og = `${SITE}/media/og-2026.jpg`;
     html = html.replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${og}" />`);
     head.push(`<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`);
     head.push(`<meta name="twitter:image" content="${og}" />`);
