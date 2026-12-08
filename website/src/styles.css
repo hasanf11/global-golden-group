@@ -1519,3 +1519,17 @@ button.reel { width: 100%; padding: 0; border: 0; cursor: pointer; text-align: s
 .reel-video.is-playing .reel-cap, .reel-video.is-playing::after, .reel-video.is-playing .reel-play { opacity: 0; pointer-events: none; }
 /* reels row: swipe sideways only (no vertical wobble on phones) */
 .reels-row { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; padding-top: 6px; padding-bottom: 24px; }
+
+/* swipe rows: sideways only, no vertical wobble while swiping */
+@media (max-width: 960px) {
+  .methods-scroller, .reels-row { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+  .methods-scroller > *, .reels-row > * { transform: none !important; filter: none !important; opacity: 1 !important; }
+}
+@media (max-width: 640px) {
+  .course-grid, .teaser-grid, .tiers, .lp-cards, .lp-testi-grid, .voices-grid, .services-grid, .steps {
+    overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+  }
+  .course-grid > *, .teaser-grid > *, .tiers > *, .lp-cards > *, .lp-testi-grid > *, .voices-grid > *, .services-grid > *, .steps > * {
+    transform: none !important; filter: none !important; opacity: 1 !important;
+  }
+}
