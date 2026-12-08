@@ -1512,3 +1512,6 @@ button.reel { width: 100%; padding: 0; border: 0; cursor: pointer; text-align: s
 .reel-ig { display: flex; flex-direction: column; }
 .reel-ig iframe { flex: 1; height: auto; min-height: 0; }
 .reel-ig-open { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; font-size: 13px; font-weight: 650; color: var(--ink); background: var(--ivory); border-top: 1px solid var(--line); }
+.reel-video video { cursor: pointer; }
+.reel-video .reel-cap, .reel-video::after { transition: opacity 0.4s; }
+.reel-video.is-sound .reel-cap, .reel-video.is-sound::after { opacity: 0; }

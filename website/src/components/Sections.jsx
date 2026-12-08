@@ -823,8 +823,9 @@ function ReelVideo({ r }) {
     return () => io.disconnect();
   }, []);
   return (
-    <div className="reel">
-      <video ref={ref} src={`/media/reels/${r.video}`} poster={r.poster ? `/media/reels/${r.poster}` : undefined} muted={muted} loop playsInline preload="metadata" />
+    <div className={`reel reel-video ${muted ? '' : 'is-sound'}`}>
+      <video ref={ref} src={`/media/reels/${r.video}`} poster={r.poster ? `/media/reels/${r.poster}` : undefined} muted={muted} loop playsInline preload="metadata"
+        onClick={() => { setMuted((m) => !m); ref.current?.play().catch(() => {}); }} />
       <button className="reel-sound" onClick={() => setMuted((m) => !m)} aria-label={muted ? ui.reels.unmute : ui.reels.mute}>
         {muted ? <I.Mute width={18} height={18} /> : <I.Sound width={18} height={18} />}
       </button>
