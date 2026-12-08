@@ -28,6 +28,7 @@ function Home() {
       <Founder />
       <ProgramsTeaser />
       <ImpactStrip />
+      <Reels />
       <CaseStudies featured />
       <CtaBand />
     </>

@@ -1517,3 +1517,5 @@ button.reel { width: 100%; padding: 0; border: 0; cursor: pointer; text-align: s
 .reel-video .reel-play { cursor: pointer; transition: opacity 0.3s, transform 0.5s var(--ease), background-color 0.4s; }
 .reel-video:hover .reel-play { background: var(--gold-400); border-color: var(--gold-300); }
 .reel-video.is-playing .reel-cap, .reel-video.is-playing::after, .reel-video.is-playing .reel-play { opacity: 0; pointer-events: none; }
+/* reels row: swipe sideways only (no vertical wobble on phones) */
+.reels-row { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; padding-top: 6px; padding-bottom: 24px; }

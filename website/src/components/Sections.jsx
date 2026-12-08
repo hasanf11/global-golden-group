@@ -877,19 +877,19 @@ export function Reels() {
       </div>
       <div className="reels-row">
         {has
-          ? reels.map((r, i) => (
-              <Reveal key={r.video || r.instagram} delay={i * 0.06} className="reel-wrap">
+          ? reels.map((r) => (
+              <div key={r.video || r.instagram} className="reel-wrap">
                 {r.instagram ? <ReelInstagram r={r} /> : <ReelVideo r={r} />}
-              </Reveal>
+              </div>
             ))
-          : reelPlaceholders.map((r, i) => (
-              <Reveal key={r.poster} delay={i * 0.06} className="reel-wrap">
+          : reelPlaceholders.map((r) => (
+              <div key={r.poster} className="reel-wrap">
                 <a className="reel reel-link" href={contact.instagramFounder} target="_blank" rel="noopener">
                   <img src={`/media/${r.poster}.webp`} alt="" loading="lazy" />
                   <span className="reel-play"><I.Play width={22} height={22} /></span>
                   <span className="reel-cap">{r.title}<small>{R.more}</small></span>
                 </a>
-              </Reveal>
+              </div>
             ))}
       </div>
     </section>
