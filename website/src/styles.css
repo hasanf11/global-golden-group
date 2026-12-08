@@ -1514,4 +1514,6 @@ button.reel { width: 100%; padding: 0; border: 0; cursor: pointer; text-align: s
 .reel-ig-open { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; font-size: 13px; font-weight: 650; color: var(--ink); background: var(--ivory); border-top: 1px solid var(--line); }
 .reel-video video { cursor: pointer; }
 .reel-video .reel-cap, .reel-video::after { transition: opacity 0.4s; }
-.reel-video.is-sound .reel-cap, .reel-video.is-sound::after { opacity: 0; }
+.reel-video .reel-play { cursor: pointer; transition: opacity 0.3s, transform 0.5s var(--ease), background-color 0.4s; }
+.reel-video:hover .reel-play { background: var(--gold-400); border-color: var(--gold-300); }
+.reel-video.is-playing .reel-cap, .reel-video.is-playing::after, .reel-video.is-playing .reel-play { opacity: 0; pointer-events: none; }

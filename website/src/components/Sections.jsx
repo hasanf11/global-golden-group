@@ -813,22 +813,32 @@ export function Voices() {
 }
 
 /* ---------- Reels ---------- */
+// A hosted reel: shows its cover and plays (with sound) only when tapped. Starting one
+// pauses any other reel that is playing; a reel also pauses when scrolled out of view.
+let playingReel = null;
 function ReelVideo({ r }) {
   const ref = useRef(null);
-  const [muted, setMuted] = useState(true);
+  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const v = ref.current;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.6 });
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); }, { threshold: 0.2 });
     io.observe(v);
     return () => io.disconnect();
   }, []);
+  const toggle = () => {
+    const v = ref.current;
+    if (v.paused) {
+      if (playingReel && playingReel !== v) playingReel.pause();
+      playingReel = v;
+      v.muted = false;
+      v.play().catch(() => {});
+    } else v.pause();
+  };
   return (
-    <div className={`reel reel-video ${muted ? '' : 'is-sound'}`}>
-      <video ref={ref} src={`/media/reels/${r.video}`} poster={r.poster ? `/media/reels/${r.poster}` : undefined} muted={muted} loop playsInline preload="metadata"
-        onClick={() => { setMuted((m) => !m); ref.current?.play().catch(() => {}); }} />
-      <button className="reel-sound" onClick={() => setMuted((m) => !m)} aria-label={muted ? ui.reels.unmute : ui.reels.mute}>
-        {muted ? <I.Mute width={18} height={18} /> : <I.Sound width={18} height={18} />}
-      </button>
+    <div className={`reel reel-video ${playing ? 'is-playing' : ''}`}>
+      <video ref={ref} src={`/media/reels/${r.video}`} poster={r.poster ? `/media/reels/${r.poster}` : undefined} playsInline preload="none"
+        onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+      <button type="button" className="reel-play" onClick={toggle} aria-label={`${ui.reels.play} ${r.title}`}><I.Play width={22} height={22} /></button>
       <div className="reel-cap">{r.title}</div>
     </div>
   );

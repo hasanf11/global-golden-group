@@ -844,6 +844,7 @@ export const ui = {
     lede: 'Short, practical lessons on leadership, AI and business growth — every week on Instagram.',
     more: 'More on Instagram',
     open: 'Open on Instagram',
+    play: 'Play:',
     mute: 'Mute',
     unmute: 'Unmute',
   },
