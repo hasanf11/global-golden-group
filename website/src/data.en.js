@@ -536,7 +536,12 @@ export const gallery2 = [
 // ({ video: 'reel-1.mp4', poster: 'reel-1.jpg', title }) or an Instagram reel link
 // ({ instagram: 'https://www.instagram.com/reel/XXXX/', poster: 'photos/img-0719', title }), which
 // opens Instagram's own player inside the card when tapped. While empty, the placeholders below link to Instagram.
-export const reels = [];
+export const reels = [
+  { instagram: 'https://www.instagram.com/reel/Dd_pTR1sO7Z/', poster: 'photos/img-0719', title: 'AI for business leaders' },
+  { instagram: 'https://www.instagram.com/reel/DdZLSb7ssac/', poster: 'photos/img-0720', title: 'Keynotes & talks' },
+  { instagram: 'https://www.instagram.com/reel/Dc3zo5rsRqE/', poster: 'photos/img-6766', title: 'Hands-on workshops' },
+  { instagram: 'https://www.instagram.com/reel/Dgc_Ilrsce-/', poster: 'photos/img-0428', title: 'Leading the room' },
+];
 export const reelPlaceholders = [
   { poster: 'photos/img-0719', title: 'AI for business leaders' },
   { poster: 'photos/img-0720', title: 'Keynotes & talks' },
@@ -838,6 +843,7 @@ export const ui = {
     title: ['Leadership insights from Dr. Joumana', [3, 4]],
     lede: 'Short, practical lessons on leadership, AI and business growth — every week on Instagram.',
     more: 'More on Instagram',
+    open: 'Open on Instagram',
     mute: 'Mute',
     unmute: 'Unmute',
   },

@@ -840,7 +840,8 @@ function ReelInstagram({ r }) {
   if (on && id) {
     return (
       <div className="reel reel-ig">
-        <iframe src={`https://www.instagram.com/reel/${id}/embed/`} title={r.title} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+        <iframe src={`https://www.instagram.com/reel/${id}/embed/`} title={r.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+        <a className="reel-ig-open" href={`https://www.instagram.com/reel/${id}/`} target="_blank" rel="noopener"><I.Instagram width={14} height={14} /> {ui.reels.open}</a>
       </div>
     );
   }
