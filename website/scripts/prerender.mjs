@@ -28,7 +28,7 @@ function structuredData(id, lang, d) {
     alternateName: 'GGGROUP',
     url: `${SITE}/`,
     logo: `${SITE}/icons/icon-512.png`,
-    image: `${SITE}/media/og.jpg`,
+    image: `${SITE}/media/og-2026.jpg`,
     email: en.contact.email,
     telephone: en.contact.phones[0],
     address: { '@type': 'PostalAddress', streetAddress: 'Mar Mkhayel Boulevard Bldg, 6th Floor, Hazmiyeh', addressLocality: 'Baabda', addressCountry: 'LB' },
@@ -135,7 +135,11 @@ function applyHead(html, { id, lang, d, body }) {
     head.push(`<meta property="og:locale:alternate" content="${altLocale}" />`);
     head.push(`<meta name="twitter:title" content="${esc(title.split(' | ')[0])}" />`);
     head.push(`<meta name="twitter:description" content="${esc(desc)}" />`);
-    head.push(`<meta name="twitter:image" content="${SITE}/media/og.jpg" />`);
+    // Link-preview image (WhatsApp, LinkedIn, Facebook…): the current home hero, in the page's language.
+    const og = `${SITE}/media/${lang === 'ar' ? 'og-ar-2026' : 'og-2026'}.jpg`;
+    html = html.replace(/<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${og}" />`);
+    head.push(`<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`);
+    head.push(`<meta name="twitter:image" content="${og}" />`);
     head.push(`<meta name="robots" content="index, follow, max-image-preview:large" />`);
     head.push(jsonLd(structuredData(id, lang, d)));
   } else {
