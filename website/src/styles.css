@@ -1567,3 +1567,11 @@ button.reel { width: 100%; padding: 0; border: 0; cursor: pointer; text-align: s
   .cl-wall:not(.is-open)::after { content: ''; position: absolute; left: 1px; right: 1px; bottom: 60px; height: 120px; border-radius: 0 0 18px 18px; background: linear-gradient(transparent, rgba(255, 255, 255, 0.96)); pointer-events: none; }
   .cl-more { display: flex; margin: 16px auto 0; height: 44px; padding: 0 22px; align-items: center; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font: 700 14px/1 var(--f-text); cursor: pointer; }
 }
+
+/* reel videos: play button sits with the title, clear of faces */
+.reel-video .reel-cap { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.reel-video .reel-play { position: static; transform: none; width: 50px; height: 50px; flex: none; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.5); }
+.reel-video .reel-play:hover { transform: scale(1.08); }
+.reel-video .reel-play { background: var(--gold-grad); color: #1a1406; border-color: rgba(255, 255, 255, 0.55); }
+.reel-video .reel-play svg { margin: 0 0 0 3px; transform: none; }
+[dir='rtl'] .reel-video .reel-play svg { margin: 0 0 0 3px; transform: none; }

@@ -860,8 +860,10 @@ function ReelVideo({ r }) {
     <div className={`reel reel-video ${playing ? 'is-playing' : ''}`}>
       <video ref={ref} src={`/media/reels/${r.video}`} poster={r.poster ? `/media/reels/${r.poster}` : undefined} playsInline preload="none"
         onClick={toggle} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
-      <button type="button" className="reel-play" onClick={toggle} aria-label={`${ui.reels.play} ${r.title}`}><I.Play width={22} height={22} /></button>
-      <div className="reel-cap">{r.title}</div>
+      <div className="reel-cap">
+        <button type="button" className="reel-play" onClick={toggle} aria-label={`${ui.reels.play} ${r.title}`}><I.Play width={18} height={18} /></button>
+        <span>{r.title}</span>
+      </div>
     </div>
   );
 }
