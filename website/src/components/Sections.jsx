@@ -496,7 +496,7 @@ export function ServicePaths() {
           {servicePaths.map((x, i) => (
             <Reveal key={x.id} delay={i * 0.08}>
               <a href={x.href} className={`teaser-card ${x.featured ? 'is-featured' : ''}`}>
-                <div className="teaser-img"><img src={x.img} alt="" loading="lazy" /></div>
+                <div className="teaser-img"><img src={x.img} alt="" loading="lazy" style={x.pos ? { objectPosition: x.pos } : undefined} /></div>
                 <div className="teaser-body">
                   <span className="service-num">0{i + 1}</span>
                   <h3 className="course-title">{x.t}</h3>
@@ -833,6 +833,26 @@ function ReelVideo({ r }) {
   );
 }
 
+// An Instagram reel: shows the cover first, and loads Instagram's player inside the card on tap.
+function ReelInstagram({ r }) {
+  const [on, setOn] = useState(false);
+  const id = (r.instagram.match(/\/(?:reel|p)\/([A-Za-z0-9_-]+)/) || [])[1];
+  if (on && id) {
+    return (
+      <div className="reel reel-ig">
+        <iframe src={`https://www.instagram.com/reel/${id}/embed/`} title={r.title} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+      </div>
+    );
+  }
+  return (
+    <button type="button" className="reel reel-link" onClick={() => setOn(true)} aria-label={r.title}>
+      <img src={`/media/${r.poster}.webp`} alt="" loading="lazy" />
+      <span className="reel-play"><I.Play width={22} height={22} /></span>
+      <span className="reel-cap">{r.title}</span>
+    </button>
+  );
+}
+
 export function Reels() {
   const R = ui.reels;
   const has = reels.length > 0;
@@ -845,7 +865,11 @@ export function Reels() {
       </div>
       <div className="reels-row">
         {has
-          ? reels.map((r) => <ReelVideo key={r.video} r={r} />)
+          ? reels.map((r, i) => (
+              <Reveal key={r.video || r.instagram} delay={i * 0.06} className="reel-wrap">
+                {r.instagram ? <ReelInstagram r={r} /> : <ReelVideo r={r} />}
+              </Reveal>
+            ))
           : reelPlaceholders.map((r, i) => (
               <Reveal key={r.poster} delay={i * 0.06} className="reel-wrap">
                 <a className="reel reel-link" href={contact.instagramFounder} target="_blank" rel="noopener">

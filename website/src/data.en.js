@@ -37,7 +37,7 @@ export const pages = [
 // The three service paths (home page cards). Coaching is highlighted: a session
 // with Dr. Joumana is the founder's main offer.
 export const servicePaths = [
-  { id: 'company', t: 'Company Development', d: 'Building stronger structures, systems, leadership and performance.', href: '/company-development/', img: '/media/photos/img-1227.webp', link: 'Explore company development' },
+  { id: 'company', t: 'Company Development', d: 'Building stronger structures, systems, leadership and performance.', href: '/company-development/', img: '/media/photos/img-6113.webp', pos: '72% 30%', link: 'Explore company development' },
   { id: 'training', t: 'Training & Certification', d: 'Practical learning delivered live online, in person, and through recorded on-demand programs.', href: '/training/', img: '/media/photos/img-0428.webp', link: 'Explore training' },
   { id: 'coaching', t: 'Business Coaching', d: 'One-to-one guidance with Dr. Joumana for clearer decisions, stronger leadership and business growth.', href: '/coaching/', img: '/media/photos/img-3747.webp', link: 'Book a coaching session', featured: true },
 ];
@@ -532,15 +532,17 @@ export const gallery2 = [
 // Instagram reels. Drop MP4 files in public/media/reels/ and list them here:
 // { video: 'reel-1.mp4', poster: 'reel-1.webp', title: '...', url: 'https://www.instagram.com/reel/...' }
 // Until videos are added, the section shows photo cards that link to Instagram.
+// Reels that play inside the website. Each entry is either a video file in public/media/reels
+// ({ video: 'reel-1.mp4', poster: 'reel-1.jpg', title }) or an Instagram reel link
+// ({ instagram: 'https://www.instagram.com/reel/XXXX/', poster: 'photos/img-0719', title }), which
+// opens Instagram's own player inside the card when tapped. While empty, the placeholders below link to Instagram.
 export const reels = [];
-
 export const reelPlaceholders = [
-  { poster: 'people/joumana-speaking', title: 'AI for business leaders' },
-  { poster: 'events/c30', title: 'Keynotes & talks' },
-  { poster: 'events/c21', title: 'Hands-on workshops' },
-  { poster: 'gallery/IMG_3877', title: 'Leading the room' },
-]
-
+  { poster: 'photos/img-0719', title: 'AI for business leaders' },
+  { poster: 'photos/img-0720', title: 'Keynotes & talks' },
+  { poster: 'photos/img-6766', title: 'Hands-on workshops' },
+  { poster: 'photos/img-0428', title: 'Leading the room' },
+];
 // Client logos (public/media/clients). Dark-background logos are excluded from the grayscale loop.
 export const clientLogos = ['c00', 'c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'c26', 'c28', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'c40', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46', 'c48',
   // Added Nov 2026: Harb Holding, Alfa Interfood, Zein J. Harb & Partners, Data Consult, Ezzedine Solar Energy,
