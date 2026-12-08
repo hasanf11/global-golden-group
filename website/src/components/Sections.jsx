@@ -8,7 +8,7 @@ import * as I from './Icons.jsx';
 import {
   ui, stats, founderHighlights, credentials, values, tiers, courses, diplomas, tracks, services, methods,
   testimonials, aiTestimonials, gallery, gallery2, events, reels, reelPlaceholders, presence, contact,
-  aiPmp, aiSales, showAiSales, caseStudies, clientLogos, processSteps, teaserItems, servicePaths, approach,
+  aiPmp, aiSales, showAiSales, caseStudies, clientLogos, clientGroups, processSteps, teaserItems, servicePaths, approach,
   trainingFormats, certInfo, featuredCases, photos, photoCaptions, isAr, L, waLink } from '../data.js';
 
 export const enquire = (what) => {
@@ -639,15 +639,37 @@ export function Gallery() {
 }
 
 export function ClientsWall() {
+  const k = ui.clients;
+  const [tab, setTab] = useState('all');
+  const [open, setOpen] = useState(false);
+  const tabs = [{ id: 'all', ids: clientLogos }, ...clientGroups];
+  const list = tabs.find((t) => t.id === tab).ids;
   return (
     <section className="section clients" id="beneficiaries">
       <div className="container">
-        <Head center eyebrow={ui.clients.eyebrow} t={ui.clients.title} lede={ui.clients.lede} />
-        <Reveal className="clients-grid">
-          {clientLogos.map((l) => (
-            <div key={l} className="client"><img src={`/media/clients/${l}.webp`} alt="" loading="lazy" width="142" height="142" /></div>
+        <Head center eyebrow={k.eyebrow} t={k.title} lede={k.lede} />
+        <Reveal className="cl-tabs" role="tablist">
+          {tabs.map((t) => (
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id}
+              className={`cl-tab ${tab === t.id ? 'is-on' : ''}`} onClick={() => { setTab(t.id); setOpen(false); }}>
+              {t.id === 'all' ? k.all : k.groups[t.id]} <span className="cl-n">{t.ids.length}</span>
+            </button>
           ))}
         </Reveal>
+        <div className={`cl-wall ${open || list.length <= 12 ? 'is-open' : ''}`}>
+          <div className="cl-grid" key={tab}>
+            {list.map((l, i) => (
+              <div key={l} className="cl-tile" style={{ '--i': Math.min(i, 24) }}>
+                <img src={`/media/clients/${l}.webp`} alt="" loading="lazy" width="142" height="142" />
+              </div>
+            ))}
+          </div>
+          {list.length > 12 && (
+            <button type="button" className="cl-more" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+              {open ? k.less : `${k.more} (${list.length})`}
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -549,7 +549,15 @@ export const reelPlaceholders = [
   { poster: 'photos/img-0428', title: 'Leading the room' },
 ];
 // Client logos (public/media/clients). Dark-background logos are excluded from the grayscale loop.
-export const clientLogos = ['c00', 'c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'c26', 'c28', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'c40', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46', 'c48',
+// Sectors for the Impact page logo wall (ids from clientLogos).
+export const clientGroups = [
+  { id: 'gov', ids: ['c25', 'c26', 'c28', 'c30', 'c31', 'c32', 'c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'c40', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46', 'c48'] },
+  { id: 'ngo', ids: ['c04', 'c05', 'c06', 'c08', 'c10', 'c13', 'c18', 'c19', 'c21', 'c22', 'c23', 'c33'] },
+  { id: 'edu', ids: ['c02', 'c03', 'c07', 'c09', 'c17', 'c29'] },
+  { id: 'biz', ids: ['c00', 'c01', 'c11', 'c12', 'c14', 'c15', 'c20', 'c49', 'c50', 'c51', 'c52', 'c53', 'c54', 'c55', 'c56', 'c57', 'c58', 'c59'] },
+];
+
+export const clientLogos = ['c00', 'c01', 'c02', 'c03', 'c04', 'c05', 'c06', 'c07', 'c08', 'c09', 'c10', 'c11', 'c12', 'c13', 'c14', 'c15', 'c17', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c25', 'c26', 'c28', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c35', 'c36', 'c37', 'c38', 'c39', 'c40', 'c41', 'c42', 'c43', 'c44', 'c45', 'c46', 'c48',
   // Added Nov 2026: Harb Holding, Alfa Interfood, Zein J. Harb & Partners, Data Consult, Ezzedine Solar Energy,
   // Shoumar Trading (STC), United Group, Fadel Trading, Agri Masters, Intaglio, Happy Hooves Horse Club
   'c49', 'c50', 'c51', 'c52', 'c53', 'c54', 'c55', 'c56', 'c57', 'c58', 'c59'];
@@ -819,6 +827,11 @@ export const ui = {
     eyebrow: 'Beneficiaries & partners',
     title: ['Organizations and professionals we have supported', [5]],
     lede: 'A selection of the institutions that have trusted Global Golden Group with their people.',
+    all: 'All',
+    groups: { gov: 'Government & ministries', ngo: 'NGOs & international', edu: 'Universities & education', biz: 'Companies' },
+    count: 'institutions',
+    more: 'Show all logos',
+    less: 'Show fewer',
   },
   cases: {
     eyebrow: 'Institutional impact',
