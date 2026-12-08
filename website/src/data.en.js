@@ -535,10 +535,10 @@ export const gallery2 = [
 // ({ instagram: 'https://www.instagram.com/reel/XXXX/', poster: 'photos/img-0719', title }), which
 // opens Instagram's own player inside the card when tapped. While empty, the placeholders below link to Instagram.
 export const reels = [
-  { video: 'reel-2.mp4', poster: 'reel-2.webp', title: '5 platforms to work remotely with companies worldwide' },
+  { video: 'reel-2.mp4', poster: 'reel-2-v2.webp', title: '5 platforms to work remotely with companies worldwide' },
   { video: 'reel-1.mp4', poster: 'reel-1.webp', title: 'Before you hire someone new' },
-  { video: 'reel-3.mp4', poster: 'reel-3.webp', title: 'Your team may already be using AI' },
-  { video: 'reel-4.mp4', poster: 'reel-4.webp', title: 'Why some companies make their crisis worse' },
+  { video: 'reel-3.mp4', poster: 'reel-3-v2.webp', title: 'Your team may already be using AI' },
+  { video: 'reel-4.mp4', poster: 'reel-4-v2.webp', title: 'Why some companies make their crisis worse' },
 ];
 export const reelPlaceholders = [
   { poster: 'photos/img-0719', title: 'AI for business leaders' },
