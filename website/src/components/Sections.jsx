@@ -603,7 +603,7 @@ export function Gallery() {
     ...newPhotos,
     ...gallery.map((e) => ({ ...e, dir: 'gallery' })),
     ...gallery2.map((e) => ({ ...e, dir: 'gallery' })),
-  ].slice(0, 30);
+  ].slice(0, 36);
   const items = all.map((g) => ({ ...photo(g), layoutId: `photo-${g.dir}-${g.src}` }));
   const [open, setOpen] = useState(null);
   return (
