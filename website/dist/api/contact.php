@@ -1,11 +1,12 @@
 <?php
 // Contact + program registration endpoint (cPanel hosting).
-// Reached at /api/contact via .htaccess. Emails the contact@gggroup.pro mailbox.
+// Reached at /api/contact via .htaccess. Emails contact@gggroup.pro, with a copy to jfakih@gggroup.pro.
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
 const TO_EMAIL = 'contact@gggroup.pro';
 const FROM_EMAIL = 'contact@gggroup.pro';
+const CC_EMAIL = 'jfakih@gggroup.pro'; // Dr. Joumana gets a copy of every form
 
 function respond($ok, $code = 200, $error = null) {
     http_response_code($code);
@@ -81,6 +82,7 @@ $body = implode("\n", array_filter($lines, function ($l) { return !preg_match('/
 
 $headers = [
     'From: Global Golden Group Website <' . FROM_EMAIL . '>',
+    'Cc: ' . CC_EMAIL,
     'Reply-To: ' . $email,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',

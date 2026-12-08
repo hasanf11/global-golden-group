@@ -9,6 +9,7 @@
 //   SMTP_USER       mailbox used to send, e.g. website@gggroup.pro
 //   SMTP_PASS       that mailbox's password
 //   MAIL_TO         where enquiries go (default contact@gggroup.pro)
+//   MAIL_CC         copy of every enquiry (default jfakih@gggroup.pro; empty = none)
 //   MAIL_FROM       sender address (default SMTP_USER)
 //   CANONICAL_HOST  default www.gggroup.pro (bare domain redirects here)
 import http from 'node:http';
@@ -21,6 +22,7 @@ import nodemailer from 'nodemailer';
 const ROOT = resolve('dist');
 const PORT = Number(process.env.PORT) || 3000;
 const MAIL_TO = process.env.MAIL_TO || 'contact@gggroup.pro';
+const MAIL_CC = process.env.MAIL_CC ?? 'jfakih@gggroup.pro';
 const CANONICAL_HOST = process.env.CANONICAL_HOST || 'www.gggroup.pro';
 const MAX_BODY = 64 * 1024;
 
@@ -154,6 +156,7 @@ async function handleForm(req, res) {
     await transport.sendMail({
       from: `Global Golden Group Website <${process.env.MAIL_FROM || process.env.SMTP_USER}>`,
       to: MAIL_TO,
+      ...(MAIL_CC ? { cc: MAIL_CC } : {}),
       replyTo: f.email,
       subject: `${kind}: ${f.program || f.interest || 'General'} — ${f.name}`,
       text: body,
