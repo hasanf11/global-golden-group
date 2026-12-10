@@ -1575,3 +1575,33 @@ button.reel { width: 100%; padding: 0; border: 0; cursor: pointer; text-align: s
 .reel-video .reel-play { background: var(--gold-grad); color: #1a1406; border-color: rgba(255, 255, 255, 0.55); }
 .reel-video .reel-play svg { margin: 0 0 0 3px; transform: none; }
 [dir='rtl'] .reel-video .reel-play svg { margin: 0 0 0 3px; transform: none; }
+
+/* stats: five figures */
+.stat-num { font-size: clamp(2.3rem, 4vw, 3.4rem); }
+@media (min-width: 961px) {
+  .stats-grid { grid-template-columns: repeat(5, 1fr); }
+  .stat { padding-left: 24px; padding-right: 20px; }
+}
+@media (max-width: 960px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stat:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; border-left: 0; }
+}
+
+/* coaching: more voices, four across on wide screens */
+@media (min-width: 1101px) {
+  .co-testi-grid { grid-template-columns: repeat(4, 1fr); }
+  .co-testi-grid .voice blockquote { font-size: 0.98rem; }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .co-testi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* home: clear "about the company" section */
+.who-home { background: radial-gradient(90% 80% at 100% 0%, var(--gold-100), transparent 60%), var(--ivory); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.who-home .lede { font-size: clamp(1.05rem, 1.4vw, 1.25rem); color: var(--ink-2); }
+.who-home .who-links a { background: #fff; }
+.who-more { margin-top: 22px; }
+
+/* coaching voices: quotes start at the top, names line up at the bottom */
+.co-testi-grid .voice { justify-content: flex-start; }
+.co-testi-grid .voice figcaption { margin-top: auto; }

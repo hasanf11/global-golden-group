@@ -4,13 +4,16 @@ import { Reveal, SplitWords, Spotlight } from '../effects/primitives.jsx';
 import DotGrid from '../effects/DotGrid.jsx';
 import * as I from './Icons.jsx';
 import { validateForm } from '../effects/validate.js';
-import { coaching as C, contact, landingUi, ui, L as loc } from '../data.js';
+import { coaching as C, aiTestimonials, contact, landingUi, ui, L as loc } from '../data.js';
 
 // One-to-one executive coaching landing page (/coaching/, /ar/coaching/).
 // Shared as a link on WhatsApp/Instagram. The "book" buttons lead to a short
 // qualifying form; the answers are emailed to the team and can be sent on WhatsApp.
 
 const ease = [0.22, 1, 0.36, 1];
+// Coaching quotes first, then the long-term participants' quotes for anyone not already shown.
+const voices = [...C.testimonials, ...aiTestimonials.filter((t) => !C.testimonials.some((c) => c.photo === t.photo))];
+
 const waTo = (text) => `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`;
 
 function Stars() {
@@ -37,8 +40,9 @@ function QualifyForm() {
     if (!validateForm(form)) return;
     const fd = new FormData(form);
     const get = (k) => String(fd.get(k) || '').trim();
-    // Same text goes into the WhatsApp message offered after sending.
-    setSummary([
+    // Same text goes to Dr. Joumana's WhatsApp: opened straight away (from the click, so it is
+    // not blocked as a pop-up) and offered again on the thank-you screen.
+    const text = [
       C.waIntro,
       `${C.fName}: ${get('name')}`,
       `${C.fRole}: ${get('title')}${get('company') ? ' — ' + get('company') : ''}`,
@@ -47,7 +51,9 @@ function QualifyForm() {
       `${C.fChallenge}: ${get('interest')}`,
       get('message') ? `${C.fGoal.replace(/\s*\(.*\)$/, '')}: ${get('message')}` : '',
       `${C.fPhone}: ${get('phone')}`,
-    ].filter(Boolean).join('\n'));
+    ].filter(Boolean).join('\n');
+    setSummary(text);
+    window.open(waTo(text), '_blank', 'noopener');
     setState('sending');
     try {
       fd.set('t', String(Date.now() - opened.current)); // time on form (bot check)
@@ -293,9 +299,9 @@ export default function Coaching() {
           <div className="section-head center">
             <SplitWords as="h2" className="h2" text={C.testimonialsTitle} accent={[]} />
           </div>
-          <div className="lp-testi-grid">
-            {C.testimonials.map((t, i) => (
-              <Reveal key={t.photo} delay={i * 0.06}>
+          <div className="lp-testi-grid co-testi-grid">
+            {voices.map((t, i) => (
+              <Reveal key={t.photo} delay={(i % 4) * 0.06}>
                 <Spotlight as="figure" className="voice">
                   <Stars />
                   <blockquote>“{t.quote}”</blockquote>

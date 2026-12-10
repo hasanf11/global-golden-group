@@ -9,7 +9,7 @@ import {
   ui, stats, founderHighlights, credentials, values, tiers, courses, diplomas, tracks, services, methods,
   testimonials, aiTestimonials, gallery, gallery2, events, reels, reelPlaceholders, presence, contact,
   aiPmp, aiSales, showAiSales, caseStudies, clientLogos, clientGroups, processSteps, teaserItems, servicePaths, approach,
-  trainingFormats, certInfo, featuredCases, photos, photoCaptions, isAr, L, waLink } from '../data.js';
+  trainingFormats, certInfo, featuredCases, photos, photoCaptions, isAr, L, waLink, coaching } from '../data.js';
 
 export const enquire = (what) => {
   window.location.href = L(`/contact/?interest=${encodeURIComponent(what)}#form`);
@@ -50,7 +50,7 @@ export function Stats() {
       <div className="container stats-grid">
         {stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.08} className="stat">
-            <div className="stat-num"><CountUp to={s.value} suffix={s.suffix} /></div>
+            <div className="stat-num"><CountUp to={s.value} prefix={s.prefix} suffix={s.suffix} /></div>
             <p className="stat-label">{s.label}</p>
           </Reveal>
         ))}
@@ -81,32 +81,18 @@ export function Founder({ full = false }) {
         <div className="about-copy">
           <Reveal as="p" className="eyebrow">{f.eyebrow}</Reveal>
           <SplitWords as="h2" className="h2" text={f.title[0]} accent={f.title[1]} />
-          <Reveal as="p" className="lede" delay={0.1}>{full ? f.lede : f.short}</Reveal>
-          {full && <Reveal as="p" className="body" delay={0.15}>{f.full}</Reveal>}
-          <Reveal as="ul" className="cred-list" delay={0.2}>
-            {credentials.map((c) => (
-              <li key={c}>
-                <span className="cred-ic"><I.Check width={16} height={16} /></span>
-                {c}
-              </li>
-            ))}
-          </Reveal>
+          {/* Same bio everywhere (the coaching page wording, approved by Dr. Joumana). */}
+          <Reveal as="p" className="lede" delay={0.1}>{coaching.about[0]}</Reveal>
+          <Reveal as="p" className="body" delay={0.15}>{coaching.about[1]}</Reveal>
           {full ? (
             <Reveal as="blockquote" className="founder-quote" delay={0.25}>
               <p>{f.quote}</p>
               <cite>{f.cite}</cite>
             </Reveal>
           ) : (
-            <>
-              <Reveal className="founder-ggg" delay={0.25}>
-                <LogoMark size={26} />
-                <p><strong>{f.gggK}</strong> {f.gggText}</p>
-              </Reveal>
-              <Reveal className="more-links" delay={0.3}>
-                <MoreLink href={L('/about/#founder')}>{f.more}</MoreLink>
-                <MoreLink href={L('/about/#who')}>{f.discover}</MoreLink>
-              </Reveal>
-            </>
+            <Reveal className="more-links" delay={0.25}>
+              <MoreLink href={L('/about/#founder')}>{f.more}</MoreLink>
+            </Reveal>
           )}
         </div>
       </div>
@@ -513,10 +499,10 @@ export function ServicePaths() {
 }
 
 /* ---------- About: who we are ---------- */
-export function WhoWeAre() {
+export function WhoWeAre({ home = false }) {
   const a = ui.about;
   return (
-    <section className="section who" id="who">
+    <section className={`section who ${home ? 'who-home' : ''}`} id="who">
       <div className="container who-grid">
         <div>
           <Reveal as="p" className="eyebrow">{a.whoEyebrow}</Reveal>
@@ -529,6 +515,7 @@ export function WhoWeAre() {
               <li key={x.id}><a href={x.href}>{x.t} <I.Arrow className="flip" width={16} height={16} /></a></li>
             ))}
           </ul>
+          {home && <div className="more-links who-more"><MoreLink href={L('/about/#who')}>{ui.founder.discover}</MoreLink></div>}
         </Reveal>
       </div>
     </section>

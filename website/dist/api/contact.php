@@ -91,4 +91,27 @@ $headers = [
 $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 $sent = @mail(TO_EMAIL, $encodedSubject, $body, implode("\r\n", $headers), '-f' . FROM_EMAIL);
 
+// Confirmation to the person who filled in the form (English + Arabic).
+if ($sent) {
+    $about = $program !== '' ? " ($program)" : ($interest !== '' ? " ($interest)" : '');
+    $confirm = implode("\n", [
+        "Hello $name,", '',
+        "Thank you for contacting Global Golden Group. We have received your request$about.",
+        'Our team will contact you within one business day.', '',
+        'For anything urgent, message us on WhatsApp: +961 3 643 382', '',
+        'Global Golden Group', 'https://gggroup.pro', '', '—', '',
+        "مرحبًا $name،",
+        'شكرًا لتواصلك مع Global Golden Group. وصلنا طلبك وسيتواصل معك فريقنا خلال يوم عمل واحد.',
+        'للتواصل السريع عبر واتساب: +961 3 643 382',
+    ]);
+    $confirmHeaders = [
+        'From: Global Golden Group <' . FROM_EMAIL . '>',
+        'Reply-To: ' . FROM_EMAIL,
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+    ];
+    $confirmSubject = '=?UTF-8?B?' . base64_encode('We received your request — Global Golden Group') . '?=';
+    @mail($email, $confirmSubject, $confirm, implode("\r\n", $confirmHeaders), '-f' . FROM_EMAIL);
+}
+
 respond((bool) $sent, $sent ? 200 : 500, $sent ? null : 'mail');

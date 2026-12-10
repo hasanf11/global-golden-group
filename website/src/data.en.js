@@ -38,7 +38,7 @@ export const pages = [
 // with Dr. Joumana is the founder's main offer.
 export const servicePaths = [
   { id: 'company', t: 'Company Development', d: 'Building stronger structures, systems, leadership and performance.', href: '/company-development/', img: '/media/photos/img-6113.webp', pos: '72% 30%', link: 'Explore company development' },
-  { id: 'training', t: 'Training & Certification', d: 'Practical learning delivered live online, in person, and through recorded on-demand programs.', href: '/training/', img: '/media/photos/img-0428.webp', link: 'Explore training' },
+  { id: 'training', t: 'Training & Certification', d: 'Practical learning delivered live online, in person, and through recorded on-demand programs.', href: '/training/', img: '/media/photos/img-om05.webp', pos: '40% 50%', link: 'Explore training' },
   { id: 'coaching', t: 'Business Coaching', d: 'One-to-one guidance with Dr. Joumana for clearer decisions, stronger leadership and business growth.', href: '/coaching/', img: '/media/photos/img-3747.webp', link: 'Book a coaching session', featured: true },
 ];
 
@@ -71,13 +71,14 @@ export const featuredCases = ['harb', 'oman', 'redcross'];
 export const stats = [
   { value: 23, suffix: '', label: 'Years in management training & company development' },
   { value: 20000, suffix: '+', label: 'Leaders & professionals trained and developed' },
+  { value: 150, prefix: '$', suffix: 'M+', label: 'Revenue growth delivered for clients' },
   { value: 30, suffix: '', label: 'Sectors and industries served' },
-  { value: 25, suffix: '', label: 'Companies developed and restructured' },
+  { value: 95, suffix: '', label: 'Companies developed and restructured' },
 ];
 
 export const founderHighlights = [
-  { k: '$50M+', v: 'in revenue growth delivered for client companies' },
-  { k: '120+', v: 'entrepreneurs supported in launching and growing ventures' },
+  { k: '$150M+', v: 'in revenue growth delivered for client companies' },
+  { k: '400+', v: 'entrepreneurs supported in launching and growing ventures' },
   { k: '23 yrs', v: 'turning struggling companies back to profitability' },
 ];
 
@@ -657,7 +658,7 @@ export const ui = {
   langSwitchLabel: 'عرض الموقع باللغة العربية',
   home: 'Home',
   announceBadge: 'New',
-  announce: 'Business coaching with Dr. Joumana Fakih — book your free strategy session',
+  announce: 'Business coaching with Dr. Joumana Fakih — book your first session',
   bookConsult: 'Book a consultation',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
@@ -687,7 +688,7 @@ export const ui = {
     ledeB: '— executive business consultant with 23 years of experience.',
     primary: 'Book a session with Dr. Joumana',
     secondary: 'Explore our services',
-    note: 'Business coaching · Free 45-minute strategy session on Zoom',
+    note: '',
     proof: [['Harvard', 'Business & Leadership'], ['PhD', 'AI in Business Management'], ['Microsoft', 'AI & Copilot Specializations']],
     chipRole: 'Founder & CEO',
     chipStat: '20,000+ professionals trained',
@@ -699,14 +700,14 @@ export const ui = {
 
   founder: {
     eyebrow: 'The Founder',
-    title: ['Dr. Joumana Fakih', [2]],
-    badgeK: '$50M+',
+    title: ['Who is Dr. Joumana Fakih?', [3, 4]],
+    badgeK: '$150M+',
     badgeV: 'revenue growth delivered for clients',
     short: 'Executive business consultant with 23 years of experience in management, HR, business development, leadership and organizational transformation. She works directly with owners and leaders through company development and one-to-one business coaching.',
     gggK: 'Global Golden Group',
     gggText: 'A business development and professional learning company supporting individuals, teams and organizations across Lebanon and the GCC.',
     discover: 'Discover GGGroup',
-    lede: 'Business development and AI strategy expert. Over 23 years she has helped companies achieve more than $50 million in revenue growth, brought struggling businesses back to profitability, and supported 120+ entrepreneurs in launching and growing successful ventures.',
+    lede: 'Business development and AI strategy expert. Over 23 years she has helped companies achieve more than $150 million in revenue growth, brought struggling businesses back to profitability, and supported 400+ entrepreneurs in launching and growing successful ventures.',
     full: 'She studied Business and Leadership at Harvard University, holds a PhD in AI in Business Management, and has Microsoft AI & Copilot specializations. Her programs have trained more than 20,000 leaders and professionals across 30 sectors — for corporates, governments and international organizations.',
     quote: '“As you progress, old ideas and perspectives die off. While as new powers are unleashed, you are initiated into higher levels of seeing the world.”',
     cite: '— Joumana Fakih, Founder & CEO',
@@ -959,7 +960,7 @@ export const ui = {
     contact: 'Book a Consultation | Global Golden Group',
     'ai-pmp': 'AI-Powered Project Management Professional (AI-PMP) | Global Golden Group',
     'ai-sales': 'AI in Sales Strategy & Market Intelligence Bootcamp | Global Golden Group',
-    coaching: 'Business Coaching with Dr. Joumana Fakih — Free Strategy Session | Global Golden Group',
+    coaching: 'Business Coaching with Dr. Joumana Fakih | Global Golden Group',
     notfound: 'Page not found | Global Golden Group',
   },
 };
@@ -1117,7 +1118,7 @@ export const landingUi = {
   ask: 'Ask on WhatsApp',
   instructor: 'Your instructor',
   instructorRole: 'Founder & CEO · Business development & AI strategy expert',
-  instructorBio: 'With more than 20 years in company development and growth strategy, she has helped achieve over $50 million in revenue growth, rescued companies from distress and returned them to profitability, and supported 120+ entrepreneurs in launching and growing successful ventures.',
+  instructorBio: 'With more than 23 years in company development and growth strategy, she has helped clients achieve over $150 million in revenue growth, rescued companies from distress and returned them to profitability, and supported 400+ entrepreneurs in launching and growing successful ventures.',
   toolkit: 'Toolkit',
   investment: 'Investment',
   formTitle: 'Register for the program',
@@ -1143,14 +1144,14 @@ export const landingUi = {
 // Search-result descriptions (meta description / social previews), one per page.
 export const seo = {
   home: 'Global Golden Group develops companies, trains people and coaches leaders across Lebanon and the GCC. Book a business coaching session with Dr. Joumana Fakih.',
-  about: 'Founded by Dr. Joumana Fakih — Harvard-educated business development and AI strategy expert with 23 years of experience, $50M+ in client revenue growth and 20,000+ professionals trained.',
+  about: 'Founded by Dr. Joumana Fakih — Harvard-educated business development and AI strategy expert with 23 years of experience, $150M+ in client revenue growth and 20,000+ professionals trained.',
   'company-development': 'Company development for growing businesses: strategy, structure, people, leadership and performance systems. Request a business assessment with Global Golden Group.',
   training: 'Live online, in-person, corporate in-house and recorded on-demand training: AI-PMP, the Strategic Business & Leadership Diploma and 100+ courses in Arabic and English.',
   impact: 'Trusted by ministries, international organizations and companies across Lebanon, the Gulf and beyond. See our programs in action and what participants say.',
   contact: 'Book a consultation with Global Golden Group for company development, training or business coaching. WhatsApp +961 3 643 382 · contact@gggroup.pro',
   'ai-pmp': 'Learn to use AI to plan projects, analyze risks, track execution and prepare reports. 3 recorded sessions, 6 hours, self-paced, certificate. Taught by Dr. Joumana Fakih. $100.',
   'ai-sales': 'A live 3-session bootcamp on Zoom: read market data, get ahead of competitors and build sales strategies on analysis, not guesswork. With Dr. Joumana Fakih.',
-  coaching: 'One-to-one business coaching with Dr. Joumana Fakih for business owners, executives and professionals. Book a free 45-minute strategy session.',
+  coaching: 'One-to-one business coaching with Dr. Joumana Fakih for business owners, executives and professionals. Book your first 45-minute strategy session.',
   notfound: 'Page not found.',
 };
 
@@ -1160,14 +1161,14 @@ export const seo = {
 // to show it on the thank-you screen (only after the form, as the brief asks).
 export const coaching = {
   crumb: 'Business coaching',
-  program: 'Business coaching — free strategy session',
+  program: 'Business coaching — first session',
   calendly: '',
   kicker: 'Business coaching with Dr. Joumana Fakih',
   title: 'Clarity for the next stage of your business and career',
   lede: 'Individual coaching that turns your experience, challenges and ideas into a structured path forward.',
   whatTitle: 'What is business coaching?',
   what: 'Business coaching is a one-to-one working relationship. Together we look honestly at your business and your role in it, decide what matters most, and turn it into decisions and actions you carry out between sessions. It is not a course: everything is built around your company and your goals.',
-  whatHow: 'How it develops companies',
+  whatHow: 'How business coaching develops companies',
   whatPoints: [
     'Owners and managers make clearer, faster decisions.',
     'Roles, systems and the way you work with your team are put in order.',
@@ -1195,14 +1196,14 @@ export const coaching = {
   heroImg: '/media/people/joumana-executive.webp',
   name: 'Dr. Joumana Fakih',
   nameRole: 'Founder, Global Golden Group',
-  stats: [['23+', 'Years of experience'], ['20,000+', 'Leaders and professionals trained'], ['$50M+', 'Revenue growth for clients'], ['30+', 'Sectors and industries']],
-  offerTitle: 'Book a free 45-minute strategy session',
+  stats: [['23+', 'Years of experience'], ['20,000+', 'Leaders and professionals trained'], ['$150M+', 'Revenue growth for clients'], ['30+', 'Sectors and industries']],
+  offerTitle: 'Book your first 45-minute strategy session',
   offerNote: 'No commitment · On Zoom · Leave with a first action plan',
-  cta: 'Book your free strategy session',
-  limited: 'Free sessions are limited each month.',
+  cta: 'Book your first session',
+  limited: 'Sessions are limited each month.',
   aboutTitle: 'Who is Dr. Joumana Fakih?',
   about: [
-    'With more than twenty-three years in company development and growth strategy, Dr. Joumana Fakih has helped clients achieve over $50 million in revenue growth, helped rescue struggling companies and return them to profitability, and supported more than 120 entrepreneurs in launching and growing successful ventures.',
+    'With more than twenty-three years in company development and growth strategy, Dr. Joumana Fakih has helped clients achieve over $150 million in revenue growth, helped rescue struggling companies and return them to profitability, and supported more than 400 entrepreneurs in launching and growing successful ventures.',
     'She holds a PhD in AI in Business Management, has Microsoft AI & Copilot specializations, studied Business & Leadership at Harvard, and founded Global Golden Group, a legally registered consulting and training company that specializes in developing leaders and transforming companies toward sustainable growth.',
   ],
   challengesTitle: 'Are you facing one of these challenges?',
@@ -1237,13 +1238,12 @@ export const coaching = {
   faqTitle: 'Frequently asked questions',
   faq: [
     ['How is this different from a group training course?', 'This is one-to-one coaching tailored to you, your goals and your field — not ready-made templates, but a plan built on a direct diagnosis of your company. Every session serves your priorities, not those of a group of twenty trainees.'],
-    ['What happens in the free strategy session?', 'Forty-five minutes with Dr. Joumana to diagnose your current challenge and set a first framework of priorities. You leave with an initial action plan, even if you don’t continue with the program.'],
     ['Is the program for entrepreneurs or only for executives?', 'It suits both. The focus differs: with entrepreneurs we work on building structure and strategy; with executives we work on developing leadership and improving organizational performance.'],
     ['Do I need technical experience or knowledge of AI?', 'No. The tools are explained in a practical, simple way. Whether you use AI every day or have never tried it, the program meets you where you are.'],
     ['What if I change my mind after the first paid session?', 'The first session of the package is a trial. If we are not a professional fit, you can withdraw and the full value of the remaining sessions is refunded — no commitment, no conditions.'],
     ['Will I get a certificate when I finish?', 'Yes — an accredited certificate of completion from Global Golden Group, a legally registered training and consulting company. Certificates are awarded on completing the twelfth session and the twenty-fourth session.'],
   ],
-  formTitle: 'Book your free strategy session',
+  formTitle: 'Book your first session',
   formLede: 'Answer a few quick questions so Dr. Joumana can prepare for your session. We’ll contact you within one business day to set the time.',
   fName: 'Full name',
   fEmail: 'Email',
@@ -1255,13 +1255,13 @@ export const coaching = {
   fChallengeOther: 'Something else',
   fChoose: 'Choose one',
   fGoal: 'What result would you like in the next 6 months? (optional)',
-  submit: 'Request my free session',
+  submit: 'Request my first session',
   sending: 'Sending…',
   doneTitle: 'Thank you — your request is in!',
-  doneText: 'We’ll contact you within one business day to set your session time. To speed things up, send your details to Dr. Joumana’s team on WhatsApp now.',
+  doneText: 'WhatsApp has opened with your details: press send so Dr. Joumana’s team gets them. We have also emailed you a confirmation and will contact you within one business day. If WhatsApp did not open, use the button below.',
   doneWa: 'Send on WhatsApp',
   doneBook: 'Choose a time now',
-  waIntro: 'Hello Dr. Joumana 👋 I just requested a free strategy session on your website.',
+  waIntro: 'Hello Dr. Joumana 👋 I just requested a first session on your website.',
   error: 'Something went wrong. Please send your request on WhatsApp or by email:',
 };
 

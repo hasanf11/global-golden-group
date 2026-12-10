@@ -26,6 +26,7 @@ function Home() {
       <ServicePaths />
       <Stats />
       <Founder />
+      <WhoWeAre home />
       <ProgramsTeaser />
       <ImpactStrip />
       <Reels />

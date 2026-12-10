@@ -48,7 +48,7 @@ export default function Hero() {
               {h.secondary}
             </a>
           </motion.div>
-          <motion.p className="hero-note" {...rise(0.5)}><span className="chip-dot" /> {h.note}</motion.p>
+          {h.note && <motion.p className="hero-note" {...rise(0.5)}><span className="chip-dot" /> {h.note}</motion.p>}
           <motion.dl className="hero-proof" lang="en" {...rise(0.54)}>
             {h.proof.map(([k, v]) => (
               <div key={k}>

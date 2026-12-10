@@ -55,7 +55,7 @@ export function SplitWords({ text, className = '', delay = 0, as = 'h2', accent 
   );
 }
 
-export function CountUp({ to, suffix = '', duration = 2.2 }) {
+export function CountUp({ to, prefix = '', suffix = '', duration = 2.2 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
   // start at the final value so pre-rendered HTML (and search engines) show real numbers
@@ -67,6 +67,7 @@ export function CountUp({ to, suffix = '', duration = 2.2 }) {
   }, [inView, to, duration]);
   return (
     <span ref={ref} className="countup">
+      {prefix}
       {val.toLocaleString('en-US')}
       {suffix}
     </span>

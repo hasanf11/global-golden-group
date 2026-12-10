@@ -161,6 +161,18 @@ async function handleForm(req, res) {
       subject: `${kind}: ${f.program || f.interest || 'General'} — ${f.name}`,
       text: body,
     });
+    // Confirmation to the person who filled in the form (English + Arabic); never blocks the reply.
+    const about = f.program ? ` (${f.program})` : f.interest ? ` (${f.interest})` : '';
+    transport.sendMail({
+      from: `Global Golden Group <${process.env.MAIL_FROM || process.env.SMTP_USER}>`,
+      to: f.email,
+      subject: 'We received your request — Global Golden Group',
+      text: [`Hello ${f.name},`, '', `Thank you for contacting Global Golden Group. We have received your request${about}.`,
+        'Our team will contact you within one business day.', '', 'For anything urgent, message us on WhatsApp: +961 3 643 382', '',
+        'Global Golden Group', 'https://gggroup.pro', '', '—', '', `مرحبًا ${f.name}،`,
+        'شكرًا لتواصلك مع Global Golden Group. وصلنا طلبك وسيتواصل معك فريقنا خلال يوم عمل واحد.',
+        'للتواصل السريع عبر واتساب: +961 3 643 382'].join('\n'),
+    }).catch((err) => console.error('[form] confirmation failed:', err.message));
     return json(res, 200, { ok: true });
   } catch (err) {
     console.error('[form] sendMail failed:', err.message);
