@@ -1220,7 +1220,7 @@ export const coaching = {
     ['Ongoing support between sessions', 'By email and WhatsApp, so your decisions are supported when you make them.'],
     ['Clear success indicators', 'You measure the change in numbers, not impressions.'],
   ],
-  testimonialsTitle: 'What others say',
+  testimonialsTitle: 'What our clients say',
   testimonials: [
     { quote: 'After applying what I learned, we redesigned our entire sales strategy. Within just six months our deal value rose by 40%, and the sales team now works with data-driven decisions.', name: 'Amani Nazzal', role: 'Founder, Amanitrades', photo: 't-amani' },
     { quote: 'One of the most practical programs I have attended. The tools and models we received helped us reorganize data analysis in our company and make smarter decisions.', name: 'Mohammad Allameh', role: 'Head of the Admission Office, Hospital', photo: 't-alameh' },
