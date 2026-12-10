@@ -175,19 +175,6 @@ export default function Coaching() {
         </div>
       </section>
 
-      {/* ---------- Offer ---------- */}
-      <section className="section co-offer-section">
-        <div className="container">
-          <Reveal className="co-offer">
-            <div>
-              <h2 className="h3">{C.offerTitle}</h2>
-              <p>{C.offerNote}</p>
-            </div>
-            <a href="#book" className="btn btn-dark">{C.cta} <I.Arrow className="flip" /></a>
-          </Reveal>
-        </div>
-      </section>
-
       {/* ---------- What coaching is ---------- */}
       <section className="section co-what" id="what">
         <div className="container co-what-grid">
