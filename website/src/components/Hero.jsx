@@ -1,19 +1,44 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { useRef } from 'react';
-import GoldSilk from '../effects/GoldSilk.jsx';
 import { Loop } from '../effects/primitives.jsx';
 import { Arrow } from './Icons.jsx';
 import { clientLogos, ui, L } from '../data.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
+// Cinematic home intro. The scene is Dr. Joumana's own photo split into two layers:
+// the office (background, with her area filled in) and her cut-out (foreground).
+// Moving them at different speeds (pointer + scroll) gives a quiet 2.5D depth effect.
+// Both images share the same size and object-position, so they always line up.
+// The relative shift is kept small (≈12px) so the filled-in area behind her never shows.
 export default function Hero() {
   const h = ui.hero;
   const reduce = useReducedMotion();
   const ref = useRef(null);
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 60]);
-  const frameY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 25]);
+  const bgScrollY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 40]);
+  const fgScrollY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 28]);
+
+  // pointer position, -0.5..0.5, eased with a spring
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 60, damping: 20, mass: 0.6 });
+  const sy = useSpring(py, { stiffness: 60, damping: 20, mass: 0.6 });
+  const bgX = useTransform(sx, (v) => v * -10);
+  const fgX = useTransform(sx, (v) => v * -22);
+  const bgPY = useTransform(sy, (v) => v * -6);
+  const fgPY = useTransform(sy, (v) => v * -12);
+  const bgY = useTransform([bgScrollY, bgPY], ([a, b]) => a + b);
+  const fgY = useTransform([fgScrollY, fgPY], ([a, b]) => a + b);
+
+  const onMove = (e) => {
+    if (reduce || e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onLeave = () => { px.set(0); py.set(0); };
 
   const rise = (d) => ({
     initial: reduce ? false : { opacity: 0, y: 26, filter: 'blur(10px)' },
@@ -22,10 +47,52 @@ export default function Hero() {
   });
 
   return (
-    <section className="hero" id="top" ref={ref}>
-      <GoldSilk />
-      <div className="hero-grain" aria-hidden="true" />
-      <div className="container hero-grid">
+    <section className="hero hero-cine" id="top" ref={ref} onPointerMove={onMove} onPointerLeave={onLeave}>
+      <div className="cine-wrap">
+      <div className="cine-stage">
+        <motion.div
+          className="cine-layer cine-bg"
+          style={{ x: bgX, y: bgY }}
+          initial={reduce ? false : { scale: 1.14, filter: 'blur(8px)' }}
+          animate={{ scale: 1.04, filter: 'blur(0.6px)' }}
+          transition={{ duration: 2.4, ease }}
+        >
+          <img
+            src="/media/hero/office-bg.webp"
+            srcSet="/media/hero/office-bg-m.webp 960w, /media/hero/office-bg.webp 1600w"
+            sizes="100vw"
+            alt=""
+            width="1600"
+            height="900"
+            fetchpriority="high"
+          />
+        </motion.div>
+        <motion.div
+          className="cine-layer cine-fg"
+          style={{ x: fgX, y: fgY }}
+          initial={reduce ? false : { opacity: 0, y: 36, scale: 1.08 }}
+          animate={{ opacity: 1, y: 0, scale: 1.04 }}
+          transition={{ duration: 1.5, ease, delay: 0.45 }}
+        >
+          <img
+            src="/media/hero/joumana-fg.webp"
+            srcSet="/media/hero/joumana-fg-m.webp 960w, /media/hero/joumana-fg.webp 1600w"
+            sizes="100vw"
+            alt={h.portraitAlt}
+            width="1600"
+            height="900"
+            fetchpriority="high"
+          />
+        </motion.div>
+        <div className="cine-sweep" aria-hidden="true" />
+        <div className="cine-shade" aria-hidden="true" />
+        <motion.div className="cine-caption" {...rise(1.1)}>
+          <span className="chip-k">{h.name}</span>
+          <span className="chip-v">{h.chipRole}</span>
+        </motion.div>
+      </div>
+
+      <div className="container hero-grid cine-grid">
         <div className="hero-copy">
           <motion.p className="eyebrow" {...rise(0.05)}>
             {h.eyebrow}
@@ -58,37 +125,7 @@ export default function Hero() {
             ))}
           </motion.dl>
         </div>
-
-        <div className="hero-visual">
-          <motion.div
-            className="hero-frame"
-            style={{ y: frameY }}
-            initial={reduce ? false : { opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.4, ease, delay: 0.25 }}
-            aria-hidden="true"
-          />
-          <motion.div className="hero-portrait" style={{ y: portraitY }}>
-            <motion.img
-              src="/media/people/joumana-studio.webp"
-              alt={h.portraitAlt}
-              width="1040"
-              height="1280"
-              fetchpriority="high"
-              initial={reduce ? false : { opacity: 0, y: 30, scale: 1.04 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1.3, ease, delay: 0.15 }}
-            />
-          </motion.div>
-          <motion.div className="hero-chip chip-a" {...rise(0.7)}>
-            <span className="chip-k">{h.name}</span>
-            <span className="chip-v">{h.chipRole}</span>
-          </motion.div>
-          <motion.div className="hero-chip chip-b" {...rise(0.85)}>
-            <span className="chip-dot" />
-            <span className="chip-v">{h.chipStat}</span>
-          </motion.div>
-        </div>
+      </div>
       </div>
 
       <div className="trust">
