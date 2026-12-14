@@ -653,6 +653,22 @@ export const teaserItems = [
 
 // Interface text. Headings are [title, [indexes of gold words]].
 export const ui = {
+  story: {
+    aria: 'Inside Global Golden Group — a scroll story',
+    kicker: 'Global Golden Group',
+    title: ['Step inside the work', 'of Dr. Joumana Fakih'],
+    hint: 'Scroll to explore',
+    skip: 'Skip intro',
+    chapters: [
+      { tag: '01 · The classroom', title: 'Leaders learn from someone who has done it.', text: 'Dr. Joumana leads every program in person — live, practical sessions built on 23 years of real company work.' },
+      { tag: '02 · The course & the board', title: 'Strategy, mapped out on the wall.', text: 'Teams build their own plans on the board: structure, processes, KPIs — tools they take back to work the next day.' },
+      { tag: '03 · Company development', title: 'From the training room to the boardroom.', text: 'Restructuring, systems and growth plans, delivered side by side with owners and management teams.' },
+      { tag: '04 · The results', title: 'Thousands trained. Companies transformed.', text: 'Certified graduates across governments, NGOs and businesses — and measurable growth for our clients.' },
+    ],
+    cta: 'Book a session with Dr. Joumana',
+    cta2: 'Explore our programs',
+    labels: ['Live training', 'Panel & keynote', 'Workshop', 'Hands-on board work', 'Course materials', 'AI program', 'Consulting', 'Management team', 'Graduation'],
+  },
   langSwitch: 'العربية',
   langShort: 'عربي',
   langSwitchLabel: 'عرض الموقع باللغة العربية',

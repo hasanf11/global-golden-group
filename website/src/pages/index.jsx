@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import Hero from '../components/Hero.jsx';
+import ScrollStory from '../components/ScrollStory.jsx';
 import PageHero from '../components/PageHero.jsx';
 import {
   Stats, Founder, Highlights, AiPrograms, Signature, Programs, CourseSheet, Services, Process, Gallery,
@@ -22,6 +23,7 @@ const Jump = ({ k }) => (
 function Home() {
   return (
     <>
+      <ScrollStory />
       <Hero />
       <ServicePaths />
       <Stats />

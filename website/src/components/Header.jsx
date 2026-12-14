@@ -25,7 +25,7 @@ function LangButton({ className = '', page }) {
 }
 
 // Pages whose top section is dark: header uses light text until the page scrolls.
-const DARK_PAGES = ['ai-pmp', 'ai-sales', 'coaching'];
+const DARK_PAGES = ['ai-pmp', 'ai-sales', 'coaching', 'home'];
 
 export default function Header({ page }) {
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +34,7 @@ export default function Header({ page }) {
 
   useEffect(() => {
     // Dark sections the header can pass over: it switches to dark glass there.
-    const dark = [...document.querySelectorAll('.aipmp, .lp-hero, .lp-closing-band, .highlights, .footer, .member-card, .lb')];
+    const dark = [...document.querySelectorAll('.story, .aipmp, .lp-hero, .lp-closing-band, .highlights, .footer, .member-card, .lb')];
     let raf = 0;
     const update = () => {
       raf = 0;
