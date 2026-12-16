@@ -12,12 +12,13 @@ import { stats, ui, L } from '../data.js';
 const COUNT = 200;
 const SRC = (set, i) => `/media/story/${set}/f-${String(i).padStart(3, '0')}.webp`;
 // Caption windows per chapter, in scroll progress [fade in, fully in, start out, gone].
+// Aligned to the film: classroom f14–44, board f50–86, companies f96–132, AI f138–172, finale f182–200.
 const WINDOWS = [
-  [0.11, 0.15, 0.23, 0.27],
-  [0.28, 0.32, 0.43, 0.47],
-  [0.48, 0.52, 0.63, 0.67],
-  [0.68, 0.72, 0.84, 0.88],
-  [0.89, 0.93, 2, 2],
+  [0.07, 0.1, 0.19, 0.22],
+  [0.24, 0.27, 0.39, 0.42],
+  [0.46, 0.49, 0.62, 0.65],
+  [0.67, 0.7, 0.83, 0.86],
+  [0.88, 0.91, 2, 2],
 ];
 
 // Load frames coarse-to-fine (every 16th, then 8th, …) so scrubbing works early.
@@ -148,10 +149,10 @@ export default function ScrollStory() {
   const p = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.5, restDelta: 0.0005 });
   useFrames(canvasRef, p, reduce);
 
-  const introO = useTransform(p, [0, 0.07, 0.1], [1, 1, 0]);
-  const introY = useTransform(p, [0, 0.1], [0, -60]);
+  const introO = useTransform(p, [0, 0.04, 0.07], [1, 1, 0]);
+  const introY = useTransform(p, [0, 0.07], [0, -60]);
   const hintO = useTransform(p, [0, 0.03], [1, 0]);
-  const rail = useTransform(p, [0.1, 0.92], [0, 1]);
+  const rail = useTransform(p, [0.07, 0.91], [0, 1]);
 
   // the pre-rendered HTML is the animated version; swap to the still one after hydration
   const [still, setStill] = useState(false);
