@@ -1693,7 +1693,21 @@ button.reel { width: 100%; padding: 0; border: 0; cursor: pointer; text-align: s
   .st-stats dt { font-size: 1.3rem; }
 }
 
-.st-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.st-static-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; margin: 48px 0 8px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.st-film { position: absolute; inset: 0; }
+@media (min-width: 961px) {
+  .st-film { left: 24%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+  [dir=rtl] .st-film { left: 0; right: 24%; -webkit-mask-image: linear-gradient(270deg, transparent 0, #000 22%); mask-image: linear-gradient(270deg, transparent 0, #000 22%); }
+}
+.st-film .st-poster, .st-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.st-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; max-width: 470px; }
+.st-chips li { font-size: 13px; font-weight: 600; color: var(--gold-200); padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(231, 204, 122, 0.35); background: rgba(193, 154, 63, 0.1); }
+.st-static-row { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; padding: 48px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.st-static-row img { width: 100%; height: auto; border-radius: 14px; }
+@media (max-width: 760px) { .st-static-row { grid-template-columns: 1fr; gap: 20px; } }
+@media (max-width: 960px) {
+  .st-film { inset: var(--header-h) 0 auto; height: min(100vw, 56svh); }
+  .st-film::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(0deg, #0c0b09, transparent); }
+  .st-chips { gap: 6px; margin-top: 10px; }
+  .st-chips li { font-size: 11.5px; padding: 5px 9px; }
+}
 .story-static .st-hero-title span { display: inline; }
-@media (max-width: 760px) { .st-static-grid { grid-template-columns: 1fr; gap: 28px; } }
