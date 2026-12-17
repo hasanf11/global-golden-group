@@ -32,40 +32,64 @@ function loadOrder() {
 }
 
 // Drives the film: eases a playhead toward the scroll position on every animation frame,
-// cross-fades the two nearest frames, and publishes the playhead so the captions follow it.
+// draws the nearest frame, and publishes the playhead so the captions follow it.
+// Frames near the playhead are kept as decoded bitmaps, so drawing never waits on a decode.
 function useFilm(canvasRef, target, head, reduce) {
   useEffect(() => {
     const cv = canvasRef.current;
     if (!cv || reduce) return undefined;
     const ctx = cv.getContext('2d', { alpha: false });
     const set = window.innerWidth <= 760 ? 'm' : 'd';
-    const imgs = new Array(COUNT + 2);
-    let alive = true; let raf = 0; let then = 0; let lastKey = '';
+    const srcW = set === 'd' ? 1920 : 960;
+    const AHEAD = set === 'd' ? 14 : 40; // decoded frames kept each side of the playhead
+    const imgs = new Array(COUNT + 2); // loaded (compressed) frames
+    const bmps = new Map(); // frame → ImageBitmap, only near the playhead
+    const pending = new Set();
+    const canBitmap = typeof createImageBitmap === 'function';
+    let alive = true; let raf = 0; let then = 0; let last = null; let at0 = 0;
     let cur = target.get();
     head.set(cur);
 
+    const frameAt = (v) => Math.round(1 + Math.min(1, Math.max(0, v)) * (COUNT - 1));
+    const pick = (i) => bmps.get(i) || imgs[i];
     const nearest = (i) => {
       for (let d = 0; d < COUNT; d++) {
-        if (imgs[i - d]) return imgs[i - d];
-        if (imgs[i + d]) return imgs[i + d];
+        const a = pick(i - d) || pick(i + d);
+        if (a) return a;
       }
       return null;
     };
-    const paint = (im, alpha) => {
-      const w = cv.width; const h = cv.height;
-      const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
-      const dw = im.naturalWidth * s; const dh = im.naturalHeight * s;
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
-    };
     const draw = (force) => {
       // one whole frame at a time: blending neighbours ghosts when the camera moves
-      const i = Math.round(1 + Math.min(1, Math.max(0, cur)) * (COUNT - 1));
-      const im = imgs[i] || nearest(i); if (!im) return;
-      if (im === lastKey && !force) return;
-      lastKey = im;
-      ctx.imageSmoothingQuality = 'high';
-      paint(im, 1);
+      const i = frameAt(cur);
+      const im = pick(i) || nearest(i); if (!im) return;
+      if (im === last && !force) return;
+      last = im;
+      const w = cv.width; const h = cv.height;
+      const iw = im.naturalWidth || im.width; const ih = im.naturalHeight || im.height;
+      const s = Math.max(w / iw, h / ih);
+      ctx.drawImage(im, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
+    };
+    // keep bitmaps for the frames around the playhead, nearest first; free the rest
+    const prime = () => {
+      if (!canBitmap || !alive) return;
+      const c = frameAt(cur); at0 = c;
+      for (const [i, bm] of bmps) {
+        if (Math.abs(i - c) > AHEAD + 4) { bm.close(); bmps.delete(i); }
+      }
+      for (let d = 0; d <= AHEAD && pending.size < 4; d++) {
+        for (const i of [c + d, c - d]) {
+          if (i < 1 || i > COUNT || !imgs[i] || bmps.has(i) || pending.has(i) || pending.size >= 4) continue;
+          pending.add(i);
+          createImageBitmap(imgs[i]).then((bm) => {
+            pending.delete(i);
+            if (!alive || Math.abs(i - frameAt(cur)) > AHEAD + 4) { bm.close(); return; }
+            bmps.set(i, bm);
+            if (i === frameAt(cur)) draw(true);
+            prime();
+          }, () => { pending.delete(i); });
+        }
+      }
     };
     const tick = (now) => {
       raf = 0;
@@ -74,13 +98,16 @@ function useFilm(canvasRef, target, head, reduce) {
       cur = Math.abs(d) < 0.00003 ? goal : cur + d * (1 - (1 - EASE) ** (dt / 16.7));
       head.set(cur);
       draw(false);
-      if (cur !== goal) raf = requestAnimationFrame(tick); else then = 0;
+      if (Math.abs(frameAt(cur) - at0) >= 3) prime();
+      if (cur !== goal) raf = requestAnimationFrame(tick); else { then = 0; prime(); }
     };
     const kick = () => { if (!raf && alive) raf = requestAnimationFrame(tick); };
     const resize = () => {
-      // backing store: device pixels, capped (2560 wide is already past the 1920 source)
-      const k = Math.min(window.devicePixelRatio || 1, 2, 2560 / Math.max(1, cv.clientWidth));
+      // backing store in device pixels, but never larger than the source frames:
+      // a 1:1 copy is the cheapest draw
+      const k = Math.min(window.devicePixelRatio || 1, Math.max(1, srcW / Math.max(1, cv.clientWidth)));
       cv.width = Math.round(cv.clientWidth * k); cv.height = Math.round(cv.clientHeight * k);
+      ctx.imageSmoothingQuality = 'high';
       draw(true);
     };
     const ro = new ResizeObserver(resize); ro.observe(cv);
@@ -96,11 +123,16 @@ function useFilm(canvasRef, target, head, reduce) {
         im.decode().then(() => {
           if (!alive) return;
           imgs[i] = im; draw(true);
+          if (Math.abs(i - frameAt(cur)) <= AHEAD) prime();
         }, () => {}).finally(() => { active--; next(); });
       }
     };
     next();
-    return () => { alive = false; ro.disconnect(); unsub(); cancelAnimationFrame(raf); };
+    return () => {
+      alive = false; ro.disconnect(); unsub(); cancelAnimationFrame(raf);
+      for (const bm of bmps.values()) bm.close();
+      bmps.clear();
+    };
   }, [canvasRef, target, head, reduce]);
 }
 

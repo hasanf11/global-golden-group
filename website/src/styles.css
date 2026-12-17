@@ -1695,9 +1695,10 @@ button.reel { width: 100%; padding: 0; border: 0; cursor: pointer; text-align: s
 
 .st-film { position: absolute; inset: 0; }
 @media (min-width: 961px) {
-  /* full width so 1920px frames show 1:1; the film is framed right of centre, the mask and vignette keep the captions legible */
-  .st-film { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, #000 46%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0, #000 46%); }
-  [dir=rtl] .st-film { -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.3) 0, #000 46%); mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.3) 0, #000 46%); }
+  /* full width so 1920px frames show 1:1; the film is framed right of centre, the overlay and vignette keep the captions legible */
+  /* a plain overlay, not a mask: a mask over the canvas re-composites every frame */
+  .st-film::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(12, 11, 9, 0.7) 0, rgba(12, 11, 9, 0) 46%); }
+  [dir=rtl] .st-film::after { background: linear-gradient(270deg, rgba(12, 11, 9, 0.7) 0, rgba(12, 11, 9, 0) 46%); }
 }
 .st-film .st-poster, .st-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
 .st-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; max-width: 470px; }
