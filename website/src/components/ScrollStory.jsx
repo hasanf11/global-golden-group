@@ -59,17 +59,13 @@ function useFilm(canvasRef, target, head, reduce) {
       ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
     };
     const draw = (force) => {
-      const f = 1 + Math.min(1, Math.max(0, cur)) * (COUNT - 1);
-      const i0 = Math.floor(f); const t = f - i0; const i1 = Math.min(COUNT, i0 + 1);
-      const a = imgs[i0]; const b = imgs[i1];
-      const key = a && b ? `${i0}:${Math.round(t * 48)}` : `n${i0}`;
-      if (key === lastKey && !force) return;
-      const base = a || nearest(i0); if (!base) return;
-      lastKey = key;
+      // one whole frame at a time: blending neighbours ghosts when the camera moves
+      const i = Math.round(1 + Math.min(1, Math.max(0, cur)) * (COUNT - 1));
+      const im = imgs[i] || nearest(i); if (!im) return;
+      if (im === lastKey && !force) return;
+      lastKey = im;
       ctx.imageSmoothingQuality = 'high';
-      paint(base, 1);
-      if (a && b && b !== a && t > 0.02) paint(b, t); // sub-frame cross-fade
-      ctx.globalAlpha = 1;
+      paint(im, 1);
     };
     const tick = (now) => {
       raf = 0;
