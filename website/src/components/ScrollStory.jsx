@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform,
+  motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform,
 } from 'motion/react';
 import { Arrow } from './Icons.jsx';
 import { stats, ui, L } from '../data.js';
@@ -9,73 +9,103 @@ import { stats, ui, L } from '../data.js';
 // growing → AI core → everything connected), scrubbed frame by frame with the scroll.
 // Frames are pre-rendered stills drawn on a canvas; captions are real HTML.
 
-const COUNT = 200;
-const SRC = (set, i) => `/media/story/${set}/f-${String(i).padStart(3, '0')}.webp`;
-// Caption windows per chapter, in scroll progress [fade in, fully in, start out, gone].
-// Aligned to the film: classroom f14–44, board f50–86, companies f96–132, AI f138–172, finale f182–200.
+const COUNT = 300;
+const SRC = (set, i) => `/media/story2/${set}/f-${String(i).padStart(3, '0')}.webp`;
+const at = (frame) => (frame - 1) / (COUNT - 1); // film frame → scroll progress
+// Caption windows per chapter, in progress [fade in, fully in, start out, gone], timed to the
+// film's acts: classroom f30–90, board f90–150, companies f150–215, AI f215–265, finale f265–300.
 const WINDOWS = [
-  [0.07, 0.1, 0.19, 0.22],
-  [0.24, 0.27, 0.39, 0.42],
-  [0.46, 0.49, 0.62, 0.65],
-  [0.67, 0.7, 0.83, 0.86],
-  [0.88, 0.91, 2, 2],
+  [at(34), at(40), at(84), at(92)],
+  [at(98), at(104), at(144), at(152)],
+  [at(160), at(168), at(206), at(214)],
+  [at(220), at(228), at(256), at(264)],
+  [at(270), at(278), 2, 2],
 ];
+const EASE = 0.12; // share of the remaining distance covered per 60 Hz frame
 
-// Load frames coarse-to-fine (every 16th, then 8th, …) so scrubbing works early.
+// Load frames coarse-to-fine (every 32nd, then 16th, …) so scrubbing works early.
 function loadOrder() {
   const seen = new Set(); const out = [];
   for (const step of [32, 16, 8, 4, 2, 1]) for (let i = 1; i <= COUNT; i += step) if (!seen.has(i)) { seen.add(i); out.push(i); }
+  if (!seen.has(COUNT)) out.splice(1, 0, COUNT);
   return out;
 }
 
-function useFrames(canvasRef, p, reduce) {
+// Drives the film: eases a playhead toward the scroll position on every animation frame,
+// cross-fades the two nearest frames, and publishes the playhead so the captions follow it.
+function useFilm(canvasRef, target, head, reduce) {
   useEffect(() => {
     const cv = canvasRef.current;
     if (!cv || reduce) return undefined;
-    const ctx = cv.getContext('2d');
+    const ctx = cv.getContext('2d', { alpha: false });
     const set = window.innerWidth <= 760 ? 'm' : 'd';
-    const imgs = new Array(COUNT + 1);
-    let alive = true; let last = -1; let raf = 0;
+    const imgs = new Array(COUNT + 2);
+    let alive = true; let raf = 0; let then = 0; let lastKey = '';
+    let cur = target.get();
+    head.set(cur);
 
     const nearest = (i) => {
       for (let d = 0; d < COUNT; d++) {
-        if (imgs[i - d]?.ok) return imgs[i - d];
-        if (imgs[i + d]?.ok) return imgs[i + d];
+        if (imgs[i - d]) return imgs[i - d];
+        if (imgs[i + d]) return imgs[i + d];
       }
       return null;
     };
-    const draw = (force) => {
-      const i = Math.min(COUNT, Math.max(1, Math.round(1 + p.get() * (COUNT - 1))));
-      if (i === last && !force) return;
-      const im = nearest(i); if (!im) return;
-      last = imgs[i]?.ok ? i : -1;
+    const paint = (im, alpha) => {
       const w = cv.width; const h = cv.height;
       const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);
       const dw = im.naturalWidth * s; const dh = im.naturalHeight * s;
+      ctx.globalAlpha = alpha;
       ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
     };
+    const draw = (force) => {
+      const f = 1 + Math.min(1, Math.max(0, cur)) * (COUNT - 1);
+      const i0 = Math.floor(f); const t = f - i0; const i1 = Math.min(COUNT, i0 + 1);
+      const a = imgs[i0]; const b = imgs[i1];
+      const key = a && b ? `${i0}:${Math.round(t * 48)}` : `n${i0}`;
+      if (key === lastKey && !force) return;
+      const base = a || nearest(i0); if (!base) return;
+      lastKey = key;
+      ctx.imageSmoothingQuality = 'high';
+      paint(base, 1);
+      if (a && b && b !== a && t > 0.02) paint(b, t); // sub-frame cross-fade
+      ctx.globalAlpha = 1;
+    };
+    const tick = (now) => {
+      raf = 0;
+      const dt = then ? Math.min(64, now - then) : 16.7; then = now;
+      const goal = target.get(); const d = goal - cur;
+      cur = Math.abs(d) < 0.00003 ? goal : cur + d * (1 - (1 - EASE) ** (dt / 16.7));
+      head.set(cur);
+      draw(false);
+      if (cur !== goal) raf = requestAnimationFrame(tick); else then = 0;
+    };
+    const kick = () => { if (!raf && alive) raf = requestAnimationFrame(tick); };
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
+      // backing store: device pixels, capped (2560 wide is already past the 1920 source)
+      const k = Math.min(window.devicePixelRatio || 1, 2, 2560 / Math.max(1, cv.clientWidth));
+      cv.width = Math.round(cv.clientWidth * k); cv.height = Math.round(cv.clientHeight * k);
       draw(true);
     };
     const ro = new ResizeObserver(resize); ro.observe(cv);
-    const unsub = p.on('change', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(false); }); });
+    const unsub = target.on('change', kick);
 
-    // network-friendly loading: a few at a time, coarse to fine
+    // network-friendly loading: a few at a time, coarse to fine; decoded before first use
     const queue = loadOrder(); let active = 0;
     const next = () => {
       while (alive && active < 6 && queue.length) {
         const i = queue.shift(); const im = new Image(); active++;
         im.decoding = 'async';
-        im.onload = () => { im.ok = true; imgs[i] = im; active--; draw(true); next(); };
-        im.onerror = () => { active--; next(); };
         im.src = SRC(set, i);
+        im.decode().then(() => {
+          if (!alive) return;
+          imgs[i] = im; draw(true);
+        }, () => {}).finally(() => { active--; next(); });
       }
     };
     next();
     return () => { alive = false; ro.disconnect(); unsub(); cancelAnimationFrame(raf); };
-  }, [canvasRef, p, reduce]);
+  }, [canvasRef, target, head, reduce]);
 }
 
 function Finale({ s }) {
@@ -122,7 +152,7 @@ function Caption({ ch, win, p, i, last, s }) {
 }
 
 // Still version for visitors who prefer reduced motion: key frames + text.
-const STILLS = [40, 80, 128, 150, 200];
+const STILLS = [62, 130, 206, 246, 300];
 function StoryStatic({ s }) {
   return (
     <section className="story story-static" aria-label={s.aria}>
@@ -132,7 +162,7 @@ function StoryStatic({ s }) {
         {s.chapters.map((ch, i) => (
           <div className="st-static-row" key={ch.tag}>
             <div><ChapterBody ch={ch} last={i === s.chapters.length - 1} s={s} /></div>
-            <img src={SRC('m', STILLS[i])} alt="" loading="lazy" width="800" height="450" />
+            <img src={SRC('m', STILLS[i])} alt="" loading="lazy" width="960" height="540" />
           </div>
         ))}
       </div>
@@ -146,13 +176,13 @@ export default function ScrollStory() {
   const ref = useRef(null);
   const canvasRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const p = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.5, restDelta: 0.0005 });
-  useFrames(canvasRef, p, reduce);
+  const p = useMotionValue(0); // the film's eased playhead; captions follow it
+  useFilm(canvasRef, scrollYProgress, p, reduce);
 
-  const introO = useTransform(p, [0, 0.04, 0.07], [1, 1, 0]);
-  const introY = useTransform(p, [0, 0.07], [0, -60]);
-  const hintO = useTransform(p, [0, 0.03], [1, 0]);
-  const rail = useTransform(p, [0.07, 0.91], [0, 1]);
+  const introO = useTransform(p, [0, at(18), at(28)], [1, 1, 0]);
+  const introY = useTransform(p, [0, at(28)], [0, -60]);
+  const hintO = useTransform(p, [0, at(10)], [1, 0]);
+  const rail = useTransform(p, [WINDOWS[0][1], WINDOWS[4][1]], [0, 1]);
 
   // the pre-rendered HTML is the animated version; swap to the still one after hydration
   const [still, setStill] = useState(false);
